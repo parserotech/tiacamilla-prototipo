@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#174a73">
+<title>Tia Camilla Natação (protótipo)</title>
+<meta name="description" content="Protótipo do site de cursos em vídeo da Tia Camilla Natação.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#1b6b7e}a:hover{color:#174a73}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(.96)}
+:focus-visible{outline:3px solid #f5b32e;outline-offset:3px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="modelo">
+<div style="font-family: Figtree, sans-serif; color: #24506f; font-size: 17px; line-height: 1.55; background: #ffffff; min-height: 100vh; display: flex; flex-direction: column">
+
+<div style="background: #174a73; color: #ffffff; font-size: 14px; text-align: center; padding: 7px 16px">Protótipo para aprovação. Nenhum pagamento é cobrado.</div>
+
+<header style="background: #e6f5f9; padding: 14px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between">
+<button onClick="{{ irHome }}" aria-label="Tia Camilla Natação, página inicial" style="background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; color: #174a73">
+<svg aria-hidden="true" width="50" height="20" viewBox="0 0 50 20" fill="none" stroke-linecap="round" stroke-width="4"><path d="M8 8c6-7 12-5 17-2s11 3 17-3" stroke="#2a8a9e"></path><path d="M4 16c6-7 12-5 17-2s11 3 17-3" stroke="#7cc5d0"></path></svg>
+<span style="font-family: Caveat, cursive; font-weight: 600; font-size: 34px; line-height: 1">Tia Camilla</span>
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 4px; line-height: 1.2">NATAÇÃO</span>
+</button>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<button onClick="{{ irHome }}" style="background: none; border: 0; min-height: 44px; padding: 0 14px; font-size: 16px; font-weight: 600; color: #174a73">Início</button>
+<button onClick="{{ irCurso }}" style="background: none; border: 0; min-height: 44px; padding: 0 14px; font-size: 16px; font-weight: 600; color: #174a73">Cursos</button>
+<button onClick="{{ irAluno }}" style="background: #ffffff; border: 2px solid #1b6b7e; border-radius: 999px; min-height: 44px; padding: 0 20px; font-size: 16px; font-weight: 700; color: #1b6b7e">Área do aluno</button>
+</nav>
+</div>
+</header>
+
+<main style="flex: 1">
+<sc-if value="{{ ehHome }}">
+<section style="background: #e6f5f9; position: relative; overflow: hidden; padding: 40px 24px 0">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end">
+<div style="flex: 1 1 440px; min-width: 0; padding-bottom: 130px; position: relative; z-index: 3">
+<h1 style="margin: 0; font-size: clamp(38px, 5.2vw, 64px); line-height: 1.06; font-weight: 800; letter-spacing: -0.02em; color: #174a73; text-wrap: balance">Seu filho seguro, confiante e independente na água</h1>
+<p style="margin: 20px 0 28px; font-size: 20px; max-width: 34em">O Método Tia Camilla em vídeo, para você acompanhar e praticar junto com o seu filho.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button onClick="{{ irCurso }}" style="background: #1b6b7e; color: #ffffff; border: 0; border-radius: 999px; min-height: 54px; padding: 0 28px; font-size: 18px; font-weight: 700">Ver os cursos</button>
+<button onClick="{{ aulaGratis }}" style="background: #ffffff; color: #1b6b7e; border: 2px solid #1b6b7e; border-radius: 999px; min-height: 54px; padding: 0 26px; font-size: 18px; font-weight: 700">Assistir uma aula grátis</button>
+</div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; justify-content: center; align-self: flex-end">
+<svg role="img" aria-label="Ilustração de uma criança de touca azul na piscina, vista de costas" viewBox="0 0 400 380" style="width: 100%; max-width: 400px; display: block">
+<path d="M20 380c10-70 80-92 180-92s170 22 180 92z" fill="#d99a73"></path>
+<path d="M162 250h76v60h-76z" fill="#cc8b64"></path>
+<ellipse cx="84" cy="212" rx="18" ry="27" fill="#d99a73"></ellipse><ellipse cx="316" cy="212" rx="18" ry="27" fill="#d99a73"></ellipse>
+<path d="M92 190c0 70 44 112 108 112s108-42 108-112z" fill="#e0a57f"></path>
+<path d="M84 206C76 98 128 44 200 44s124 54 116 162c-36 22-76 30-116 30s-80-8-116-30z" fill="#2465b8"></path>
+<path d="M112 172c0-58 28-92 64-102" fill="none" stroke="#6ea3e0" stroke-width="10" stroke-linecap="round"></path>
+<path d="M85 178c70 34 160 34 230 0" fill="none" stroke="#174a73" stroke-width="13"></path>
+</svg>
+</div>
+</div>
+<svg aria-hidden="true" viewBox="0 0 1280 130" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -1px; width: 100%; height: 120px; z-index: 2"><path d="M0 42c180-60 330 40 560 14s400-70 720 6v68H0z" fill="#7cc5d0"></path><path d="M0 76c220-46 420 30 660 6s420-38 620 8v40H0z" fill="#2a8a9e"></path><path d="M0 112c260-30 420 14 660 2s440-16 620 2v14H0z" fill="#ffffff"></path></svg>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 56px 24px 72px">
+<h2 style="margin: 0 0 8px; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.12; font-weight: 800; color: #174a73">Um curso para cada pilar do método</h2>
+<p style="margin: 0 0 40px; max-width: 38em">Comece pela segurança e avance no ritmo da criança.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 36px 32px">
+<sc-for list="{{ modulos }}" as="m">
+<button onClick="{{ m.abrir }}" style="background: none; border: 0; padding: 0; text-align: left; display: flex; gap: 18px; align-items: flex-start; color: #24506f; font-size: 17px; line-height: 1.5">
+<span style="flex: none; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: {{m.cor}}"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ m.icone }}"></path></svg></span>
+<span style="display: block"><strong style="display: block; font-size: 22px; line-height: 1.25; color: #174a73; margin-bottom: 4px">{{ m.nome }}</strong>{{ m.frase }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #e6f5f9; padding: 72px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center">
+<div style="flex: 1 1 280px; max-width: 380px; aspect-ratio: 4 / 5; border-radius: 190px 190px 24px 24px; background: #b9e0e8; overflow: hidden"><img loading="lazy" src="camilla.webp" alt="Camilla Diniz, a Tia Camilla, sorrindo" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: bottom"></div>
+<div style="flex: 1 1 400px; min-width: 0">
+<h2 style="margin: 0 0 16px; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.12; font-weight: 800; color: #174a73">Quem ensina é a Camilla Diniz</h2>
+<p style="margin: 0 0 16px; max-width: 36em; font-size: 19px">Formada em Educação Física há mais de 25 anos, especialista em natação infantil e mãe de dois. Criou um método próprio de sobrevivência aquática, com aulas em Alphaville.</p>
+<p style="margin: 0 0 24px; font-family: Caveat, cursive; font-weight: 600; font-size: 34px; line-height: 1.15; color: #1b6b7e">Mais do que ensinar a nadar, eu preparo crianças para estarem seguras e confiantes na água.</p>
+<a href="https://wa.me/message/HBDZW3WTG7NYO1" style="font-weight: 700; display: inline-block; padding: 10px 0">Quero aula presencial: falar no WhatsApp</a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 72px 24px">
+<h2 style="margin: 0 0 28px; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.12; font-weight: 800; color: #174a73">Escolha como quer acessar</h2>
+<div style="border-top: 2px solid #b9e0e8">
+<sc-for list="{{ planos }}" as="p">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; padding: 22px 0; border-bottom: 2px solid #b9e0e8">
+<div style="flex: 1 1 300px"><strong style="display: block; font-size: 22px; color: #174a73">{{ p.nome }}</strong>{{ p.desc }}</div>
+<div style="font-size: 22px; font-weight: 700; color: #174a73; flex: 0 0 230px; white-space: nowrap">{{ p.preco }}</div>
+<button onClick="{{ p.comprar }}" style="background: #1b6b7e; color: #ffffff; border: 0; border-radius: 999px; min-height: 48px; padding: 0 26px; font-size: 17px; font-weight: 700">{{ p.botao }}</button>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ ehCurso }}">
+<section style="max-width: 1120px; margin: 0 auto; padding: 36px 24px 80px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px">
+<sc-for list="{{ modulos }}" as="m">
+<button onClick="{{ m.abrir }}" aria-pressed="{{ m.atual }}" style="border: 2px solid {{m.abaBorda}}; background: {{m.abaFundo}}; color: {{m.abaTexto}}; border-radius: 999px; min-height: 44px; padding: 0 18px; font-size: 16px; font-weight: 600">{{ m.nome }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0">
+<span style="width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: {{atual.cor}}"><svg aria-hidden="true" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ atual.icone }}"></path></svg></span>
+<h1 style="margin: 20px 0 12px; font-size: clamp(36px, 4.6vw, 54px); line-height: 1.08; font-weight: 800; color: #174a73">{{ atual.nome }}</h1>
+<p style="margin: 0 0 28px; font-size: 20px; max-width: 32em">{{ atual.texto }}</p>
+<sc-if value="{{ atualBloqueado }}">
+<button onClick="{{ comprarAtual }}" style="background: #1b6b7e; color: #ffffff; border: 0; border-radius: 999px; min-height: 54px; padding: 0 28px; font-size: 18px; font-weight: 700">Comprar acesso</button>
+</sc-if>
+<sc-if value="{{ atualLiberado }}">
+<button onClick="{{ continuarAtual }}" style="background: #1b6b7e; color: #ffffff; border: 0; border-radius: 999px; min-height: 54px; padding: 0 28px; font-size: 18px; font-weight: 700">Continuar assistindo</button>
+</sc-if>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="margin: 0 0 10px; font-size: 24px; color: #174a73">Aulas deste curso</h2>
+<sc-for list="{{ aulas }}" as="a">
+<button onClick="{{ a.abrir }}" style="width: 100%; background: none; border: 0; border-bottom: 1px solid #b9e0e8; min-height: 64px; padding: 12px 4px; display: flex; gap: 16px; align-items: center; text-align: left; font-size: 17px; color: #24506f"><strong style="flex: none; width: 24px; color: #1b6b7e">{{ a.n }}</strong><span style="flex: 1">{{ a.nome }}</span><span style="flex: none; font-size: 15px; font-weight: 700; color: #1b6b7e">{{ a.status }}</span></button>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ ehCheckout }}">
+<section style="max-width: 1000px; margin: 0 auto; padding: 48px 24px 80px">
+<h1 style="margin: 0 0 32px; font-size: clamp(34px, 4vw, 46px); line-height: 1.1; font-weight: 800; color: #174a73">Finalizar compra</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 22px; color: #174a73">Acesso</h2>
+<sc-for list="{{ planos }}" as="p">
+<button onClick="{{ p.escolher }}" aria-pressed="{{ p.atual }}" style="border: 2px solid {{p.borda}}; background: {{p.fundo}}; border-radius: 16px; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; text-align: left; font-size: 17px; color: #24506f"><strong style="color: #174a73">{{ p.nome }}</strong><span>{{ p.preco }}</span></button>
+</sc-for>
+<h2 style="margin: 20px 0 0; font-size: 22px; color: #174a73">Seus dados</h2>
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 600">Nome do responsável<input type="text" autocomplete="off" style="font: inherit; font-weight: 400; border: 2px solid #6fa3b5; border-radius: 12px; padding: 11px 14px; color: #174a73"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 600">E-mail de acesso<input type="email" autocomplete="off" style="font: inherit; font-weight: 400; border: 2px solid #6fa3b5; border-radius: 12px; padding: 11px 14px; color: #174a73"></label>
+<h2 style="margin: 20px 0 0; font-size: 22px; color: #174a73">Pagamento</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ pagamentos }}" as="g">
+<button onClick="{{ g.escolher }}" aria-pressed="{{ g.atual }}" style="border: 2px solid {{g.borda}}; background: {{g.fundo}}; border-radius: 16px; min-height: 56px; font-size: 17px; font-weight: 700; color: #174a73">{{ g.nome }}</button>
+</sc-for>
+</div>
+</div>
+<aside style="flex: 1 1 280px; min-width: 0; background: #e6f5f9; border-radius: 24px; padding: 28px">
+<h2 style="margin: 0 0 12px; font-size: 22px; color: #174a73">Resumo</h2>
+<p style="margin: 0"><strong style="color: #174a73">{{ resumoNome }}</strong></p>
+<p style="margin: 0 0 16px">{{ resumoDesc }}</p>
+<p style="margin: 0 0 20px; font-size: 26px; font-weight: 800; color: #174a73">{{ resumoPreco }}</p>
+<button onClick="{{ pagar }}" style="width: 100%; background: #1b6b7e; color: #ffffff; border: 0; border-radius: 999px; min-height: 54px; padding: 0 20px; font-size: 18px; font-weight: 700">Simular pagamento</button>
+<p style="margin: 14px 0 0; font-size: 15px">No site real, o acesso é liberado assim que o pagamento for confirmado.</p>
+</aside>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ ehAluno }}">
+<section style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px">
+<h1 style="margin: 0 0 8px; font-size: clamp(34px, 4vw, 46px); line-height: 1.1; font-weight: 800; color: #174a73">Meus cursos</h1>
+<p role="status" style="margin: 0 0 28px; font-size: 19px">{{ avisoAluno }}</p>
+<div style="border-top: 2px solid #b9e0e8">
+<sc-for list="{{ modulos }}" as="m">
+<div style="display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; padding: 18px 0; border-bottom: 2px solid #b9e0e8">
+<span style="flex: none; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: {{m.corAluno}}"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ m.iconeAluno }}"></path></svg></span>
+<div style="flex: 1 1 220px; min-width: 0"><strong style="display: block; font-size: 20px; color: #174a73">{{ m.nome }}</strong>{{ m.progresso }}
+<div aria-hidden="true" style="height: 8px; border-radius: 8px; background: #d5ecf1; margin-top: 8px; max-width: 420px; overflow: hidden"><div style="height: 8px; border-radius: 8px; background: #1b6b7e; width: {{m.pct}}"></div></div></div>
+<button onClick="{{ m.acao }}" style="background: {{m.btFundo}}; color: {{m.btTexto}}; border: 2px solid #1b6b7e; border-radius: 999px; min-height: 46px; min-width: 130px; padding: 0 22px; font-size: 16px; font-weight: 700">{{ m.botao }}</button>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ ehAula }}">
+<section style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0">
+<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #174a73; display: grid; place-items: center">
+<svg aria-hidden="true" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M0 250c130-50 250 40 400 10s260-50 400 0v190H0z" fill="#1b6b7e"></path><path d="M0 330c150-44 260 30 420 6s250-34 380 4v110H0z" fill="#145767"></path></svg>
+<sc-if value="{{ aulaLiberada }}">
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; color: #ffffff; font-weight: 600">
+<button onClick="{{ tocar }}" aria-label="{{ tocarRotulo }}" style="width: 88px; height: 88px; border-radius: 50%; border: 0; background: #ffffff; display: grid; place-items: center"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="#1b6b7e"><path d="{{ tocarIcone }}"></path></svg></button>
+<span>{{ tocarTexto }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ aulaBloqueada }}">
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #ffffff; font-size: 19px; font-weight: 600; text-align: center; padding: 16px"><span>Esta aula é só para alunos</span><button onClick="{{ comprarAtual }}" style="background: #ffffff; color: #1b6b7e; border: 0; border-radius: 999px; min-height: 50px; padding: 0 26px; font-size: 17px; font-weight: 700">Liberar acesso</button></div>
+</sc-if>
+</div>
+<h1 style="margin: 24px 0 4px; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; font-weight: 800; color: #174a73">{{ aulaNome }}</h1>
+<p style="margin: 0 0 20px">Curso {{ atual.nome }}</p>
+<sc-if value="{{ aulaLiberada }}">
+<button onClick="{{ concluir }}" style="background: #1b6b7e; color: #ffffff; border: 0; border-radius: 999px; min-height: 50px; padding: 0 26px; font-size: 17px; font-weight: 700">Concluir aula</button>
+</sc-if>
+</div>
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 style="margin: 0 0 8px; font-size: 22px; color: #174a73">Aulas do curso</h2>
+<sc-for list="{{ aulas }}" as="a">
+<button onClick="{{ a.abrir }}" aria-pressed="{{ a.atual }}" style="width: 100%; background: {{a.fundo}}; border: 0; border-radius: 12px; min-height: 60px; padding: 10px 14px; display: flex; gap: 12px; align-items: center; text-align: left; font-size: 16px; color: #24506f"><strong style="color: #1b6b7e">{{ a.n }}</strong><span style="flex: 1">{{ a.nome }}</span><span style="flex: none; font-size: 14px; font-weight: 700; color: #1b6b7e">{{ a.status }}</span></button>
+</sc-for>
+</div>
+</section>
+</sc-if>
+</main>
+
+<footer style="background: #174a73; color: #ffffff; padding: 32px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px 48px; justify-content: space-between">
+<p style="margin: 0; flex: 1 1 420px; max-width: 42em">Criança na água, só com um adulto atento e ao alcance do braço. Os vídeos não substituem essa supervisão nem as aulas com professor, e nenhuma criança está livre do risco de afogamento.</p>
+<a href="https://www.instagram.com/tiacamillanatacao" style="color: #ffffff; font-weight: 700">@tiacamillanatacao</a>
+</div>
+</footer>
+</div>
+</template>
+<script>
+// Mini-renderizador: preenche o <template> com o que renderVals() devolve.
+class DCLogic {
+  setState(s) { Object.assign(this.state, s); desenhar(); }
+}
+const ler = (esc, c) => c.trim().split('.').reduce((o, k) => (o == null ? o : o[k]), esc);
+function montar(no, esc, destino) {
+  if (no.nodeType === 3) { destino.append(no.data.replace(/\{\{([^}]+)\}\}/g, (_, c) => ler(esc, c) ?? '')); return; }
+  if (no.nodeType !== 1) return;
+  const valor = (a) => ler(esc, no.getAttribute(a).replace(/[{}]/g, ''));
+  if (no.localName === 'sc-if') { if (valor('value')) no.childNodes.forEach((f) => montar(f, esc, destino)); return; }
+  if (no.localName === 'sc-for') { valor('list').forEach((it) => no.childNodes.forEach((f) => montar(f, { ...esc, [no.getAttribute('as')]: it }, destino))); return; }
+  const el = document.createElementNS(no.namespaceURI, no.localName);
+  for (const a of no.attributes) {
+    if (a.name === 'onclick') el.addEventListener('click', valor('onclick'));
+    else el.setAttribute(a.name, a.value.replace(/\{\{([^}]+)\}\}/g, (_, c) => ler(esc, c) ?? ''));
+  }
+  no.childNodes.forEach((f) => montar(f, esc, el));
+  destino.append(el);
+}
+let telaAnterior;
+function desenhar() {
+  const app = document.getElementById('app');
+  const mesma = telaAnterior === site.state.tela;
+  const campos = mesma ? [...app.querySelectorAll('input')].map((i) => i.value) : [];
+  const foco = [...app.querySelectorAll('button,a,input')].indexOf(document.activeElement);
+  const novo = document.createDocumentFragment();
+  document.getElementById('modelo').content.childNodes.forEach((n) => montar(n, site.renderVals(), novo));
+  app.replaceChildren(novo);
+  app.querySelectorAll('input').forEach((i, n) => { i.value = campos[n] ?? ''; });
+  if (mesma && foco >= 0) app.querySelectorAll('button,a,input')[foco]?.focus({ preventScroll: true });
+  else if (telaAnterior) { const h = app.querySelector('h1'); h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true }); }
+  telaAnterior = site.state.tela;
+}
+
+class Component extends DCLogic {
+state = { tela: 'home', mod: 'seg', aula: 0, plano: 'modulo', pag: 'pix', todos: false, comprados: {}, feitas: {}, tocando: false, novo: false };
+ir(s) { this.setState({ tocando: false, novo: false, ...s }); const { tela, mod, aula, plano } = this.state; history.pushState({ tela, mod, aula, plano }, ''); window.scrollTo(0, 0); }
+renderVals() {
+const MODS = [
+{ id: 'seg', nome: 'Segurança', cor: '#2a8a9e', icone: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4', frase: 'Hábitos seguros dentro e ao redor da água.', texto: 'Tudo começa com a segurança. A criança aprende a se comportar dentro e ao redor da água, com hábitos que vão além da piscina.', aulas: ['Antes de entrar: as regras da piscina', 'O papel do adulto na água', 'Esperar, pedir e entrar', 'Como sair pela borda'] },
+{ id: 'ada', nome: 'Adaptação', cor: '#2f74c0', icone: 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z', frase: 'Os primeiros contatos, sem pressa e sem susto.', texto: 'Para a criança que está começando ou tem receio da água. Os primeiros contatos acontecem aos poucos, no tempo dela.', aulas: ['Primeiro contato com a água', 'Molhar o rosto sem susto', 'Soltar bolhas', 'Brincadeiras no colo'] },
+{ id: 'aut', nome: 'Autonomia', cor: '#2b97a6', icone: 'M3 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0M7 12l5-5 5 5M19 8a1.5 1.5 0 1 0 .01 0', frase: 'Equilíbrio e confiança para se deslocar.', texto: 'A criança aprende a se movimentar na água com mais independência, trabalhando equilíbrio e confiança, sempre com apoio.', aulas: ['Segurar e andar pela borda', 'Equilíbrio com apoio', 'Deslocar com a prancha', 'Pequenos trajetos'] },
+{ id: 'sob', nome: 'Sobrevivência aquática', cor: '#d8386a', icone: 'M12 3a9 9 0 1 0 .01 0M12 8a4 4 0 1 0 .01 0M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6', frase: 'Flutuação, respiração e retorno à superfície.', texto: 'Habilidades essenciais como flutuação e controle da respiração, adequadas à idade e ao desenvolvimento de cada criança.', aulas: ['O que este curso não substitui', 'Flutuação com apoio', 'Controle da respiração', 'Voltar para a borda'] },
+{ id: 'tec', nome: 'Técnica', cor: '#e09a12', icone: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', frase: 'Os nados, de forma gradual.', texto: 'Depois da segurança, vem a técnica. Com a base pronta, os nados entram aos poucos, respeitando o tempo de cada criança.', aulas: ['Posição do corpo', 'Pernada', 'Braçada', 'Respiração lateral'] },
+{ id: 'div', nome: 'Diversão e vínculo', cor: '#e45f5f', icone: 'M12 20C5 15 3 12 3 8.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 3.5-2 6.5-9 11.5z', frase: 'Brincadeiras para aprender em família.', texto: 'A criança aprende melhor quando confia e se diverte. Ideias de brincadeiras para fazer juntos na piscina.', aulas: ['Brincar para aprender', 'Quando a criança não quer entrar', 'Jogos em família', 'Celebrar cada conquista'] }
+];
+const CADEADO = 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3';
+const s = this.state;
+const tem = (id) => s.todos || !!s.comprados[id];
+const livre = (id, i) => tem(id) || (id === 'seg' && i === 0);
+const feitas = (m) => m.aulas.filter((_, i) => s.feitas[m.id + i]).length;
+const proxima = (m) => Math.max(0, m.aulas.findIndex((_, i) => !s.feitas[m.id + i]));
+const at = MODS.find((m) => m.id === s.mod);
+const sel = (on) => ({ atual: on, borda: on ? '#1b6b7e' : '#b9d5de', fundo: on ? '#e6f5f9' : '#ffffff' });
+const comprar = (id) => this.ir({ tela: 'checkout', mod: id, plano: 'modulo' });
+const modulos = MODS.map((m) => {
+const t = tem(m.id), n = feitas(m), on = m.id === s.mod;
+return { ...m, atual: on, abrir: () => this.ir({ tela: 'curso', mod: m.id }),
+abaBorda: on ? '#1b6b7e' : '#b9d5de', abaFundo: on ? '#1b6b7e' : '#ffffff', abaTexto: on ? '#ffffff' : '#174a73',
+corAluno: t ? m.cor : '#6b8796', iconeAluno: t ? m.icone : CADEADO,
+progresso: t ? n + ' de ' + m.aulas.length + ' aulas concluídas' : 'Bloqueado', pct: t ? (100 * n / m.aulas.length) + '%' : '0%',
+botao: !t ? 'Liberar' : n === 0 ? 'Começar' : n === m.aulas.length ? 'Rever' : 'Continuar',
+btFundo: t ? '#1b6b7e' : '#ffffff', btTexto: t ? '#ffffff' : '#1b6b7e',
+acao: () => t ? this.ir({ tela: 'aula', mod: m.id, aula: proxima(m) }) : comprar(m.id) };
+});
+const planos = [
+{ id: 'modulo', nome: 'Curso avulso', desc: 'Um pilar à sua escolha.', preco: 'R$ [preço]', botao: 'Escolher curso' },
+{ id: 'mensal', nome: 'Assinatura mensal', desc: 'Todos os cursos enquanto a assinatura estiver ativa.', preco: 'R$ [preço] por mês', botao: 'Assinar' },
+{ id: 'anual', nome: 'Assinatura anual', desc: 'Todos os cursos por 12 meses.', preco: 'R$ [preço] por ano', botao: 'Assinar' }
+].map((p) => ({ ...p, ...sel(p.id === s.plano), escolher: () => this.setState({ plano: p.id }),
+comprar: () => this.ir(p.id === 'modulo' ? { tela: 'curso' } : { tela: 'checkout', plano: p.id }) }));
+const pl = planos.find((p) => p.id === s.plano);
+const lib = livre(at.id, s.aula);
+const algum = s.todos || Object.keys(s.comprados).length > 0;
+return {
+ehHome: s.tela === 'home', ehCurso: s.tela === 'curso', ehCheckout: s.tela === 'checkout', ehAluno: s.tela === 'aluno', ehAula: s.tela === 'aula',
+irHome: () => this.ir({ tela: 'home' }), irCurso: () => this.ir({ tela: 'curso' }), irAluno: () => this.ir({ tela: 'aluno' }),
+aulaGratis: () => this.ir({ tela: 'aula', mod: 'seg', aula: 0 }),
+modulos, planos, atual: at, atualLiberado: tem(at.id), atualBloqueado: !tem(at.id),
+comprarAtual: () => comprar(at.id), continuarAtual: () => this.ir({ tela: 'aula', aula: proxima(at) }),
+aulas: at.aulas.map((nome, i) => ({ nome, n: i + 1, atual: i === s.aula, fundo: i === s.aula ? '#e6f5f9' : '#ffffff',
+status: s.feitas[at.id + i] ? 'Concluída' : tem(at.id) ? 'Assistir' : livre(at.id, i) ? 'Grátis' : 'Bloqueada',
+abrir: () => this.ir({ tela: 'aula', aula: i }) })),
+pagamentos: [['pix', 'Pix'], ['cartao', 'Cartão']].map(([id, nome]) => ({ nome, ...sel(id === s.pag), escolher: () => this.setState({ pag: id }) })),
+resumoNome: s.plano === 'modulo' ? 'Curso ' + at.nome : pl.nome, resumoDesc: s.plano === 'modulo' ? at.aulas.length + ' aulas em vídeo' : pl.desc, resumoPreco: pl.preco,
+pagar: () => this.ir({ tela: 'aluno', novo: true, ...(s.plano === 'modulo' ? { comprados: { ...s.comprados, [at.id]: true } } : { todos: true }) }),
+avisoAluno: s.novo ? 'Pagamento simulado. Seu acesso foi liberado.' : algum ? 'Continue de onde parou.' : 'Você ainda não tem cursos. Libere o primeiro abaixo.',
+aulaNome: at.aulas[s.aula], aulaLiberada: lib, aulaBloqueada: !lib,
+tocar: () => this.setState({ tocando: !s.tocando }), tocarRotulo: s.tocando ? 'Pausar' : 'Reproduzir',
+tocarIcone: s.tocando ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5l11 7-11 7z', tocarTexto: s.tocando ? 'Reproduzindo (simulação)' : 'O vídeo da aula entra aqui',
+concluir: () => { const f = { ...s.feitas, [at.id + s.aula]: true }; this.ir(s.aula + 1 < at.aulas.length ? { feitas: f, aula: s.aula + 1 } : { feitas: f, tela: 'aluno' }); }
+};
+}
+}
+
+const site = new Component();
+desenhar();
+history.replaceState({ tela: 'home', mod: 'seg', aula: 0, plano: 'modulo' }, '');
+addEventListener('popstate', (e) => { if (e.state) site.setState({ ...e.state, tocando: false, novo: false }); });
+</script>
+</body>
+</html>
