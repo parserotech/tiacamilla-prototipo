@@ -16,7 +16,7 @@ Restrições: um único index.html sem build, mantendo o mini-renderizador (sc-i
 
 THESIS: O site é uma área vigiada. A bandeira vermelha e amarela do posto de guarda-vidas, que diz "aqui tem um adulto olhando", vira a promessa do método: segurança antes de técnica, com o pai ao alcance do braço. Recusa o padrão da categoria: azul-piscina pastel, ondas, criança de desenho e grade de cards com ícone em círculo.
 
-OWN-WORLD: azul de mar chapado (#0b5fa5) e azul-noite (#10263d) como campos inteiros; bandeira dividida na diagonal, vermelho (#d62828) e amarelo-sol (#ffc61a), com o vermelho racionado à bandeira e à ação principal; fundo claro de céu (#e9f6fb). Numerais de posto em estêncil condensado e gigante; placas esmaltadas com cantos arredondados e parafusos; corpo humanista legível. Curso liberado é bandeira hasteada; curso bloqueado é bandeira recolhida.
+OWN-WORLD: paleta fixada pelo Albert em 10/12/2026: as cores originais da marca. Campo da bandeira azul-marinho (#174a73) com a cunha diagonal em azul-água (#7cc5d0); petróleo (#1b6b7e) na seção da rota e nas ações de compra; âmbar (#f5b32e) na aula grátis e nos destaques; fundo claro (#e6f5f9); texto #24506f. Numerais de posto em estêncil condensado e gigante; placas esmaltadas com cantos arredondados e parafusos; corpo humanista legível. Curso liberado é bandeira hasteada; curso bloqueado é bandeira recolhida. A versão vermelha e amarela original fica em bandeira-guarda-vidas.html.
 
 STORY: o pai entende em segundos que é um método de segurança aquática em vídeo, da Camilla Diniz, para crianças de 6 meses a 7 anos (inventado). Acredita porque vê a pessoa real, o método em ordem (Posto 1 a 6) e o aviso honesto. Assiste à aula grátis e depois escolhe um plano com o recomendado destacado.
 

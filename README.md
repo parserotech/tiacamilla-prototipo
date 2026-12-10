@@ -11,7 +11,7 @@ Um único `index.html`, sem build. Abra no navegador ou publique na Vercel como 
 
 ## Duas versões de cor
 
-`index.html` usa a bandeira vermelha e amarela de guarda-vidas. `cores-originais.html` é o mesmo site com as cores da primeira versão: azul-marinho, petróleo, azul-água e âmbar. Quando o cliente escolher uma, a outra sai do repositório.
+`index.html` é o site publicado, com as cores da marca: azul-marinho, petróleo, azul-água e âmbar. `bandeira-guarda-vidas.html` é o mesmo site com a bandeira vermelha e amarela de guarda-vidas, guardado como alternativa; ele usa o `favicon-bandeira.svg`.
 
 ## Conteúdo a confirmar com o cliente
 
