@@ -350,9 +350,9 @@ legend{padding:0;margin-bottom:12px}
 .pagar-desk{display:none}
 .pagar-movel{grid-area:pagar;position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-inline:calc(var(--margem) * -1);padding:12px var(--margem) calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--noite);box-shadow:0 -10px 24px -16px rgb(16 38 61 / .6)}
 .pagar-movel .erro{flex-basis:100%;font-size:15px}
-.pagar-movel > div{flex:1 1 0;min-width:0}
-.pagar-movel-preco{display:block;font:900 30px/1 var(--f-titulo);font-variant-numeric:tabular-nums}
-.pagar-movel-nome{display:block;font-size:14px;color:var(--tinta-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pagar-movel > div{display:contents}
+.pagar-movel-preco{display:block;flex:1 1 auto;font:900 30px/1 var(--f-titulo);font-variant-numeric:tabular-nums}
+.pagar-movel-nome{order:-1;flex-basis:100%;font-size:14px;line-height:1.3;color:var(--tinta-2);text-wrap:balance}
 @media (min-width:600px){.postos-escolha{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:900px){
   .checkout-grid{grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"form resumo";column-gap:56px;align-items:start}
