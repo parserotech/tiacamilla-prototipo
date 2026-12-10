@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#174a73">
-<title>Tia Camilla Natação (protótipo, cores originais)</title>
+<meta name="theme-color" content="#e9f6fb">
+<title>Tia Camilla Natação (protótipo, bandeira vermelha e amarela)</title>
 <meta name="description" content="Protótipo do site de cursos em vídeo da Tia Camilla Natação.">
-<link rel="icon" href="favicon.svg">
+<link rel="icon" href="favicon-bandeira.svg">
 <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -23,15 +23,15 @@
 @font-face{font-family:"Caveat";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/caveat-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
-  --mar:#1b6b7e;--noite:#174a73;--vermelho:#1b6b7e;--sol:#f5b32e;--aqua:#7cc5d0;--ceu:#e6f5f9;
-  --ceu-2:#d4ecf2;--tinta:#24506f;--tinta-2:#3d6382;--linha:#b9e0e8;--erro:#b42318;
-  --mar-claro:#d6eef3;--noite-claro:#b9e0e8;--apagado:#4a6b7d;
+  --mar:#0b5fa5;--noite:#10263d;--vermelho:#d62828;--sol:#ffc61a;--ceu:#e9f6fb;
+  --ceu-2:#d6ecf6;--tinta:#10263d;--tinta-2:#3b5873;--linha:#b9d5e5;--erro:#a61b1b;
+  --mar-claro:#d9ebf8;--noite-claro:#bccfe0;--apagado:#5a7186;
   --f-corpo:"Atkinson Hyperlegible",system-ui,sans-serif;
   --f-titulo:"Big Shoulders Display","Arial Narrow",sans-serif;
   --f-numero:"Big Shoulders Stencil Display","Big Shoulders Display",sans-serif;
   --f-mao:"Caveat",cursive;
-  --sombra:0 1px 2px rgb(23 74 115 / .22),0 12px 26px -14px rgb(23 74 115 / .55);
-  --parafuso:radial-gradient(circle,#5f93a6 0 2.3px,#5f93a600 2.9px);
+  --sombra:0 1px 2px rgb(16 38 61 / .22),0 12px 26px -14px rgb(16 38 61 / .55);
+  --parafuso:radial-gradient(circle,#7d93a8 0 2.3px,#7d93a800 2.9px);
   --sair:cubic-bezier(.16,1,.3,1);
   --margem:clamp(20px,4vw,40px);
   --secao:clamp(64px,9vw,120px);
@@ -63,11 +63,11 @@ p,li,dd,blockquote{text-wrap:pretty}
 .bt:active{transform:translateY(1px)}
 .bt-grande{min-height:62px;padding:0 30px;font-size:20px}
 .bt-sol{background:var(--sol);color:var(--noite);border-color:var(--noite);box-shadow:var(--sombra)}
-.bt-sol:hover{background:#f8c552}
+.bt-sol:hover{background:#ffd651}
 .bt-vermelho{background:var(--vermelho);color:#fff;box-shadow:var(--sombra)}
-.bt-vermelho:hover{background:#14566a}
+.bt-vermelho:hover{background:#bf1f1f}
 .bt-noite{background:var(--noite);color:#fff}
-.bt-noite:hover{background:#235a87}
+.bt-noite:hover{background:#1d3d5e}
 .bt-contorno{background:#fff;color:var(--noite);border-color:var(--noite)}
 .bt-contorno:hover{background:var(--ceu)}
 .bt-contorno-claro{background:transparent;color:#fff;border-color:#fff}
@@ -102,10 +102,10 @@ p,li,dd,blockquote{text-wrap:pretty}
 @media (max-width:520px){.nav-inicio{display:none}.nav-item{font-size:15px;padding:0 8px}.nav-aluno{margin-left:4px;padding:0 10px}.marca-nome{font-size:26px}.marca svg{width:18px;height:32px}.marca{gap:6px}.topo-in{min-height:62px;column-gap:8px}}
 
 /* hero: a bandeira */
-.hero{position:relative;background:var(--aqua);overflow:hidden;isolation:isolate}
+.hero{position:relative;background:var(--sol);overflow:hidden;isolation:isolate}
 .hero-in{display:grid;grid-template-columns:minmax(0,1fr)}
-.hero-texto{position:relative;isolation:isolate;background:var(--noite);color:#fff;margin-inline:calc(var(--margem) * -1);padding:26px var(--margem) 74px;clip-path:polygon(0 0,100% 0,100% calc(100% - 70px),0 100%)}
-.hero-texto::before{content:"";position:absolute;z-index:-1;top:0;right:0;width:34%;height:230px;background:var(--aqua);clip-path:polygon(0 0,100% 0,100% 100%)}
+.hero-texto{position:relative;isolation:isolate;background:var(--vermelho);color:#fff;margin-inline:calc(var(--margem) * -1);padding:26px var(--margem) 74px;clip-path:polygon(0 0,100% 0,100% calc(100% - 70px),0 100%)}
+.hero-texto::before{content:"";position:absolute;z-index:-1;top:0;right:0;width:34%;height:230px;background:var(--sol);clip-path:polygon(0 0,100% 0,100% 100%)}
 .hero-titulo{font:900 clamp(44px,12.4vw,64px)/1 var(--f-titulo);text-transform:uppercase;letter-spacing:.005em;max-width:13ch}
 .faixa{background:linear-gradient(var(--sol),var(--sol)) 0 55% / 100% .96em no-repeat;color:var(--noite);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero-sub{margin-top:16px;font-size:18px;line-height:1.45;max-width:31em}
@@ -145,7 +145,7 @@ p,li,dd,blockquote{text-wrap:pretty}
   .placa-camilla{max-width:460px;grid-template-columns:180px minmax(0,1fr)}
 }
 @media (min-width:960px){
-  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--noite);clip-path:polygon(0 0,66% 0,50% 100%,0 100%)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--vermelho);clip-path:polygon(0 0,66% 0,50% 100%,0 100%)}
   .hero-in{grid-template-columns:minmax(0,1fr) 360px;column-gap:48px;align-items:center;padding-bottom:64px}
   .hero-texto{background:none;clip-path:none;margin:0;padding:clamp(36px,6vh,64px) 0 24px}
   .hero-texto::before{content:none}
@@ -210,7 +210,7 @@ p,li,dd,blockquote{text-wrap:pretty}
 .citacao{margin-top:30px;font:600 clamp(32px,3.8vw,46px)/1.1 var(--f-mao);color:var(--mar);max-width:20em}
 .assinatura{display:block;margin-top:12px;font:600 30px/1 var(--f-mao);color:var(--noite)}
 .ficha{padding:14px 26px}
-.ficha div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:2px 16px;padding:14px 0;border-bottom:2px dotted #9fd0da}
+.ficha div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:2px 16px;padding:14px 0;border-bottom:2px dotted #a9c2d4}
 .ficha div:last-child{border-bottom:0}
 .ficha dt{font:800 18px/1.3 var(--f-titulo);text-transform:uppercase;letter-spacing:.05em;color:var(--tinta-2)}
 .ficha dd{font-weight:700}
@@ -226,7 +226,7 @@ p,li,dd,blockquote{text-wrap:pretty}
 .depo blockquote{font-size:20px;line-height:1.5}
 .depo-quem{color:var(--tinta-2)}
 .depo-quem strong{color:var(--noite)}
-.depo-exemplo{align-self:flex-start;padding:2px 9px;border:2px dashed #5f93a6;border-radius:6px;font-size:14px;font-weight:700;color:var(--tinta-2)}
+.depo-exemplo{align-self:flex-start;padding:2px 9px;border:2px dashed #7d93a8;border-radius:6px;font-size:14px;font-weight:700;color:var(--tinta-2)}
 
 /* planos */
 .planos-sec{background:var(--noite);color:#fff}
@@ -248,8 +248,8 @@ p,li,dd,blockquote{text-wrap:pretty}
 .inclui li{display:flex;gap:10px;align-items:flex-start}
 .inclui .ic{margin-top:3px;color:var(--mar)}
 .plano-anual .bt{width:100%}
-.plano-linha{display:grid;gap:6px;padding:22px 0;border-top:2px solid #2d6389}
-.plano-linha:last-child{border-bottom:2px solid #2d6389}
+.plano-linha{display:grid;gap:6px;padding:22px 0;border-top:2px solid #2f4d6b}
+.plano-linha:last-child{border-bottom:2px solid #2f4d6b}
 .plano-linha h3{font:900 28px/1 var(--f-titulo);text-transform:uppercase}
 .plano-linha p{color:var(--noite-claro)}
 .plano-linha .preco-linha{font:900 36px/1 var(--f-titulo);color:#fff;font-variant-numeric:tabular-nums}
@@ -258,7 +258,7 @@ p,li,dd,blockquote{text-wrap:pretty}
 @media (min-width:1000px){.planos-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr) minmax(0,.92fr);align-items:start}}
 
 /* quadro de vídeo */
-.quadro{position:relative;aspect-ratio:16 / 9;display:grid;place-items:center;overflow:hidden;isolation:isolate;border:3px solid var(--noite);border-radius:14px;background:#cde9ef}
+.quadro{position:relative;aspect-ratio:16 / 9;display:grid;place-items:center;overflow:hidden;isolation:isolate;border:3px solid var(--noite);border-radius:14px;background:#cfe8f3}
 .quadro-cena{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
 .quadro-tag{position:absolute;top:10px;left:10px;padding:6px 10px 5px;border-radius:6px;background:var(--noite);color:#fff;font:800 16px/1 var(--f-titulo);letter-spacing:.08em;text-transform:uppercase}
 .quadro-dur{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:6px;background:#fff;color:var(--noite);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
@@ -322,23 +322,23 @@ p,li,dd,blockquote{text-wrap:pretty}
 fieldset{margin:0;padding:0;border:0;min-width:0}
 legend{padding:0;margin-bottom:12px}
 .opcoes{display:grid;gap:10px}
-.opcao{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;min-height:60px;padding:12px 16px;background:#fff;border:2px solid #6aaebd;border-radius:12px;text-align:left;color:var(--tinta)}
+.opcao{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;min-height:60px;padding:12px 16px;background:#fff;border:2px solid #8daec4;border-radius:12px;text-align:left;color:var(--tinta)}
 .opcao::before{content:"";grid-row:1 / span 2;width:22px;height:22px;border:2px solid var(--noite);border-radius:50%;background:#fff}
 .opcao:hover{border-color:var(--noite)}
-.opcao[aria-pressed="true"]{border:3px solid var(--noite);padding:11px 15px;background:#fff3d6}
+.opcao[aria-pressed="true"]{border:3px solid var(--noite);padding:11px 15px;background:#fff7d9}
 .opcao[aria-pressed="true"]::before{background:radial-gradient(circle,var(--noite) 0 5px,#fff 5.5px)}
 .opcao-nome{font-weight:700}
 .opcao-det{grid-column:2;font-size:15px;color:var(--tinta-2)}
 .opcao-preco{grid-column:3;grid-row:1 / span 2;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 .postos-escolha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.opcao-posto{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px;background:#fff;border:2px solid #6aaebd;border-radius:12px;text-align:left;font-weight:700;line-height:1.2;color:var(--tinta)}
+.opcao-posto{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px;background:#fff;border:2px solid #8daec4;border-radius:12px;text-align:left;font-weight:700;line-height:1.2;color:var(--tinta)}
 .opcao-posto:hover{border-color:var(--noite)}
-.opcao-posto[aria-pressed="true"]{border:3px solid var(--noite);padding:5px 11px;background:#fff3d6}
+.opcao-posto[aria-pressed="true"]{border:3px solid var(--noite);padding:5px 11px;background:#fff7d9}
 .opcao-posto-num{font:800 32px/1 var(--f-numero);color:var(--mar)}
 .campo{display:grid;gap:6px}
 .campo + .campo{margin-top:16px}
 .campo label{font-weight:700}
-.campo input{width:100%;min-height:54px;padding:10px 14px;font:inherit;color:var(--noite);background:#fff;border:2px solid #4e8a9b;border-radius:10px}
+.campo input{width:100%;min-height:54px;padding:10px 14px;font:inherit;color:var(--noite);background:#fff;border:2px solid #6c89a0;border-radius:10px}
 .campo input:focus-visible{outline:3px solid var(--noite);outline-offset:2px;border-color:var(--noite)}
 .campo input[aria-invalid="true"]{border-color:var(--erro);background:#fff6f5}
 .erro{display:flex;gap:8px;align-items:flex-start;font-size:16px;font-weight:700;color:var(--erro)}
@@ -348,7 +348,7 @@ legend{padding:0;margin-bottom:12px}
 .pagamentos .opcao{grid-template-columns:24px minmax(0,1fr)}
 .miudo{margin-top:12px;font-size:15px;color:var(--tinta-2)}
 .pagar-desk{display:none}
-.pagar-movel{grid-area:pagar;position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-inline:calc(var(--margem) * -1);padding:12px var(--margem) calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--noite);box-shadow:0 -10px 24px -16px rgb(23 74 115 / .6)}
+.pagar-movel{grid-area:pagar;position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-inline:calc(var(--margem) * -1);padding:12px var(--margem) calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--noite);box-shadow:0 -10px 24px -16px rgb(16 38 61 / .6)}
 .pagar-movel .erro{flex-basis:100%;font-size:15px}
 .pagar-movel > div{display:contents}
 .pagar-movel-preco{display:block;flex:1 1 auto;font:900 30px/1 var(--f-titulo);font-variant-numeric:tabular-nums}
@@ -374,7 +374,7 @@ legend{padding:0;margin-bottom:12px}
 .meu-nome{font:900 28px/1 var(--f-titulo);text-transform:uppercase}
 .meu-estado{margin-top:4px;color:var(--tinta-2)}
 .segmentos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:300px;margin:10px 0 0;padding:0}
-.segmentos li{height:10px;border-radius:3px;background:#cbe6ec}
+.segmentos li{height:10px;border-radius:3px;background:#cddfeb}
 .segmentos .seg-feito{background:var(--mar)}
 .segmentos .seg-livre{background:#fff;border:2px solid var(--mar)}
 .aluno-assinar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:28px}
@@ -391,13 +391,13 @@ legend{padding:0;margin-bottom:12px}
 
 /* rodapé */
 .rodape{position:relative;background:var(--noite);color:#fff;padding:52px 0 calc(40px + env(safe-area-inset-bottom))}
-.rodape::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(100deg,var(--aqua) 50%,#f5b32e 50%)}
+.rodape::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(100deg,var(--vermelho) 50%,var(--sol) 50%)}
 .rodape-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px}
 .rodape .marca-nome{font-size:36px;color:#fff}
 .rodape-links{display:flex;flex-wrap:wrap;gap:4px 24px}
 .rodape a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700}
 .rodape a:hover{color:var(--sol)}
-.planos-sec + .rodape{border-top:2px solid #2d6389}
+.planos-sec + .rodape{border-top:2px solid #2f4d6b}
 </style>
 </head>
 <body>
@@ -408,7 +408,7 @@ legend{padding:0;margin-bottom:12px}
 <header class="topo">
 <div class="conteudo topo-in">
 <button class="marca" onClick="{{ irHome }}" aria-label="Tia Camilla Natação, página inicial" aria-current="{{ navInicio }}">
-<svg viewBox="0 0 22 38" aria-hidden="true"><rect x="1" y="1" width="3.5" height="36" rx="1.75" fill="#174a73"></rect><path d="M4.5 3h16v12h-16z" fill="#7cc5d0"></path><path d="M4.5 3h16L4.5 15z" fill="#174a73"></path><path d="M4.5 3h16v12h-16z" fill="none" stroke="#174a73" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+<svg viewBox="0 0 22 38" aria-hidden="true"><rect x="1" y="1" width="3.5" height="36" rx="1.75" fill="#10263d"></rect><path d="M4.5 3h16v12h-16z" fill="#ffc61a"></path><path d="M4.5 3h16L4.5 15z" fill="#d62828"></path><path d="M4.5 3h16v12h-16z" fill="none" stroke="#10263d" stroke-width="1.6" stroke-linejoin="round"></path></svg>
 <span class="marca-texto"><span class="marca-nome">Tia Camilla</span><span class="marca-sub">Natação</span></span>
 </button>
 <nav class="nav" aria-label="Principal">
@@ -438,7 +438,7 @@ legend{padding:0;margin-bottom:12px}
 </div>
 <div class="hero-posto">
 <span class="mastro" aria-hidden="true"></span>
-<svg class="bandeira-mastro" viewBox="0 0 120 86" aria-hidden="true"><g class="pano"><path d="M2 6C38 0 74 12 116 4V76C74 84 38 72 2 80Z" fill="#7cc5d0"></path><path d="M2 6C38 0 74 12 116 4L2 80Z" fill="#174a73"></path><path d="M2 6C38 0 74 12 116 4V76C74 84 38 72 2 80Z" fill="none" stroke="#174a73" stroke-width="4" stroke-linejoin="round"></path></g></svg>
+<svg class="bandeira-mastro" viewBox="0 0 120 86" aria-hidden="true"><g class="pano"><path d="M2 6C38 0 74 12 116 4V76C74 84 38 72 2 80Z" fill="#ffc61a"></path><path d="M2 6C38 0 74 12 116 4L2 80Z" fill="#d62828"></path><path d="M2 6C38 0 74 12 116 4V76C74 84 38 72 2 80Z" fill="none" stroke="#10263d" stroke-width="4" stroke-linejoin="round"></path></g></svg>
 <figure class="placa placa-camilla">
 <p class="placa-camilla-topo"><span>Posto</span><strong>Tia Camilla</strong></p>
 <img src="camilla.webp" alt="Camilla Diniz, a Tia Camilla, sorrindo" width="788" height="985" fetchpriority="high">
@@ -451,7 +451,7 @@ legend{padding:0;margin-bottom:12px}
 <section class="regra-sec" aria-labelledby="regra-titulo">
 <div class="conteudo">
 <div class="placa placa-regra">
-<svg class="pictograma" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="14" fill="#e6f5f9"></rect><path d="M66 16A44 44 0 0 1 88 66" fill="none" stroke="#1b6b7e" stroke-width="3.5" stroke-dasharray="1 7" stroke-linecap="round"></path><circle cx="40" cy="30" r="10" fill="#174a73"></circle><path d="M40 47v40" stroke="#174a73" stroke-width="17" stroke-linecap="round"></path><path d="M47 56l29 8" stroke="#174a73" stroke-width="7" stroke-linecap="round"></path><circle cx="87" cy="64" r="7.5" fill="#174a73"></circle><path d="M87 74v18" stroke="#174a73" stroke-width="10" stroke-linecap="round"></path><path d="M2 80h116v24a14 14 0 0 1-14 14H16A14 14 0 0 1 2 104z" fill="#1b6b7e"></path><path d="M2 80h116" stroke="#ffffff" stroke-width="3"></path></svg>
+<svg class="pictograma" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="14" fill="#e9f6fb"></rect><path d="M66 16A44 44 0 0 1 88 66" fill="none" stroke="#0b5fa5" stroke-width="3.5" stroke-dasharray="1 7" stroke-linecap="round"></path><circle cx="40" cy="30" r="10" fill="#10263d"></circle><path d="M40 47v40" stroke="#10263d" stroke-width="17" stroke-linecap="round"></path><path d="M47 56l29 8" stroke="#10263d" stroke-width="7" stroke-linecap="round"></path><circle cx="87" cy="64" r="7.5" fill="#10263d"></circle><path d="M87 74v18" stroke="#10263d" stroke-width="10" stroke-linecap="round"></path><path d="M2 80h116v24a14 14 0 0 1-14 14H16A14 14 0 0 1 2 104z" fill="#0b5fa5"></path><path d="M2 80h116" stroke="#ffffff" stroke-width="3"></path></svg>
 <div>
 <h2 id="regra-titulo" class="regra-titulo">Criança na água, só com um adulto atento e ao alcance do braço.</h2>
 <p>Os vídeos não substituem essa supervisão nem as aulas com professor, e nenhuma criança está livre do risco de afogamento. Por isso o método começa pela segurança e coloca você dentro da água, junto com a criança.</p>
@@ -524,7 +524,7 @@ legend{padding:0;margin-bottom:12px}
 <div class="planos-grid">
 <div class="gratis">
 <div class="quadro" onClick="{{ aulaGratis }}" aria-hidden="true">
-<svg class="quadro-cena" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><rect width="800" height="450" fill="#cde9ef"></rect><circle cx="130" cy="100" r="44" fill="#fbd47a"></circle><rect y="246" width="800" height="120" fill="#1b6b7e"></rect><rect y="246" width="800" height="8" fill="#7cc5d0"></rect><rect y="362" width="800" height="88" fill="#f7dca2"></rect><path d="M602 366L622 204M698 366L678 204M612 290H688" stroke="#174a73" stroke-width="10" stroke-linecap="round"></path><rect x="584" y="152" width="132" height="58" rx="6" fill="#ffffff" stroke="#174a73" stroke-width="8"></rect><path d="M572 156L650 118L728 156Z" fill="#174a73"></path><path d="M650 120V44" stroke="#174a73" stroke-width="6"></path><path d="M653 46H716V88H653Z" fill="#f5b32e"></path><path d="M653 46H716L653 88Z" fill="#1b6b7e"></path></svg>
+<svg class="quadro-cena" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><rect width="800" height="450" fill="#cfe8f3"></rect><circle cx="130" cy="100" r="44" fill="#ffe27a"></circle><rect y="246" width="800" height="120" fill="#0b5fa5"></rect><rect y="246" width="800" height="8" fill="#4b93cf"></rect><rect y="362" width="800" height="88" fill="#f2dfb0"></rect><path d="M602 366L622 204M698 366L678 204M612 290H688" stroke="#10263d" stroke-width="10" stroke-linecap="round"></path><rect x="584" y="152" width="132" height="58" rx="6" fill="#ffffff" stroke="#10263d" stroke-width="8"></rect><path d="M572 156L650 118L728 156Z" fill="#10263d"></path><path d="M650 120V44" stroke="#10263d" stroke-width="6"></path><path d="M653 46H716V88H653Z" fill="#ffc61a"></path><path d="M653 46H716L653 88Z" fill="#d62828"></path></svg>
 <span class="quadro-tag">Posto 1 · Aula 1</span>
 <span class="quadro-play"><svg viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"></path></svg></span>
 <span class="quadro-dur">9 min</span>
@@ -536,7 +536,7 @@ legend{padding:0;margin-bottom:12px}
 
 <div class="placa plano-anual">
 <h3 class="plano-nome">{{ planoAnual.nome }}</h3>
-<p class="recomendado"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M5 3h19v13H5z" fill="#7cc5d0"></path><path d="M5 3h19L5 16z" fill="#174a73"></path><path d="M5 3h19v13H5z" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg>Recomendado</p>
+<p class="recomendado"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#10263d"></rect><path d="M5 3h19v13H5z" fill="#ffffff"></path><path d="M5 3h19L5 16z" fill="#d62828"></path><path d="M5 3h19v13H5z" fill="none" stroke="#10263d" stroke-width="2" stroke-linejoin="round"></path></svg>Recomendado</p>
 <p class="preco"><span class="preco-valor">{{ planoAnual.valor }}</span><span class="preco-por">{{ planoAnual.por }}</span></p>
 <p class="preco-mes">{{ planoAnual.mes }}</p>
 <ul class="inclui">
@@ -579,8 +579,8 @@ legend{padding:0;margin-bottom:12px}
 <div class="curso-titulo">
 <h1 class="titulo-1"><span class="sr">Posto {{ atual.n }}: </span>{{ atual.nome }}</h1>
 <p class="estado-curso">
-<sc-if value="{{ atualLiberado }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M5 3h19v13H5z" fill="#7cc5d0"></path><path d="M5 3h19L5 16z" fill="#174a73"></path><path d="M5 3h19v13H5z" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
-<sc-if value="{{ atualBloqueado }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8Z" fill="#174a73"></path><path d="M4.5 9.6L15.1 7.8L14.1 11L4.5 13.6ZM4.5 17.6L12.6 15.6L11.6 18.8L4.5 21.2ZM4.5 24.4L10.4 22.6L9.8 24.8L4.5 26.6Z" fill="#7cc5d0"></path><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{ atualLiberado }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#10263d"></rect><path d="M5 3h19v13H5z" fill="#ffc61a"></path><path d="M5 3h19L5 16z" fill="#d62828"></path><path d="M5 3h19v13H5z" fill="none" stroke="#10263d" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{ atualBloqueado }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#10263d"></rect><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8Z" fill="#d62828"></path><path d="M4.5 9.6L15.1 7.8L14.1 11L4.5 13.6ZM4.5 17.6L12.6 15.6L11.6 18.8L4.5 21.2ZM4.5 24.4L10.4 22.6L9.8 24.8L4.5 26.6Z" fill="#ffc61a"></path><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8" fill="none" stroke="#10263d" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
 {{ estadoCurso }}</p>
 </div>
 <div class="curso-corpo">
@@ -690,8 +690,8 @@ legend{padding:0;margin-bottom:12px}
 <sc-for list="{{ modulos }}" as="m">
 <li class="meu {{ m.classeAluno }}">
 <span class="meu-num" aria-hidden="true">{{ m.n }}</span>
-<sc-if value="{{ m.hasteada }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M5 3h19v13H5z" fill="#7cc5d0"></path><path d="M5 3h19L5 16z" fill="#174a73"></path><path d="M5 3h19v13H5z" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
-<sc-if value="{{ m.recolhida }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8Z" fill="#174a73"></path><path d="M4.5 9.6L15.1 7.8L14.1 11L4.5 13.6ZM4.5 17.6L12.6 15.6L11.6 18.8L4.5 21.2ZM4.5 24.4L10.4 22.6L9.8 24.8L4.5 26.6Z" fill="#7cc5d0"></path><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{ m.hasteada }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#10263d"></rect><path d="M5 3h19v13H5z" fill="#ffc61a"></path><path d="M5 3h19L5 16z" fill="#d62828"></path><path d="M5 3h19v13H5z" fill="none" stroke="#10263d" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{ m.recolhida }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#10263d"></rect><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8Z" fill="#d62828"></path><path d="M4.5 9.6L15.1 7.8L14.1 11L4.5 13.6ZM4.5 17.6L12.6 15.6L11.6 18.8L4.5 21.2ZM4.5 24.4L10.4 22.6L9.8 24.8L4.5 26.6Z" fill="#ffc61a"></path><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8" fill="none" stroke="#10263d" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
 <div class="meu-info">
 <h2 class="meu-nome"><span class="sr">Posto {{ m.n }}: </span>{{ m.nome }}</h2>
 <p class="meu-estado">{{ m.progresso }}</p>
@@ -713,7 +713,7 @@ legend{padding:0;margin-bottom:12px}
 <h1 class="titulo-aula">{{ aulaNome }}</h1>
 <p class="aula-meta">Posto {{ atual.n }}, {{ atual.nome }}. Aula {{ aulaN }} de {{ atual.qtd }}, {{ aulaDur }} min.</p>
 <div class="quadro {{ quadroClasse }}">
-<svg class="quadro-cena" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="450" fill="#cde9ef"></rect><circle cx="130" cy="100" r="44" fill="#fbd47a"></circle><rect y="246" width="800" height="120" fill="#1b6b7e"></rect><rect y="246" width="800" height="8" fill="#7cc5d0"></rect><rect y="362" width="800" height="88" fill="#f7dca2"></rect><path d="M602 366L622 204M698 366L678 204M612 290H688" stroke="#174a73" stroke-width="10" stroke-linecap="round"></path><rect x="584" y="152" width="132" height="58" rx="6" fill="#ffffff" stroke="#174a73" stroke-width="8"></rect><path d="M572 156L650 118L728 156Z" fill="#174a73"></path><path d="M650 120V44" stroke="#174a73" stroke-width="6"></path><path d="M653 46H716V88H653Z" fill="#f5b32e"></path><path d="M653 46H716L653 88Z" fill="#1b6b7e"></path></svg>
+<svg class="quadro-cena" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="450" fill="#cfe8f3"></rect><circle cx="130" cy="100" r="44" fill="#ffe27a"></circle><rect y="246" width="800" height="120" fill="#0b5fa5"></rect><rect y="246" width="800" height="8" fill="#4b93cf"></rect><rect y="362" width="800" height="88" fill="#f2dfb0"></rect><path d="M602 366L622 204M698 366L678 204M612 290H688" stroke="#10263d" stroke-width="10" stroke-linecap="round"></path><rect x="584" y="152" width="132" height="58" rx="6" fill="#ffffff" stroke="#10263d" stroke-width="8"></rect><path d="M572 156L650 118L728 156Z" fill="#10263d"></path><path d="M650 120V44" stroke="#10263d" stroke-width="6"></path><path d="M653 46H716V88H653Z" fill="#ffc61a"></path><path d="M653 46H716L653 88Z" fill="#d62828"></path></svg>
 <span class="quadro-tag" aria-hidden="true">Posto {{ atual.n }} · Aula {{ aulaN }}</span>
 <sc-if value="{{ aulaLiberada }}">
 <button class="quadro-play" onClick="{{ tocar }}" aria-label="{{ tocarRotulo }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ tocarIcone }}" fill="currentColor"></path></svg></button>
@@ -722,7 +722,7 @@ legend{padding:0;margin-bottom:12px}
 </sc-if>
 <sc-if value="{{ aulaBloqueada }}">
 <div class="quadro-fechado">
-<svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#ffffff"></rect><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8Z" fill="#7cc5d0"></path><path d="M4.5 9.6L15.1 7.8L14.1 11L4.5 13.6ZM4.5 17.6L12.6 15.6L11.6 18.8L4.5 21.2ZM4.5 24.4L10.4 22.6L9.8 24.8L4.5 26.6Z" fill="#f5b32e"></path><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"></path></svg>
+<svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#ffffff"></rect><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8Z" fill="#d62828"></path><path d="M4.5 9.6L15.1 7.8L14.1 11L4.5 13.6ZM4.5 17.6L12.6 15.6L11.6 18.8L4.5 21.2ZM4.5 24.4L10.4 22.6L9.8 24.8L4.5 26.6Z" fill="#ffc61a"></path><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"></path></svg>
 <p>{{ fechadoTexto }}</p>
 <button class="bt bt-vermelho" onClick="{{ comprarAtual }}">Liberar por R$ 97</button>
 </div>
@@ -733,7 +733,7 @@ legend{padding:0;margin-bottom:12px}
 <button class="bt bt-contorno" onClick="{{ proximaAula }}">{{ proximaTexto }}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
 <sc-if value="{{ aulaBloqueada }}"><button class="bt-link" onClick="{{ assinarAnual }}">ou assine e leve os 6 postos</button></sc-if>
 </div>
-<p class="placa aula-lembrete"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="40" cy="30" r="10" fill="#174a73"></circle><path d="M40 47v40" stroke="#174a73" stroke-width="17" stroke-linecap="round"></path><path d="M47 56l29 8" stroke="#174a73" stroke-width="7" stroke-linecap="round"></path><circle cx="87" cy="64" r="7.5" fill="#174a73"></circle><path d="M87 74v18" stroke="#174a73" stroke-width="10" stroke-linecap="round"></path><path d="M4 80h112v28a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z" fill="#1b6b7e"></path></svg>Durante a prática, fique na água e ao alcance do braço da criança o tempo todo.</p>
+<p class="placa aula-lembrete"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="40" cy="30" r="10" fill="#10263d"></circle><path d="M40 47v40" stroke="#10263d" stroke-width="17" stroke-linecap="round"></path><path d="M47 56l29 8" stroke="#10263d" stroke-width="7" stroke-linecap="round"></path><circle cx="87" cy="64" r="7.5" fill="#10263d"></circle><path d="M87 74v18" stroke="#10263d" stroke-width="10" stroke-linecap="round"></path><path d="M4 80h112v28a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z" fill="#0b5fa5"></path></svg>Durante a prática, fique na água e ao alcance do braço da criança o tempo todo.</p>
 </div>
 <div>
 <h2 class="titulo-3">Aulas do Posto {{ atual.n }}</h2>
