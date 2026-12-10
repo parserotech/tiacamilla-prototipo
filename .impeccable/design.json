@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T01:12:56+00:00",
+  "title": "Design System: Tia Camilla Natação",
+  "extensions": {
+    "colorMeta": {
+      "mar": {
+        "role": "primary",
+        "displayName": "Azul de Mar",
+        "canonical": "oklch(47% 0.133 250)",
+        "tonalRamp": [
+          "#00143d",
+          "#002e5f",
+          "#014983",
+          "#1d65a9",
+          "#3e84c9",
+          "#65a3e4",
+          "#92c9ff",
+          "#c0f0ff"
+        ]
+      },
+      "noite": {
+        "role": "primary",
+        "displayName": "Azul-Noite",
+        "canonical": "oklch(26% 0.052 251)",
+        "tonalRamp": [
+          "#091726",
+          "#1e2f41",
+          "#36495f",
+          "#4e657f",
+          "#6b839d",
+          "#8aa1ba",
+          "#b2c6dd",
+          "#dbedff"
+        ]
+      },
+      "vermelho": {
+        "role": "secondary",
+        "displayName": "Vermelho de Bandeira",
+        "canonical": "oklch(56% 0.208 27)",
+        "tonalRamp": [
+          "#430000",
+          "#690000",
+          "#910000",
+          "#ba0b16",
+          "#de3d37",
+          "#fa695e",
+          "#ff998b",
+          "#ffc7ba"
+        ]
+      },
+      "sol": {
+        "role": "secondary",
+        "displayName": "Amarelo-Sol",
+        "canonical": "oklch(85% 0.171 86)",
+        "tonalRamp": [
+          "#2c0b00",
+          "#492400",
+          "#693d00",
+          "#8b5800",
+          "#aa7600",
+          "#c69700",
+          "#e8be58",
+          "#ffe793"
+        ]
+      },
+      "ceu": {
+        "role": "neutral",
+        "displayName": "Céu",
+        "canonical": "oklch(96% 0.015 222)",
+        "tonalRamp": [
+          "#111719",
+          "#282f32",
+          "#40494d",
+          "#5b6569",
+          "#778287",
+          "#96a0a4",
+          "#bcc6ca",
+          "#e4edf0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título do hero, Big Shoulders 900 em caixa-alta."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de página e seção."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nomes de posto, plano e curso."
+      },
+      "numeral": {
+        "displayName": "Numeral de posto",
+        "purpose": "Só numerais de posto e de aula, em estêncil."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido em Atkinson Hyperlegible."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Legendas de ficha, tags e subtítulo da marca."
+      },
+      "hand": {
+        "displayName": "Mão",
+        "purpose": "Marca, citação e assinatura da Camilla."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sombra",
+        "value": "0 1px 2px rgb(16 38 61 / .22),0 12px 26px -14px rgb(16 38 61 / .55)",
+        "purpose": "Única sombra de placa: botões amarelo e vermelho, placas, placa da rota, play."
+      },
+      {
+        "name": "barra-pagar",
+        "value": "0 -10px 24px -16px rgb(16 38 61 / .6)",
+        "purpose": "Barra de pagamento fixa do celular."
+      }
+    ],
+    "motion": [
+      {
+        "name": "sair",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Hover de botões e placas, hasteamento da bandeira."
+      },
+      {
+        "name": "hastear",
+        "value": "1.5s var(--sair) .15s both",
+        "purpose": "Bandeira do hero sobe ao abrir; só com movimento permitido."
+      },
+      {
+        "name": "tremular",
+        "value": "1.7s ease-in-out 1s 2",
+        "purpose": "Pano da bandeira treme duas vezes depois de hastear."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "379px"
+      },
+      {
+        "name": "sm",
+        "value": "520px"
+      },
+      {
+        "name": "md",
+        "value": "600px"
+      },
+      {
+        "name": "lg",
+        "value": "720px"
+      },
+      {
+        "name": "xl",
+        "value": "960px"
+      },
+      {
+        "name": "rota-horizontal",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão primário (sol)",
+      "kind": "button",
+      "refersTo": "button-sol",
+      "description": "Ação principal, como 'Assistir a aula grátis'.",
+      "html": "<button class=\"ds-bt ds-bt-sol\">Assistir a aula grátis</button>",
+      "css": ".ds-bt{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 24px;border-radius:12px;border:3px solid transparent;font:700 18px/1.15 'Atkinson Hyperlegible',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),background-color .2s;}.ds-bt:hover{transform:translateY(-2px)}.ds-bt:active{transform:translateY(1px)}.ds-bt:focus-visible{outline:3px solid #10263d;outline-offset:3px}.ds-bt-sol{background:#ffc61a;color:#10263d;border-color:#10263d;box-shadow:0 1px 2px rgb(16 38 61 / .22),0 12px 26px -14px rgb(16 38 61 / .55)}.ds-bt-sol:hover{background:#ffd651}"
+    },
+    {
+      "name": "Botão vermelho",
+      "kind": "button",
+      "refersTo": "button-vermelho",
+      "description": "Ação de compra. O vermelho é racionado a esta ação e à bandeira.",
+      "html": "<button class=\"ds-bt ds-bt-vermelho\">Assinar o plano anual</button>",
+      "css": ".ds-bt{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 24px;border-radius:12px;border:3px solid transparent;font:700 18px/1.15 'Atkinson Hyperlegible',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),background-color .2s;}.ds-bt:hover{transform:translateY(-2px)}.ds-bt:active{transform:translateY(1px)}.ds-bt:focus-visible{outline:3px solid #10263d;outline-offset:3px}.ds-bt-vermelho{background:#d62828;color:#fff;box-shadow:0 1px 2px rgb(16 38 61 / .22),0 12px 26px -14px rgb(16 38 61 / .55)}.ds-bt-vermelho:hover{background:#bf1f1f}"
+    },
+    {
+      "name": "Botão contorno",
+      "kind": "button",
+      "refersTo": "button-contorno",
+      "description": "Ação secundária sobre fundo claro.",
+      "html": "<button class=\"ds-bt ds-bt-contorno\">Ver o curso</button>",
+      "css": ".ds-bt{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 24px;border-radius:12px;border:3px solid transparent;font:700 18px/1.15 'Atkinson Hyperlegible',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),background-color .2s;}.ds-bt:hover{transform:translateY(-2px)}.ds-bt:active{transform:translateY(1px)}.ds-bt:focus-visible{outline:3px solid #10263d;outline-offset:3px}.ds-bt-contorno{background:#fff;color:#10263d;border-color:#10263d}.ds-bt-contorno:hover{background:#e9f6fb}"
+    },
+    {
+      "name": "Placa esmaltada",
+      "kind": "card",
+      "refersTo": "placa",
+      "description": "Placa branca com borda azul-noite e quatro parafusos nos cantos. Prende um fato à cena.",
+      "html": "<div class=\"ds-placa\"><strong>6 meses a 7 anos</strong><span>a idade das crianças</span></div>",
+      "css": ".ds-placa{background-color:#fff;border:3px solid #10263d;border-radius:14px;box-shadow:0 1px 2px rgb(16 38 61 / .22),0 12px 26px -14px rgb(16 38 61 / .55);background-image:radial-gradient(circle,#7d93a8 0 2.3px,#7d93a800 2.9px),radial-gradient(circle,#7d93a8 0 2.3px,#7d93a800 2.9px),radial-gradient(circle,#7d93a8 0 2.3px,#7d93a800 2.9px),radial-gradient(circle,#7d93a8 0 2.3px,#7d93a800 2.9px);background-size:14px 14px;background-repeat:no-repeat;background-position:5px 5px,calc(100% - 5px) 5px,5px calc(100% - 5px),calc(100% - 5px) calc(100% - 5px);display:flex;flex-direction:column;gap:3px;padding:16px 20px 14px;color:#10263d;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;max-width:260px}.ds-placa strong{font:800 21px/1 'Big Shoulders Display','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.01em}.ds-placa span{font-size:15px;line-height:1.3;color:#3b5873}"
+    },
+    {
+      "name": "Placa Posto Tia Camilla",
+      "kind": "custom",
+      "refersTo": "placa-camilla-topo",
+      "description": "Cabeçalho da placa da Camilla: 'Posto' em amarelo, nome em estêncil sobre azul-noite.",
+      "html": "<div class=\"ds-posto\"><p class=\"ds-posto-topo\"><span>Posto</span><strong>Tia Camilla</strong></p><p class=\"ds-posto-pe\"><b>Camilla Diniz</b>especialista em natação infantil, de olho em cada aula</p></div>",
+      "css": ".ds-posto{background-color:#fff;border:3px solid #10263d;border-radius:14px;box-shadow:0 1px 2px rgb(16 38 61 / .22),0 12px 26px -14px rgb(16 38 61 / .55);background-image:radial-gradient(circle,#7d93a8 0 2.3px,#7d93a800 2.9px),radial-gradient(circle,#7d93a8 0 2.3px,#7d93a800 2.9px),radial-gradient(circle,#7d93a8 0 2.3px,#7d93a800 2.9px),radial-gradient(circle,#7d93a8 0 2.3px,#7d93a800 2.9px);background-size:14px 14px;background-repeat:no-repeat;background-position:5px 5px,calc(100% - 5px) 5px,5px calc(100% - 5px),calc(100% - 5px) calc(100% - 5px);max-width:300px;font-family:'Atkinson Hyperlegible',system-ui,sans-serif}.ds-posto-topo{margin:0;display:flex;align-items:baseline;justify-content:center;gap:10px;background:#10263d;color:#fff;border-radius:10px 10px 0 0;padding:10px 14px 8px}.ds-posto-topo span{font:800 15px/1 'Big Shoulders Display',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#ffc61a}.ds-posto-topo strong{font:800 30px/1 'Big Shoulders Stencil Display','Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.03em}.ds-posto-pe{margin:0;padding:14px 16px;font-size:16px;line-height:1.35;color:#3b5873}.ds-posto-pe b{display:block;font:900 24px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#10263d;margin-bottom:6px}"
+    },
+    {
+      "name": "Bandeira hasteada",
+      "kind": "custom",
+      "refersTo": "rota-placa",
+      "description": "Estado de curso liberado: pano amarelo com triângulo vermelho no mastro.",
+      "html": "<span class=\"ds-estado\"><svg class=\"ds-flag\" viewBox=\"0 0 26 36\" aria-hidden=\"true\"><rect x=\"2\" y=\"1\" width=\"3\" height=\"34\" rx=\"1.5\" fill=\"#10263d\"/><path d=\"M5 3h19v13H5z\" fill=\"#ffc61a\"/><path d=\"M5 3h19L5 16z\" fill=\"#d62828\"/><path d=\"M5 3h19v13H5z\" fill=\"none\" stroke=\"#10263d\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg> Liberado</span>",
+      "css": ".ds-estado{display:inline-flex;align-items:center;gap:10px;font:700 16px/1.3 'Atkinson Hyperlegible',system-ui,sans-serif;color:#3b5873}.ds-flag{display:block;width:26px;height:36px;flex:none}"
+    },
+    {
+      "name": "Bandeira recolhida",
+      "kind": "custom",
+      "refersTo": "rota-placa",
+      "description": "Estado de curso bloqueado: pano vermelho recolhido junto ao mastro.",
+      "html": "<span class=\"ds-estado\"><svg class=\"ds-flag\" viewBox=\"0 0 26 36\" aria-hidden=\"true\"><rect x=\"2\" y=\"1\" width=\"3\" height=\"34\" rx=\"1.5\" fill=\"#10263d\"></rect><path d=\"M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8Z\" fill=\"#d62828\"></path><path d=\"M4.5 9.6L15.1 7.8L14.1 11L4.5 13.6ZM4.5 17.6L12.6 15.6L11.6 18.8L4.5 21.2ZM4.5 24.4L10.4 22.6L9.8 24.8L4.5 26.6Z\" fill=\"#ffc61a\"></path><path d=\"M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8\" fill=\"none\" stroke=\"#10263d\" stroke-width=\"2\" stroke-linejoin=\"round\"></path></svg> Bloqueado</span>",
+      "css": ".ds-estado{display:inline-flex;align-items:center;gap:10px;font:700 16px/1.3 'Atkinson Hyperlegible',system-ui,sans-serif;color:#5a7186}.ds-flag{display:block;width:26px;height:36px;flex:none}"
+    },
+    {
+      "name": "Placa da rota (Posto)",
+      "kind": "custom",
+      "refersTo": "rota-placa",
+      "description": "Placa de posto com numeral estêncil. O Posto 1 vai em amarelo-sol.",
+      "html": "<div class=\"ds-rota\"><span class=\"ds-rota-p ds-rota-1\">1</span><span class=\"ds-rota-p\">2</span><span class=\"ds-rota-p\">3</span></div>",
+      "css": ".ds-rota{display:flex;gap:16px;padding:16px;background:#0b5fa5}.ds-rota-p{display:grid;place-items:center;width:84px;height:84px;background:#fff;color:#10263d;border:3px solid #10263d;border-radius:12px;box-shadow:0 1px 2px rgb(16 38 61 / .22),0 12px 26px -14px rgb(16 38 61 / .55);font:800 76px/1 'Big Shoulders Stencil Display','Big Shoulders Display',sans-serif;padding-top:4px}.ds-rota-1{background:#ffc61a}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Campo com 54px de altura e foco em contorno azul-noite.",
+      "html": "<div class=\"ds-campo\"><label for=\"ds-n\">Seu nome</label><input id=\"ds-n\" value=\"Mariana\"></div>",
+      "css": ".ds-campo{display:grid;gap:6px;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:#10263d;max-width:320px}.ds-campo label{font-weight:700}.ds-campo input{width:100%;min-height:54px;padding:10px 14px;font:inherit;color:#10263d;background:#fff;border:2px solid #6c89a0;border-radius:10px}.ds-campo input:focus-visible{outline:3px solid #10263d;outline-offset:2px;border-color:#10263d}"
+    },
+    {
+      "name": "Selo Recomendado",
+      "kind": "chip",
+      "refersTo": "recomendado",
+      "description": "Selo amarelo com bandeira de pano branco, sobre o plano anual.",
+      "html": "<p class=\"ds-rec\"><svg viewBox=\"0 0 26 36\" aria-hidden=\"true\"><rect x=\"2\" y=\"1\" width=\"3\" height=\"34\" rx=\"1.5\" fill=\"#10263d\"/><path d=\"M5 3h19v13H5z\" fill=\"#fff\"/><path d=\"M5 3h19L5 16z\" fill=\"#d62828\"/><path d=\"M5 3h19v13H5z\" fill=\"none\" stroke=\"#10263d\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>Recomendado</p>",
+      "css": ".ds-rec{display:inline-flex;align-items:center;gap:8px;margin:0;padding:5px 12px 5px 8px;background:#ffc61a;color:#10263d;border:3px solid #10263d;border-radius:8px;font:800 18px/1 'Big Shoulders Display','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.05em}.ds-rec svg{width:18px;height:26px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Área Vigiada",
+    "overview": "O site é o posto de guarda-vidas da praia brasileira. A bandeira vermelha e amarela diz \"aqui tem um adulto olhando\", e isso vira a promessa do método: segurança antes de técnica, com o pai ao alcance do braço. Os campos de cor são grandes e chapados (azul de mar, azul-noite, céu claro). As informações vêm em placas esmaltadas aparafusadas, e o percurso do método é uma rota de Posto 1 a 6. A hierarquia vem da escala: numerais de posto gigantes em estêncil, títulos condensados em caixa-alta e corpo humanista legível.\n\nO sistema recusa o padrão da categoria de natação infantil: azul-piscina pastel, ondas, criança de desenho e grade de cards com ícone em círculo. A única nota manuscrita é a assinatura \"Tia Camilla\" e a citação dela, em Caveat. O contraste com a placa fria é a pessoa real.\n\nA leitura é pensada para uma mãe no celular, com uma mão, à noite. Alvos de toque de 44px ou mais, foco visível em 3px e contraste AA são parte do sistema, não ajuste posterior.",
+    "keyCharacteristics": [
+      "Campos chapados de azul-mar (#0b5fa5) e azul-noite (#10263d), sem gradiente decorativo.",
+      "Vermelho racionado à bandeira, ao botão vermelho de ação e à faixa do rodapé.",
+      "Placas brancas com borda de 3px em azul-noite, cantos de 14px, sombra curta e quatro parafusos.",
+      "Numerais de posto em estêncil (Big Shoulders Stencil Display 800), de 32px a 168px.",
+      "Estado de curso por bandeira: hasteada (liberado) e recolhida (bloqueado).",
+      "Rota única Posto 1 a 6, a mesma na home, na página de curso, no checkout e na área do aluno."
+    ],
+    "rules": [
+      {
+        "name": "The Red Is Rationed Rule",
+        "body": "O vermelho (#d62828) pertence à bandeira e à ação de compra. Se aparecer num terceiro lugar, o sinal \"bandeira\" se dilui.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Field Rule",
+        "body": "Seções inteiras são uma só cor: céu, mar, noite ou branco. Nada de degradê de fundo. A única diagonal é o corte da bandeira do hero e a faixa de 10px do rodapé (vermelho 50% e amarelo 50%).",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Focus Rule",
+        "body": "Foco visível é um anel de 3px em azul-noite (offset 3px). Sobre as seções escuras (`.escuro`) vira amarelo-sol, e dentro de placa dentro dessas seções volta a azul-noite.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stencil Is For Numbers Rule",
+        "body": "A fonte estêncil serve só a numerais de posto e de aula. Palavras ficam na Big Shoulders comum.",
+        "section": "typography"
+      },
+      {
+        "name": "The Scale Is The Hierarchy Rule",
+        "body": "Peso e cor não separam níveis; escala separa. Títulos são maiores que tudo por um salto claro, e o corpo fica em 18px.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Shadow Rule",
+        "body": "Existe uma sombra de placa. Ela é suave e baixa; sombra dura e deslocada não faz parte deste mundo.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar o vermelho (#d62828) só na bandeira e na ação de compra; use amarelo-sol (#ffc61a) para a ação principal e para estados \"liberado\".",
+      "**Do** prender fatos em placas (borda de 3px azul-noite, 14px de raio, quatro parafusos) em vez de cards soltos.",
+      "**Do** carregar o estado do curso com a bandeira hasteada (liberado) ou recolhida (bloqueado) e com texto escrito ao lado.",
+      "**Do** manter a rota Posto 1 a 6 igual em todas as telas e usar numerais estêncil para os postos.",
+      "**Do** escalar para hierarquia: título em Big Shoulders 900 caixa-alta, corpo em Atkinson 18px.",
+      "**Do** manter alvos de toque de 44px ou mais, foco visível em 3px e texto de aviso de segurança sempre legível, nunca em letra miúda."
+    ],
+    "donts": [
+      "**Don't** usar azul-piscina pastel, ondas, ilustração de criança de desenho ou grade de cards com ícone em círculo.",
+      "**Don't** usar estêncil em palavras; ele é para numerais.",
+      "**Don't** espalhar o vermelho em fundos de seção, links ou ícones.",
+      "**Don't** usar sombra dura e deslocada ou degradê de fundo de seção.",
+      "**Don't** usar a Caveat em corpo de texto ou botões.",
+      "**Don't** marcar estado só por cor: bandeira e texto andam juntos."
+    ]
+  }
+}

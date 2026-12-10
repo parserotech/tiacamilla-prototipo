@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="pt-BR" class="abrindo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#174a73">
+<title>Tia Camilla Natação (protótipo, cores originais)</title>
+<meta name="description" content="Protótipo do site de cursos em vídeo da Tia Camilla Natação.">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/big-shoulders-display-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/big-shoulders-display-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Big Shoulders Stencil Display";font-style:normal;font-weight:800;font-display:swap;src:url("assets/fonts/big-shoulders-stencil-display-800-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Big Shoulders Stencil Display";font-style:normal;font-weight:800;font-display:swap;src:url("assets/fonts/big-shoulders-stencil-display-800-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/atkinson-hyperlegible-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/atkinson-hyperlegible-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/atkinson-hyperlegible-700-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/atkinson-hyperlegible-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Caveat";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/caveat-600-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Caveat";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/caveat-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --mar:#1b6b7e;--noite:#174a73;--vermelho:#1b6b7e;--sol:#f5b32e;--aqua:#7cc5d0;--ceu:#e6f5f9;
+  --ceu-2:#d4ecf2;--tinta:#24506f;--tinta-2:#3d6382;--linha:#b9e0e8;--erro:#b42318;
+  --mar-claro:#d6eef3;--noite-claro:#b9e0e8;--apagado:#4a6b7d;
+  --f-corpo:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --f-titulo:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --f-numero:"Big Shoulders Stencil Display","Big Shoulders Display",sans-serif;
+  --f-mao:"Caveat",cursive;
+  --sombra:0 1px 2px rgb(23 74 115 / .22),0 12px 26px -14px rgb(23 74 115 / .55);
+  --parafuso:radial-gradient(circle,#5f93a6 0 2.3px,#5f93a600 2.9px);
+  --sair:cubic-bezier(.16,1,.3,1);
+  --margem:clamp(20px,4vw,40px);
+  --secao:clamp(64px,9vw,120px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--mar) var(--ceu);caret-color:var(--mar);scroll-padding-top:16px}
+body{margin:0;background:var(--ceu);color:var(--tinta);font:400 18px/1.55 var(--f-corpo)}
+::selection{background:var(--sol);color:var(--noite)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--ceu)}
+::-webkit-scrollbar-thumb{background:var(--mar);border:3px solid var(--ceu);border-radius:8px}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--mar);text-decoration-thickness:2px;text-underline-offset:.22em}
+a:hover{color:var(--noite)}
+p,h1,h2,h3,blockquote,figure,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance}
+p,li,dd,blockquote{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--noite);outline-offset:3px}
+.escuro :focus-visible{outline-color:var(--sol)}
+.escuro .placa :focus-visible{outline-color:var(--noite)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.conteudo{max-width:1200px;margin:0 auto;padding-inline:var(--margem)}
+.ic{display:inline-block;flex:none;width:1.15em;height:1.15em}
+
+/* botões */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 24px;border-radius:12px;border:3px solid transparent;font-weight:700;font-size:18px;line-height:1.15;text-align:center;text-decoration:none;transition:transform .25s var(--sair),background-color .2s}
+.bt:hover{transform:translateY(-2px)}
+.bt:active{transform:translateY(1px)}
+.bt-grande{min-height:62px;padding:0 30px;font-size:20px}
+.bt-sol{background:var(--sol);color:var(--noite);border-color:var(--noite);box-shadow:var(--sombra)}
+.bt-sol:hover{background:#f8c552}
+.bt-vermelho{background:var(--vermelho);color:#fff;box-shadow:var(--sombra)}
+.bt-vermelho:hover{background:#14566a}
+.bt-noite{background:var(--noite);color:#fff}
+.bt-noite:hover{background:#235a87}
+.bt-contorno{background:#fff;color:var(--noite);border-color:var(--noite)}
+.bt-contorno:hover{background:var(--ceu)}
+.bt-contorno-claro{background:transparent;color:#fff;border-color:#fff}
+.bt-contorno-claro:hover{background:rgb(255 255 255 / .12)}
+.bt-link{display:inline-flex;align-items:center;gap:.4em;min-height:44px;padding:0 2px;background:none;border:0;font-weight:700;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.24em}
+.bt-link:hover{text-decoration-thickness:3px}
+
+/* placa esmaltada */
+.placa{background-color:#fff;color:var(--noite);border:3px solid var(--noite);border-radius:14px;box-shadow:var(--sombra);
+  background-image:var(--parafuso),var(--parafuso),var(--parafuso),var(--parafuso);background-size:14px 14px;background-repeat:no-repeat;
+  background-position:5px 5px,calc(100% - 5px) 5px,5px calc(100% - 5px),calc(100% - 5px) calc(100% - 5px)}
+
+/* bandeirinhas de estado */
+.estado-bandeira{width:26px;height:36px;flex:none}
+
+/* topo */
+.aviso-prototipo{background:var(--ceu-2);color:var(--tinta-2);font-size:13px;line-height:1.3;text-align:center;padding:6px 16px}
+.topo{background:var(--ceu)}
+.topo-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;min-height:70px;padding-block:8px}
+.marca{display:flex;align-items:flex-end;gap:8px;min-height:44px;padding:0;background:none;border:0;color:var(--noite)}
+.marca svg{width:22px;height:38px}
+.marca-texto{display:flex;flex-direction:column;align-items:flex-start}
+.marca-nome{font:600 31px/.85 var(--f-mao)}
+.marca-sub{font:800 12px/1.2 var(--f-titulo);letter-spacing:.32em;text-transform:uppercase;margin-top:3px}
+.nav{display:flex;align-items:center;gap:2px}
+.nav-item{min-height:44px;padding:0 12px;background:none;border:0;font-weight:700;font-size:17px;color:var(--noite);text-decoration:none}
+.nav-item[aria-current="page"]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.45em;text-decoration-color:var(--mar)}
+.nav-item:hover{color:var(--mar)}
+.nav-aluno{border:2px solid var(--noite);border-radius:10px;margin-left:6px;padding:0 14px}
+.nav-aluno[aria-current="page"]{background:var(--noite);color:#fff;text-decoration:none}
+@media (max-width:379px){.nav-cursos{display:none}}
+@media (max-width:520px){.nav-inicio{display:none}.nav-item{font-size:15px;padding:0 8px}.nav-aluno{margin-left:4px;padding:0 10px}.marca-nome{font-size:26px}.marca svg{width:18px;height:32px}.marca{gap:6px}.topo-in{min-height:62px;column-gap:8px}}
+
+/* hero: a bandeira */
+.hero{position:relative;background:var(--aqua);overflow:hidden;isolation:isolate}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr)}
+.hero-texto{position:relative;isolation:isolate;background:var(--noite);color:#fff;margin-inline:calc(var(--margem) * -1);padding:26px var(--margem) 74px;clip-path:polygon(0 0,100% 0,100% calc(100% - 70px),0 100%)}
+.hero-texto::before{content:"";position:absolute;z-index:-1;top:0;right:0;width:34%;height:230px;background:var(--aqua);clip-path:polygon(0 0,100% 0,100% 100%)}
+.hero-titulo{font:900 clamp(44px,12.4vw,64px)/1 var(--f-titulo);text-transform:uppercase;letter-spacing:.005em;max-width:13ch}
+.faixa{background:linear-gradient(var(--sol),var(--sol)) 0 55% / 100% .96em no-repeat;color:var(--noite);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero-sub{margin-top:16px;font-size:18px;line-height:1.45;max-width:31em}
+.hero-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:20px}
+.hero-acoes .bt-sol{width:100%}
+.plaquinhas{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
+.plaquinha{display:flex;flex-direction:column;gap:3px;padding:16px 20px 14px;border-width:2px;border-radius:10px}
+.plaquinha:last-child{grid-column:1 / -1}
+.plaquinha strong{font:800 21px/1 var(--f-titulo);text-transform:uppercase;letter-spacing:.01em}
+.plaquinha span{font-size:15px;line-height:1.3;color:var(--tinta-2)}
+.hero-posto{position:relative;padding:18px 0 40px 76px}
+.mastro{position:absolute;left:28px;top:0;bottom:0;width:12px;background:var(--noite);border-radius:6px 6px 0 0}
+.mastro::before{content:"";position:absolute;left:-4px;top:-2px;width:20px;height:12px;border-radius:6px;background:var(--noite)}
+.bandeira-mastro{position:absolute;left:38px;top:8px;width:92px;height:66px;--subir:90px}
+.pano{transform-box:fill-box;transform-origin:0 50%}
+.placa-camilla{position:relative;margin-top:66px;display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-areas:"topo topo" "foto pe";overflow:visible}
+.placa-camilla::before,.placa-camilla::after{content:"";position:absolute;left:-39px;width:39px;height:10px;background:var(--noite)}
+.placa-camilla::before{top:34px}
+.placa-camilla::after{bottom:34px}
+.placa-camilla-topo{grid-area:topo;display:flex;align-items:baseline;justify-content:center;gap:10px;background:var(--noite);color:#fff;border-radius:10px 10px 0 0;padding:10px 14px 8px}
+.placa-camilla-topo span{font:800 15px/1 var(--f-titulo);letter-spacing:.24em;text-transform:uppercase;color:var(--sol)}
+.placa-camilla-topo strong{font:800 30px/1 var(--f-numero);text-transform:uppercase;letter-spacing:.03em}
+.placa-camilla img{grid-area:foto;width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 30%;background:#fff;border-radius:0 0 0 10px}
+.placa-camilla-pe{grid-area:pe;align-self:center;padding:14px 16px;font-size:16px;line-height:1.35;color:var(--tinta-2)}
+.placa-camilla-pe strong{display:block;font:900 24px/1 var(--f-titulo);text-transform:uppercase;color:var(--noite);margin-bottom:6px}
+@media (prefers-reduced-motion:no-preference){
+  .abrindo .bandeira-mastro{animation:hastear 1.5s var(--sair) .15s both}
+  .abrindo .pano{animation:tremular 1.7s ease-in-out 1s 2}
+}
+@keyframes hastear{from{transform:translateY(var(--subir))}to{transform:none}}
+@keyframes tremular{0%,100%{transform:none}35%{transform:skewY(-5deg) scaleX(.93)}70%{transform:skewY(3deg) scaleX(.97)}}
+@media (min-width:600px){
+  .hero-titulo{font-size:clamp(56px,9vw,80px)}
+  .hero-acoes .bt-sol{width:auto}
+  .plaquinhas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .plaquinha:last-child{grid-column:auto}
+  .placa-camilla{max-width:460px;grid-template-columns:180px minmax(0,1fr)}
+}
+@media (min-width:960px){
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--noite);clip-path:polygon(0 0,66% 0,50% 100%,0 100%)}
+  .hero-in{grid-template-columns:minmax(0,1fr) 360px;column-gap:48px;align-items:center;padding-bottom:64px}
+  .hero-texto{background:none;clip-path:none;margin:0;padding:clamp(36px,6vh,64px) 0 24px}
+  .hero-texto::before{content:none}
+  .hero-titulo{font-size:clamp(64px,6.3vw,92px);max-width:11.5ch}
+  .hero-sub{font-size:20px;max-width:29em}
+  .plaquinhas{max-width:540px}
+  .hero-posto{align-self:stretch;padding:0 0 0 76px}
+  .bandeira-mastro{top:30px;width:120px;height:86px;--subir:200px}
+  .mastro{top:22px}
+  .placa-camilla{margin-top:150px;max-width:none;grid-template-columns:1fr;grid-template-areas:"topo" "foto" "pe"}
+  .placa-camilla img{border-radius:0}
+  .placa-camilla-pe{padding:14px 18px 18px}
+  .placa-camilla::before{top:60px}
+  .placa-camilla::after{bottom:60px}
+}
+
+/* regra do posto */
+.regra-sec{position:relative;z-index:2;padding-top:28px}
+.placa-regra{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px 32px;padding:26px clamp(20px,4vw,48px);border-width:4px;border-color:var(--mar)}
+.pictograma{width:clamp(76px,11vw,128px);height:auto}
+.regra-titulo{font:900 clamp(27px,3.6vw,46px)/1 var(--f-titulo);text-transform:uppercase;color:var(--noite);max-width:24ch}
+.placa-regra p{margin-top:12px;max-width:64ch;color:var(--tinta-2)}
+@media (max-width:599px){.placa-regra{grid-template-columns:1fr}.pictograma{width:84px}}
+@media (min-width:960px){.regra-sec{margin-top:-52px;padding-top:0}}
+
+/* rota posto 1 a 6 */
+.secao{padding-block:var(--secao)}
+.titulo-1{font:900 clamp(42px,6vw,76px)/.92 var(--f-titulo);text-transform:uppercase;color:var(--noite)}
+.titulo-2{font:900 clamp(38px,5.2vw,68px)/.94 var(--f-titulo);text-transform:uppercase}
+.titulo-3{font:800 24px/1.05 var(--f-titulo);text-transform:uppercase;letter-spacing:.03em}
+.intro{margin-top:16px;font-size:19px;max-width:54ch}
+.rota-sec{background:var(--mar);color:#fff;margin-top:var(--secao)}
+.rota-sec .intro{color:var(--mar-claro)}
+.rota{list-style:none;margin:44px 0 0;padding:0;position:relative;display:grid}
+.rota::before{content:"";position:absolute;left:39px;top:42px;bottom:60px;width:6px;border-radius:3px;background:var(--sol)}
+.rota-bt{display:grid;grid-template-columns:84px minmax(0,1fr);gap:20px;width:100%;padding:0 0 32px;background:none;border:0;text-align:left;color:#fff;border-radius:14px}
+.rota-item:last-child .rota-bt{padding-bottom:0}
+.rota-placa{position:relative;z-index:1;display:grid;place-items:center;height:84px;background:#fff;color:var(--noite);border:3px solid var(--noite);border-radius:12px;box-shadow:var(--sombra);transition:transform .3s var(--sair)}
+.rota-item:first-child .rota-placa{background:var(--sol)}
+.rota-num{font:800 76px/1 var(--f-numero);margin-top:4px}
+.rota-item{display:flex}
+.rota-texto{display:flex;flex-direction:column;align-items:flex-start;padding-top:6px}
+.rota-nome{display:block;font:900 30px/1 var(--f-titulo);text-transform:uppercase}
+.rota-frase{display:block;margin-top:6px;color:var(--mar-claro);max-width:34ch}
+.rota-comece{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:6px;background:var(--sol);color:var(--noite);font-weight:700;font-size:15px;line-height:1.2}
+.rota-ver{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.24em}
+.rota-bt:hover .rota-placa{transform:translateY(-4px) rotate(-2deg)}
+.rota-bt:hover .rota-ver{text-decoration-thickness:3px}
+@media (min-width:1100px){
+  .rota{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+  .rota::before{left:calc((100% - 120px) / 12);right:calc((100% - 120px) / 12);top:57px;bottom:auto;width:auto;height:6px}
+  .rota-bt{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px;padding:0;height:100%}
+  .rota-ver{padding-top:16px}
+  .rota-placa{height:120px}
+  .rota-num{font-size:112px}
+}
+
+/* camilla */
+.camilla-grid{display:grid;gap:44px;grid-template-columns:minmax(0,1fr)}
+.camilla-grid .titulo-2{color:var(--noite)}
+.camilla-texto{margin-top:18px;font-size:19px;max-width:52ch}
+.citacao{margin-top:30px;font:600 clamp(32px,3.8vw,46px)/1.1 var(--f-mao);color:var(--mar);max-width:20em}
+.assinatura{display:block;margin-top:12px;font:600 30px/1 var(--f-mao);color:var(--noite)}
+.ficha{padding:14px 26px}
+.ficha div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:2px 16px;padding:14px 0;border-bottom:2px dotted #9fd0da}
+.ficha div:last-child{border-bottom:0}
+.ficha dt{font:800 18px/1.3 var(--f-titulo);text-transform:uppercase;letter-spacing:.05em;color:var(--tinta-2)}
+.ficha dd{font-weight:700}
+.whats{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:22px;font-weight:700;font-size:19px}
+@media (max-width:420px){.ficha div{grid-template-columns:1fr}}
+@media (min-width:900px){.camilla-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:72px;align-items:start}.ficha{margin-top:12px}}
+
+/* depoimentos */
+.depo-sec{background:#fff}
+.depo-sec .titulo-2{color:var(--noite)}
+.depos{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:40px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.depo{display:flex;flex-direction:column;gap:14px;padding-top:20px;border-top:4px solid var(--noite)}
+.depo blockquote{font-size:20px;line-height:1.5}
+.depo-quem{color:var(--tinta-2)}
+.depo-quem strong{color:var(--noite)}
+.depo-exemplo{align-self:flex-start;padding:2px 9px;border:2px dashed #5f93a6;border-radius:6px;font-size:14px;font-weight:700;color:var(--tinta-2)}
+
+/* planos */
+.planos-sec{background:var(--noite);color:#fff}
+.planos-sec .intro{color:var(--noite-claro)}
+.planos-grid{display:grid;gap:44px 32px;margin-top:48px;grid-template-columns:minmax(0,1fr)}
+.gratis{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.gratis .quadro{width:100%;cursor:pointer}
+.gratis .titulo-3{margin-top:6px;color:var(--sol)}
+.gratis p{color:var(--noite-claro)}
+.plano-anual{position:relative;padding:34px 26px 26px;border-width:4px;border-color:var(--sol)}
+.plano-nome{font:900 34px/1 var(--f-titulo);text-transform:uppercase}
+.recomendado{position:absolute;top:-22px;right:18px;display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 8px;background:var(--sol);color:var(--noite);border:3px solid var(--noite);border-radius:8px;font:800 18px/1 var(--f-titulo);text-transform:uppercase;letter-spacing:.05em}
+.recomendado .estado-bandeira{width:18px;height:26px}
+.preco{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:16px;font-variant-numeric:tabular-nums}
+.preco-valor{font:900 68px/.9 var(--f-titulo)}
+.preco-por{font-size:20px;font-weight:700;color:var(--tinta-2)}
+.preco-mes{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:6px;background:var(--ceu);font-weight:700;color:var(--mar)}
+.inclui{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:10px}
+.inclui li{display:flex;gap:10px;align-items:flex-start}
+.inclui .ic{margin-top:3px;color:var(--mar)}
+.plano-anual .bt{width:100%}
+.plano-linha{display:grid;gap:6px;padding:22px 0;border-top:2px solid #2d6389}
+.plano-linha:last-child{border-bottom:2px solid #2d6389}
+.plano-linha h3{font:900 28px/1 var(--f-titulo);text-transform:uppercase}
+.plano-linha p{color:var(--noite-claro)}
+.plano-linha .preco-linha{font:900 36px/1 var(--f-titulo);color:#fff;font-variant-numeric:tabular-nums}
+.plano-linha .bt{justify-self:start;margin-top:8px}
+.reembolso{display:flex;gap:10px;align-items:center;margin-top:40px;color:var(--noite-claro)}
+@media (min-width:1000px){.planos-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr) minmax(0,.92fr);align-items:start}}
+
+/* quadro de vídeo */
+.quadro{position:relative;aspect-ratio:16 / 9;display:grid;place-items:center;overflow:hidden;isolation:isolate;border:3px solid var(--noite);border-radius:14px;background:#cde9ef}
+.quadro-cena{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.quadro-tag{position:absolute;top:10px;left:10px;padding:6px 10px 5px;border-radius:6px;background:var(--noite);color:#fff;font:800 16px/1 var(--f-titulo);letter-spacing:.08em;text-transform:uppercase}
+.quadro-dur{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:6px;background:#fff;color:var(--noite);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.quadro-play{display:grid;place-items:center;width:clamp(64px,10vw,92px);aspect-ratio:1;border-radius:50%;border:3px solid var(--noite);background:var(--sol);color:var(--noite);box-shadow:var(--sombra);transition:transform .25s var(--sair)}
+.quadro-play svg{width:46%;height:46%}
+.quadro-play:hover{transform:scale(1.05)}
+.quadro-estado{position:absolute;left:10px;bottom:10px;padding:3px 9px;border-radius:6px;background:var(--noite);color:#fff;font-weight:700;font-size:15px}
+.quadro-fechado{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px 14px;padding:10px 12px 10px 14px;background:var(--noite);color:#fff;font-weight:700;font-size:15px;line-height:1.3;border-top:3px solid var(--sol)}
+.quadro-fechado p{flex:1 1 0;min-width:0}
+.quadro-fechado .bt{flex:none;min-height:44px;padding:0 14px;font-size:16px}
+@media (min-width:700px){.quadro-fechado{padding:14px 18px;font-size:18px;gap:16px}.quadro-fechado .bt{min-height:52px;padding:0 22px;font-size:18px}}
+.quadro-fechado .estado-bandeira{display:none}
+@media (min-width:700px){.quadro-fechado .estado-bandeira{display:block}}
+
+/* curso */
+.tela{padding-block:28px 96px}
+.rota-mini ol{list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.rota-mini ol::before{content:"";position:absolute;left:calc((100% - 40px) / 12);right:calc((100% - 40px) / 12);top:22px;height:4px;border-radius:2px;background:var(--mar)}
+.rota-mini-bt{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-height:44px;padding:0 0 4px;background:none;border:0;color:var(--noite);border-radius:10px}
+.rota-mini-num{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;background:#fff;border:3px solid var(--noite);border-radius:10px;font:800 36px/1 var(--f-numero);transition:transform .25s var(--sair)}
+.rota-mini-bt:hover .rota-mini-num{transform:translateY(-3px)}
+.rota-mini-bt[aria-current="page"] .rota-mini-num{background:var(--sol);transform:scale(1.1)}
+.rota-mini-nome{font-size:14px;font-weight:700;line-height:1.2;text-align:center}
+.rota-mini-bt[aria-current="page"] .rota-mini-nome{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em;text-decoration-color:var(--mar)}
+@media (max-width:719px){.rota-mini-nome{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (min-width:720px){.rota-mini-num{width:56px;height:56px;font-size:44px}.rota-mini ol::before{top:27px}}
+.curso-grid{display:grid;gap:48px 64px;margin-top:40px}
+.curso-cabeca{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"placa titulo" "corpo corpo";gap:22px 22px;align-items:center}
+.curso-placa{grid-area:placa;display:grid;justify-items:center;padding:10px 14px 8px;border-radius:14px;background:var(--noite);color:var(--sol);box-shadow:var(--sombra)}
+.curso-placa-posto{font:800 15px/1 var(--f-titulo);letter-spacing:.24em;text-transform:uppercase;color:#fff}
+.curso-placa-num{font:800 clamp(84px,13vw,168px)/.92 var(--f-numero)}
+.curso-titulo{grid-area:titulo}
+.estado-curso{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;color:var(--tinta-2)}
+.curso-corpo{grid-area:corpo}
+.curso-texto{font-size:20px;max-width:36em}
+.curso-dados{margin-top:12px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.acoes-bts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;max-width:560px;margin-top:26px}
+.acoes-bts .bt{width:100%;min-height:58px}
+.acoes-link{margin-top:8px}
+.aulas{list-style:none;margin:14px 0 0;padding:0;border-top:3px solid var(--noite)}
+.aula-bt{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:68px;padding:12px 10px;background:none;border:0;border-bottom:2px solid var(--linha);text-align:left;color:var(--tinta)}
+.aula-bt:hover{background:#fff}
+.aula-bt[aria-current="true"]{background:#fff;box-shadow:inset 0 0 0 3px var(--noite);border-radius:10px}
+.aula-n{font:800 34px/1 var(--f-numero);color:var(--mar);text-align:center}
+.aula-nome{font-weight:700;line-height:1.3}
+.aula-dur{display:block;margin-top:2px;font-weight:400;font-size:15px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.aula-status{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:var(--mar)}
+.aula-status.st-fechada{color:var(--apagado)}
+.aula-status.st-gratis{padding:2px 8px;border-radius:6px;background:var(--sol);color:var(--noite)}
+@media (min-width:960px){.curso-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+
+/* checkout */
+.checkout-grid{display:grid;gap:28px;margin-top:22px;grid-template-areas:"resumo" "form" "pagar"}
+.resumo{grid-area:resumo;padding:20px 24px}
+.resumo-nome{margin-top:10px;font-weight:700;font-size:19px}
+.resumo-desc{color:var(--tinta-2)}
+.resumo-preco{margin-top:10px;font:900 44px/1 var(--f-titulo);font-variant-numeric:tabular-nums}
+.resumo-mes{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:6px;background:var(--ceu);color:var(--mar);font-weight:700}
+.resumo-reembolso{margin-top:12px;font-size:16px;color:var(--tinta-2)}
+.checkout-form{grid-area:form;display:grid;gap:32px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{padding:0;margin-bottom:12px}
+.opcoes{display:grid;gap:10px}
+.opcao{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;min-height:60px;padding:12px 16px;background:#fff;border:2px solid #6aaebd;border-radius:12px;text-align:left;color:var(--tinta)}
+.opcao::before{content:"";grid-row:1 / span 2;width:22px;height:22px;border:2px solid var(--noite);border-radius:50%;background:#fff}
+.opcao:hover{border-color:var(--noite)}
+.opcao[aria-pressed="true"]{border:3px solid var(--noite);padding:11px 15px;background:#fff3d6}
+.opcao[aria-pressed="true"]::before{background:radial-gradient(circle,var(--noite) 0 5px,#fff 5.5px)}
+.opcao-nome{font-weight:700}
+.opcao-det{grid-column:2;font-size:15px;color:var(--tinta-2)}
+.opcao-preco{grid-column:3;grid-row:1 / span 2;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.postos-escolha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opcao-posto{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px;background:#fff;border:2px solid #6aaebd;border-radius:12px;text-align:left;font-weight:700;line-height:1.2;color:var(--tinta)}
+.opcao-posto:hover{border-color:var(--noite)}
+.opcao-posto[aria-pressed="true"]{border:3px solid var(--noite);padding:5px 11px;background:#fff3d6}
+.opcao-posto-num{font:800 32px/1 var(--f-numero);color:var(--mar)}
+.campo{display:grid;gap:6px}
+.campo + .campo{margin-top:16px}
+.campo label{font-weight:700}
+.campo input{width:100%;min-height:54px;padding:10px 14px;font:inherit;color:var(--noite);background:#fff;border:2px solid #4e8a9b;border-radius:10px}
+.campo input:focus-visible{outline:3px solid var(--noite);outline-offset:2px;border-color:var(--noite)}
+.campo input[aria-invalid="true"]{border-color:var(--erro);background:#fff6f5}
+.erro{display:flex;gap:8px;align-items:flex-start;font-size:16px;font-weight:700;color:var(--erro)}
+.erro:empty{display:none}
+.erro-geral{margin-bottom:12px}
+.pagamentos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pagamentos .opcao{grid-template-columns:24px minmax(0,1fr)}
+.miudo{margin-top:12px;font-size:15px;color:var(--tinta-2)}
+.pagar-desk{display:none}
+.pagar-movel{grid-area:pagar;position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-inline:calc(var(--margem) * -1);padding:12px var(--margem) calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--noite);box-shadow:0 -10px 24px -16px rgb(23 74 115 / .6)}
+.pagar-movel .erro{flex-basis:100%;font-size:15px}
+.pagar-movel > div{display:contents}
+.pagar-movel-preco{display:block;flex:1 1 auto;font:900 30px/1 var(--f-titulo);font-variant-numeric:tabular-nums}
+.pagar-movel-nome{order:-1;flex-basis:100%;font-size:14px;line-height:1.3;color:var(--tinta-2);text-wrap:balance}
+@media (min-width:600px){.postos-escolha{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){
+  .checkout-grid{grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"form resumo";column-gap:56px;align-items:start}
+  .resumo{position:sticky;top:20px;padding:28px}
+  .pagar-desk{display:block;margin-top:22px}
+  .pagar-desk .bt{width:100%}
+  .pagar-movel{display:none}
+}
+
+/* área do aluno */
+.aviso-aluno{margin-top:12px;font-size:19px;color:var(--tinta-2)}
+.meus{list-style:none;margin:32px 0 0;padding:0;border-top:3px solid var(--noite)}
+.meu{display:grid;grid-template-columns:52px 28px minmax(0,1fr);grid-template-areas:"num flag info" ". . acao";gap:10px 14px;align-items:center;padding:20px 0;border-bottom:2px solid var(--linha)}
+.meu-num{grid-area:num;font:800 60px/1 var(--f-numero);text-align:center;color:var(--mar)}
+.meu-fechado .meu-num{color:var(--apagado)}
+.meu .estado-bandeira{grid-area:flag}
+.meu-info{grid-area:info}
+.meu .bt{grid-area:acao;justify-self:start;min-height:48px;font-size:17px;padding:0 20px}
+.meu-nome{font:900 28px/1 var(--f-titulo);text-transform:uppercase}
+.meu-estado{margin-top:4px;color:var(--tinta-2)}
+.segmentos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:300px;margin:10px 0 0;padding:0}
+.segmentos li{height:10px;border-radius:3px;background:#cbe6ec}
+.segmentos .seg-feito{background:var(--mar)}
+.segmentos .seg-livre{background:#fff;border:2px solid var(--mar)}
+.aluno-assinar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:28px}
+@media (min-width:720px){.meu{grid-template-columns:72px 32px minmax(0,1fr) auto;grid-template-areas:"num flag info acao"}.meu .bt{justify-self:end}}
+
+/* player */
+.aula-grid{display:grid;gap:44px 48px}
+.titulo-aula{font:900 clamp(34px,4.4vw,56px)/.95 var(--f-titulo);text-transform:uppercase;color:var(--noite)}
+.aula-meta{margin:10px 0 18px;font-weight:700;color:var(--tinta-2)}
+.aula-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:16px}
+.aula-lembrete{display:flex;gap:14px;align-items:center;margin-top:24px;padding:14px 22px;border-color:var(--mar)}
+.aula-lembrete svg{width:40px;height:40px;flex:none}
+@media (min-width:1000px){.aula-grid{grid-template-columns:minmax(0,1fr) 340px}}
+
+/* rodapé */
+.rodape{position:relative;background:var(--noite);color:#fff;padding:52px 0 calc(40px + env(safe-area-inset-bottom))}
+.rodape::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(100deg,var(--aqua) 50%,#f5b32e 50%)}
+.rodape-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px}
+.rodape .marca-nome{font-size:36px;color:#fff}
+.rodape-links{display:flex;flex-wrap:wrap;gap:4px 24px}
+.rodape a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700}
+.rodape a:hover{color:var(--sol)}
+.planos-sec + .rodape{border-top:2px solid #2d6389}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="modelo">
+<p class="aviso-prototipo">Protótipo para aprovação. Nenhum pagamento é cobrado.</p>
+
+<header class="topo">
+<div class="conteudo topo-in">
+<button class="marca" onClick="{{ irHome }}" aria-label="Tia Camilla Natação, página inicial" aria-current="{{ navInicio }}">
+<svg viewBox="0 0 22 38" aria-hidden="true"><rect x="1" y="1" width="3.5" height="36" rx="1.75" fill="#174a73"></rect><path d="M4.5 3h16v12h-16z" fill="#7cc5d0"></path><path d="M4.5 3h16L4.5 15z" fill="#174a73"></path><path d="M4.5 3h16v12h-16z" fill="none" stroke="#174a73" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+<span class="marca-texto"><span class="marca-nome">Tia Camilla</span><span class="marca-sub">Natação</span></span>
+</button>
+<nav class="nav" aria-label="Principal">
+<button class="nav-item nav-inicio" onClick="{{ irHome }}" aria-current="{{ navInicio }}">Início</button>
+<button class="nav-item nav-cursos" onClick="{{ irCurso }}" aria-current="{{ navCursos }}">Cursos</button>
+<button class="nav-item nav-aluno" onClick="{{ irAluno }}" aria-current="{{ navAluno }}">Área do aluno</button>
+</nav>
+</div>
+</header>
+
+<main>
+<sc-if value="{{ ehHome }}">
+<section class="hero" aria-labelledby="hero-titulo">
+<div class="conteudo hero-in">
+<div class="hero-texto">
+<h1 id="hero-titulo" class="hero-titulo">Seu filho seguro na água, <span class="faixa">com você junto</span></h1>
+<p class="hero-sub">Aulas curtas em vídeo da Camilla Diniz para fazer na piscina com a criança. Primeiro a segurança, depois o nado.</p>
+<div class="hero-acoes">
+<button id="acao-aula-gratis" class="bt bt-sol bt-grande" onClick="{{ aulaGratis }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"></path></svg>Assistir a aula grátis</button>
+<button class="bt-link" onClick="{{ irPlanos }}">Ver planos e preços</button>
+</div>
+<ul class="plaquinhas">
+<li class="placa plaquinha"><strong>6 meses a 7 anos</strong><span>a idade das crianças</span></li>
+<li class="placa plaquinha"><strong>8 a 12 minutos</strong><span>cada aula</span></li>
+<li class="placa plaquinha"><strong>Você junto na água</strong><span>e uma piscina rasa, a de casa ou a do condomínio</span></li>
+</ul>
+</div>
+<div class="hero-posto">
+<span class="mastro" aria-hidden="true"></span>
+<svg class="bandeira-mastro" viewBox="0 0 120 86" aria-hidden="true"><g class="pano"><path d="M2 6C38 0 74 12 116 4V76C74 84 38 72 2 80Z" fill="#7cc5d0"></path><path d="M2 6C38 0 74 12 116 4L2 80Z" fill="#174a73"></path><path d="M2 6C38 0 74 12 116 4V76C74 84 38 72 2 80Z" fill="none" stroke="#174a73" stroke-width="4" stroke-linejoin="round"></path></g></svg>
+<figure class="placa placa-camilla">
+<p class="placa-camilla-topo"><span>Posto</span><strong>Tia Camilla</strong></p>
+<img src="camilla.webp" alt="Camilla Diniz, a Tia Camilla, sorrindo" width="788" height="985" fetchpriority="high">
+<figcaption class="placa-camilla-pe"><strong>Camilla Diniz</strong>especialista em natação infantil, de olho em cada aula</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="regra-sec" aria-labelledby="regra-titulo">
+<div class="conteudo">
+<div class="placa placa-regra">
+<svg class="pictograma" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="14" fill="#e6f5f9"></rect><path d="M66 16A44 44 0 0 1 88 66" fill="none" stroke="#1b6b7e" stroke-width="3.5" stroke-dasharray="1 7" stroke-linecap="round"></path><circle cx="40" cy="30" r="10" fill="#174a73"></circle><path d="M40 47v40" stroke="#174a73" stroke-width="17" stroke-linecap="round"></path><path d="M47 56l29 8" stroke="#174a73" stroke-width="7" stroke-linecap="round"></path><circle cx="87" cy="64" r="7.5" fill="#174a73"></circle><path d="M87 74v18" stroke="#174a73" stroke-width="10" stroke-linecap="round"></path><path d="M2 80h116v24a14 14 0 0 1-14 14H16A14 14 0 0 1 2 104z" fill="#1b6b7e"></path><path d="M2 80h116" stroke="#ffffff" stroke-width="3"></path></svg>
+<div>
+<h2 id="regra-titulo" class="regra-titulo">Criança na água, só com um adulto atento e ao alcance do braço.</h2>
+<p>Os vídeos não substituem essa supervisão nem as aulas com professor, e nenhuma criança está livre do risco de afogamento. Por isso o método começa pela segurança e coloca você dentro da água, junto com a criança.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="rota-sec secao escuro" aria-labelledby="rota-titulo">
+<div class="conteudo">
+<h2 id="rota-titulo" class="titulo-2">O método, do Posto 1 ao 6</h2>
+<p class="intro">Segurança antes de técnica. Cada posto é um curso curto, na ordem em que a criança aprende. Toque num posto para ver as aulas.</p>
+<ol class="rota">
+<sc-for list="{{ modulos }}" as="m">
+<li class="rota-item">
+<button class="rota-bt" onClick="{{ m.abrir }}">
+<span class="rota-placa" aria-hidden="true"><span class="rota-num">{{ m.n }}</span></span>
+<span class="rota-texto">
+<strong class="rota-nome"><span class="sr">Posto {{ m.n }}: </span>{{ m.nome }}</strong>
+<span class="rota-frase">{{ m.frase }}</span>
+<sc-if value="{{ m.primeiro }}"><span class="rota-comece">comece por aqui · aula grátis</span></sc-if>
+<span class="rota-ver">Ver as {{ m.qtd }} aulas<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</span>
+</button>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section class="secao" aria-labelledby="camilla-titulo">
+<div class="conteudo camilla-grid">
+<div>
+<h2 id="camilla-titulo" class="titulo-2">Quem está no posto é a Camilla Diniz</h2>
+<p class="camilla-texto">É ela quem conduz cada aula em vídeo, do mesmo jeito que faz na beira da piscina: você ouve o que fazer e a criança aprende com você ao lado.</p>
+<blockquote class="citacao"><p>Mais do que ensinar a nadar, eu preparo crianças para estarem seguras e confiantes na água.</p><span class="assinatura">Tia Camilla</span></blockquote>
+</div>
+<div>
+<dl class="placa ficha">
+<div><dt>Formação</dt><dd>Educação Física, há mais de 25 anos</dd></div>
+<div><dt>Especialidade</dt><dd>Natação infantil</dd></div>
+<div><dt>Método</dt><dd>Próprio, de sobrevivência aquática</dd></div>
+<div><dt>Família</dt><dd>Mãe de dois</dd></div>
+<div><dt>Presencial</dt><dd>Aulas em Alphaville</dd></div>
+</dl>
+<a class="whats" href="https://wa.me/message/HBDZW3WTG7NYO1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.6 19z"></path></svg>Prefere aula presencial em Alphaville? Fale no WhatsApp</a>
+</div>
+</div>
+</section>
+
+<section class="depo-sec secao" aria-labelledby="depo-titulo">
+<div class="conteudo">
+<h2 id="depo-titulo" class="titulo-2">O que contam os pais</h2>
+<ul class="depos">
+<sc-for list="{{ depoimentos }}" as="d">
+<li class="depo">
+<blockquote><p>{{ d.texto }}</p></blockquote>
+<p class="depo-quem"><strong>{{ d.nome }}</strong>, {{ d.crianca }}. {{ d.lugar }}</p>
+<span class="depo-exemplo">depoimento de exemplo</span>
+</li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<section id="planos" class="planos-sec secao escuro" aria-labelledby="planos-titulo">
+<div class="conteudo">
+<h2 id="planos-titulo" class="titulo-2" tabindex="-1">Escolha como acessar</h2>
+<p class="intro">Comece pela aula grátis. Se fizer sentido para vocês, escolha um plano. Todos os cursos estão nas assinaturas.</p>
+<div class="planos-grid">
+<div class="gratis">
+<div class="quadro" onClick="{{ aulaGratis }}" aria-hidden="true">
+<svg class="quadro-cena" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><rect width="800" height="450" fill="#cde9ef"></rect><circle cx="130" cy="100" r="44" fill="#fbd47a"></circle><rect y="246" width="800" height="120" fill="#1b6b7e"></rect><rect y="246" width="800" height="8" fill="#7cc5d0"></rect><rect y="362" width="800" height="88" fill="#f7dca2"></rect><path d="M602 366L622 204M698 366L678 204M612 290H688" stroke="#174a73" stroke-width="10" stroke-linecap="round"></path><rect x="584" y="152" width="132" height="58" rx="6" fill="#ffffff" stroke="#174a73" stroke-width="8"></rect><path d="M572 156L650 118L728 156Z" fill="#174a73"></path><path d="M650 120V44" stroke="#174a73" stroke-width="6"></path><path d="M653 46H716V88H653Z" fill="#f5b32e"></path><path d="M653 46H716L653 88Z" fill="#1b6b7e"></path></svg>
+<span class="quadro-tag">Posto 1 · Aula 1</span>
+<span class="quadro-play"><svg viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"></path></svg></span>
+<span class="quadro-dur">9 min</span>
+</div>
+<h3 class="titulo-3">Aula grátis</h3>
+<p>Posto 1, aula 1: {{ aulaGratisNome }}. São 9 minutos, sem pagar nada.</p>
+<button class="bt bt-sol" onClick="{{ aulaGratis }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"></path></svg>Assistir a aula grátis</button>
+</div>
+
+<div class="placa plano-anual">
+<h3 class="plano-nome">{{ planoAnual.nome }}</h3>
+<p class="recomendado"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M5 3h19v13H5z" fill="#7cc5d0"></path><path d="M5 3h19L5 16z" fill="#174a73"></path><path d="M5 3h19v13H5z" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg>Recomendado</p>
+<p class="preco"><span class="preco-valor">{{ planoAnual.valor }}</span><span class="preco-por">{{ planoAnual.por }}</span></p>
+<p class="preco-mes">{{ planoAnual.mes }}</p>
+<ul class="inclui">
+<sc-for list="{{ planoAnual.inclui }}" as="i">
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>{{ i }}</li>
+</sc-for>
+</ul>
+<button class="bt bt-vermelho" onClick="{{ planoAnual.comprar }}">{{ planoAnual.botao }}</button>
+</div>
+
+<div>
+<sc-for list="{{ outrosPlanos }}" as="p">
+<div class="plano-linha">
+<h3>{{ p.nome }}</h3>
+<p>{{ p.desc }}</p>
+<p class="preco-linha">{{ p.preco }}</p>
+<button class="bt bt-contorno-claro" onClick="{{ p.comprar }}">{{ p.botao }}</button>
+</div>
+</sc-for>
+<p class="reembolso"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"></path></svg>Em qualquer plano, você tem 7 dias para pedir reembolso.</p>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ ehCurso }}">
+<section class="tela">
+<div class="conteudo">
+<nav class="rota-mini" aria-label="Postos do método">
+<ol>
+<sc-for list="{{ modulos }}" as="m">
+<li><button class="rota-mini-bt" onClick="{{ m.abrir }}" aria-current="{{ m.atualPagina }}"><span class="rota-mini-num" aria-hidden="true">{{ m.n }}</span><span class="rota-mini-nome"><span class="sr">Posto {{ m.n }}: </span>{{ m.nome }}</span></button></li>
+</sc-for>
+</ol>
+</nav>
+<div class="curso-grid">
+<div class="curso-cabeca">
+<div class="curso-placa" aria-hidden="true"><span class="curso-placa-posto">Posto</span><span class="curso-placa-num">{{ atual.n }}</span></div>
+<div class="curso-titulo">
+<h1 class="titulo-1"><span class="sr">Posto {{ atual.n }}: </span>{{ atual.nome }}</h1>
+<p class="estado-curso">
+<sc-if value="{{ atualLiberado }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M5 3h19v13H5z" fill="#7cc5d0"></path><path d="M5 3h19L5 16z" fill="#174a73"></path><path d="M5 3h19v13H5z" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{ atualBloqueado }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8Z" fill="#174a73"></path><path d="M4.5 9.6L15.1 7.8L14.1 11L4.5 13.6ZM4.5 17.6L12.6 15.6L11.6 18.8L4.5 21.2ZM4.5 24.4L10.4 22.6L9.8 24.8L4.5 26.6Z" fill="#7cc5d0"></path><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+{{ estadoCurso }}</p>
+</div>
+<div class="curso-corpo">
+<p class="curso-texto">{{ atual.texto }}</p>
+<p class="curso-dados">{{ atual.qtd }} aulas, {{ atual.total }} minutos no total.</p>
+<div class="acoes-bts">
+<sc-if value="{{ atualLiberado }}"><button class="bt bt-noite" onClick="{{ continuarAtual }}">Continuar assistindo</button></sc-if>
+<sc-if value="{{ atualTemGratis }}"><button class="bt bt-sol" onClick="{{ aulaGratis }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"></path></svg>Assistir a aula grátis</button></sc-if>
+<sc-if value="{{ atualBloqueado }}"><button class="bt bt-vermelho" onClick="{{ comprarAtual }}">Comprar por R$ 97</button></sc-if>
+</div>
+<sc-if value="{{ atualBloqueado }}"><p class="acoes-link"><button class="bt-link" onClick="{{ assinarAnual }}">ou assine e leve os 6 postos</button></p></sc-if>
+</div>
+</div>
+<div>
+<h2 class="titulo-3">Aulas deste curso</h2>
+<ol class="aulas">
+<sc-for list="{{ aulas }}" as="a">
+<li><button class="aula-bt" onClick="{{ a.abrir }}" aria-current="{{ a.atual }}"><span class="aula-n" aria-hidden="true">{{ a.n }}</span><span class="aula-nome"><span class="sr">Aula {{ a.n }}: </span>{{ a.nome }}<span class="aula-dur">{{ a.dur }} min</span></span><span class="aula-status st-{{ a.tipo }}"><sc-if value="{{ a.fechada }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg></sc-if><sc-if value="{{ a.feita }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>{{ a.status }}</span></button></li>
+</sc-for>
+</ol>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ ehCheckout }}">
+<section class="tela">
+<div class="conteudo">
+<h1 class="titulo-1">Finalizar compra</h1>
+<form class="checkout-grid" onSubmit="{{ pagar }}" novalidate>
+<aside class="placa resumo" aria-labelledby="resumo-titulo">
+<h2 id="resumo-titulo" class="titulo-3">Resumo</h2>
+<p class="resumo-nome">{{ resumoNome }}</p>
+<p class="resumo-desc">{{ resumoDesc }}</p>
+<p class="resumo-preco">{{ resumoPreco }}</p>
+<sc-if value="{{ resumoMes }}"><p class="resumo-mes">{{ resumoMes }}</p></sc-if>
+<p class="resumo-reembolso">7 dias para pedir reembolso, sem precisar explicar o motivo.</p>
+<div class="pagar-desk">
+<p class="erro erro-geral" role="alert">{{ erroGeral }}</p>
+<button type="submit" class="bt bt-vermelho bt-grande">Simular pagamento</button>
+<p class="miudo">No site real, o acesso é liberado assim que o pagamento for confirmado.</p>
+</div>
+</aside>
+
+<div class="checkout-form">
+<fieldset>
+<legend class="titulo-3">Plano</legend>
+<div class="opcoes">
+<sc-for list="{{ planosCheckout }}" as="p">
+<button type="button" class="opcao" onClick="{{ p.escolher }}" aria-pressed="{{ p.atual }}"><span class="opcao-nome">{{ p.nome }}</span><span class="opcao-det">{{ p.det }}</span><span class="opcao-preco">{{ p.preco }}</span></button>
+</sc-for>
+</div>
+</fieldset>
+
+<sc-if value="{{ ehAvulso }}">
+<fieldset>
+<legend class="titulo-3">Qual curso?</legend>
+<div class="postos-escolha">
+<sc-for list="{{ modulos }}" as="m">
+<button type="button" class="opcao-posto" onClick="{{ m.escolher }}" aria-pressed="{{ m.escolhido }}"><span class="opcao-posto-num" aria-hidden="true">{{ m.n }}</span><span><span class="sr">Posto {{ m.n }}: </span>{{ m.nome }}</span></button>
+</sc-for>
+</div>
+</fieldset>
+</sc-if>
+
+<fieldset>
+<legend class="titulo-3">Seus dados</legend>
+<div class="campo">
+<label for="campo-nome">Nome do responsável</label>
+<input id="campo-nome" name="nome" type="text" autocomplete="name" required aria-invalid="{{ nomeInvalido }}" aria-describedby="erro-nome">
+<p id="erro-nome" class="erro">{{ erroNome }}</p>
+</div>
+<div class="campo">
+<label for="campo-email">E-mail para receber o acesso</label>
+<input id="campo-email" name="email" type="email" inputmode="email" autocomplete="email" required spellcheck="false" aria-invalid="{{ emailInvalido }}" aria-describedby="erro-email">
+<p id="erro-email" class="erro">{{ erroEmail }}</p>
+</div>
+</fieldset>
+
+<fieldset>
+<legend class="titulo-3">Pagamento</legend>
+<div class="pagamentos">
+<sc-for list="{{ pagamentos }}" as="g">
+<button type="button" class="opcao" onClick="{{ g.escolher }}" aria-pressed="{{ g.atual }}"><span class="opcao-nome">{{ g.nome }}</span><span class="opcao-det">{{ g.det }}</span></button>
+</sc-for>
+</div>
+</fieldset>
+</div>
+
+<div class="pagar-movel">
+<p class="erro" role="alert">{{ erroGeral }}</p>
+<div><span class="pagar-movel-preco">{{ resumoPreco }}</span><span class="pagar-movel-nome">{{ resumoNome }}</span></div>
+<button type="submit" class="bt bt-vermelho">Simular pagamento</button>
+</div>
+</form>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ ehAluno }}">
+<section class="tela">
+<div class="conteudo">
+<h1 class="titulo-1">Meus cursos</h1>
+<p class="aviso-aluno" role="status">{{ avisoAluno }}</p>
+<ol class="meus">
+<sc-for list="{{ modulos }}" as="m">
+<li class="meu {{ m.classeAluno }}">
+<span class="meu-num" aria-hidden="true">{{ m.n }}</span>
+<sc-if value="{{ m.hasteada }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M5 3h19v13H5z" fill="#7cc5d0"></path><path d="M5 3h19L5 16z" fill="#174a73"></path><path d="M5 3h19v13H5z" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{ m.recolhida }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8Z" fill="#174a73"></path><path d="M4.5 9.6L15.1 7.8L14.1 11L4.5 13.6ZM4.5 17.6L12.6 15.6L11.6 18.8L4.5 21.2ZM4.5 24.4L10.4 22.6L9.8 24.8L4.5 26.6Z" fill="#7cc5d0"></path><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+<div class="meu-info">
+<h2 class="meu-nome"><span class="sr">Posto {{ m.n }}: </span>{{ m.nome }}</h2>
+<p class="meu-estado">{{ m.progresso }}</p>
+<ol class="segmentos" aria-hidden="true"><sc-for list="{{ m.segs }}" as="g"><li class="{{ g }}"></li></sc-for></ol>
+</div>
+<button class="bt {{ m.btClasse }}" onClick="{{ m.acao }}">{{ m.botao }}</button>
+</li>
+</sc-for>
+</ol>
+<sc-if value="{{ mostrarAssinar }}"><p class="aluno-assinar">Quer abrir todos os postos de uma vez? <button class="bt-link" onClick="{{ assinarAnual }}">Ver a assinatura anual</button></p></sc-if>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ ehAula }}">
+<section class="tela">
+<div class="conteudo aula-grid">
+<div>
+<h1 class="titulo-aula">{{ aulaNome }}</h1>
+<p class="aula-meta">Posto {{ atual.n }}, {{ atual.nome }}. Aula {{ aulaN }} de {{ atual.qtd }}, {{ aulaDur }} min.</p>
+<div class="quadro {{ quadroClasse }}">
+<svg class="quadro-cena" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="450" fill="#cde9ef"></rect><circle cx="130" cy="100" r="44" fill="#fbd47a"></circle><rect y="246" width="800" height="120" fill="#1b6b7e"></rect><rect y="246" width="800" height="8" fill="#7cc5d0"></rect><rect y="362" width="800" height="88" fill="#f7dca2"></rect><path d="M602 366L622 204M698 366L678 204M612 290H688" stroke="#174a73" stroke-width="10" stroke-linecap="round"></path><rect x="584" y="152" width="132" height="58" rx="6" fill="#ffffff" stroke="#174a73" stroke-width="8"></rect><path d="M572 156L650 118L728 156Z" fill="#174a73"></path><path d="M650 120V44" stroke="#174a73" stroke-width="6"></path><path d="M653 46H716V88H653Z" fill="#f5b32e"></path><path d="M653 46H716L653 88Z" fill="#1b6b7e"></path></svg>
+<span class="quadro-tag" aria-hidden="true">Posto {{ atual.n }} · Aula {{ aulaN }}</span>
+<sc-if value="{{ aulaLiberada }}">
+<button class="quadro-play" onClick="{{ tocar }}" aria-label="{{ tocarRotulo }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ tocarIcone }}" fill="currentColor"></path></svg></button>
+<span class="quadro-estado" aria-live="polite">{{ tocarTexto }}</span>
+<span class="quadro-dur" aria-hidden="true">{{ aulaDur }} min</span>
+</sc-if>
+<sc-if value="{{ aulaBloqueada }}">
+<div class="quadro-fechado">
+<svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#ffffff"></rect><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8Z" fill="#7cc5d0"></path><path d="M4.5 9.6L15.1 7.8L14.1 11L4.5 13.6ZM4.5 17.6L12.6 15.6L11.6 18.8L4.5 21.2ZM4.5 24.4L10.4 22.6L9.8 24.8L4.5 26.6Z" fill="#f5b32e"></path><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"></path></svg>
+<p>{{ fechadoTexto }}</p>
+<button class="bt bt-vermelho" onClick="{{ comprarAtual }}">Liberar por R$ 97</button>
+</div>
+</sc-if>
+</div>
+<div class="aula-acoes">
+<sc-if value="{{ aulaLiberada }}"><button class="bt bt-noite" onClick="{{ concluir }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Concluir aula</button></sc-if>
+<button class="bt bt-contorno" onClick="{{ proximaAula }}">{{ proximaTexto }}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<sc-if value="{{ aulaBloqueada }}"><button class="bt-link" onClick="{{ assinarAnual }}">ou assine e leve os 6 postos</button></sc-if>
+</div>
+<p class="placa aula-lembrete"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="40" cy="30" r="10" fill="#174a73"></circle><path d="M40 47v40" stroke="#174a73" stroke-width="17" stroke-linecap="round"></path><path d="M47 56l29 8" stroke="#174a73" stroke-width="7" stroke-linecap="round"></path><circle cx="87" cy="64" r="7.5" fill="#174a73"></circle><path d="M87 74v18" stroke="#174a73" stroke-width="10" stroke-linecap="round"></path><path d="M4 80h112v28a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z" fill="#1b6b7e"></path></svg>Durante a prática, fique na água e ao alcance do braço da criança o tempo todo.</p>
+</div>
+<div>
+<h2 class="titulo-3">Aulas do Posto {{ atual.n }}</h2>
+<ol class="aulas">
+<sc-for list="{{ aulas }}" as="a">
+<li><button class="aula-bt" onClick="{{ a.abrir }}" aria-current="{{ a.atual }}"><span class="aula-n" aria-hidden="true">{{ a.n }}</span><span class="aula-nome"><span class="sr">Aula {{ a.n }}: </span>{{ a.nome }}<span class="aula-dur">{{ a.dur }} min</span></span><span class="aula-status st-{{ a.tipo }}"><sc-if value="{{ a.fechada }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg></sc-if><sc-if value="{{ a.feita }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>{{ a.status }}</span></button></li>
+</sc-for>
+</ol>
+</div>
+</div>
+</section>
+</sc-if>
+</main>
+
+<footer class="rodape escuro">
+<div class="conteudo rodape-in">
+<p class="marca-nome">Tia Camilla</p>
+<p class="rodape-links"><a href="https://www.instagram.com/tiacamillanatacao">@tiacamillanatacao</a><a href="https://wa.me/message/HBDZW3WTG7NYO1">Aula presencial pelo WhatsApp</a></p>
+</div>
+</footer>
+</template>
+<script>
+// Mini-renderizador: preenche o <template> com o que renderVals() devolve.
+class DCLogic {
+  setState(s) { Object.assign(this.state, s); desenhar(); }
+}
+const ler = (esc, c) => c.trim().split('.').reduce((o, k) => (o == null ? o : o[k]), esc);
+function montar(no, esc, destino) {
+  if (no.nodeType === 3) { destino.append(no.data.replace(/\{\{([^}]+)\}\}/g, (_, c) => ler(esc, c) ?? '')); return; }
+  if (no.nodeType !== 1) return;
+  const valor = (a) => ler(esc, no.getAttribute(a).replace(/[{}]/g, ''));
+  if (no.localName === 'sc-if') { if (valor('value')) no.childNodes.forEach((f) => montar(f, esc, destino)); return; }
+  if (no.localName === 'sc-for') { valor('list').forEach((it) => no.childNodes.forEach((f) => montar(f, { ...esc, [no.getAttribute('as')]: it }, destino))); return; }
+  const el = document.createElementNS(no.namespaceURI, no.localName);
+  for (const a of no.attributes) {
+    // onClick, onSubmit...: liga o evento à função indicada entre {{ }}.
+    if (a.name.startsWith('on')) el.addEventListener(a.name.slice(2), valor(a.name));
+    else el.setAttribute(a.name, a.value.replace(/\{\{([^}]+)\}\}/g, (_, c) => ler(esc, c) ?? ''));
+  }
+  no.childNodes.forEach((f) => montar(f, esc, el));
+  destino.append(el);
+}
+let telaAnterior;
+function desenhar() {
+  const app = document.getElementById('app');
+  const mesma = telaAnterior === site.state.tela;
+  const campos = mesma ? [...app.querySelectorAll('input')].map((i) => i.value) : [];
+  const foco = [...app.querySelectorAll('button,a,input')].indexOf(document.activeElement);
+  const novo = document.createDocumentFragment();
+  document.getElementById('modelo').content.childNodes.forEach((n) => montar(n, site.renderVals(), novo));
+  app.replaceChildren(novo);
+  app.querySelectorAll('input').forEach((i, n) => { i.value = campos[n] ?? ''; });
+  if (mesma && foco >= 0) app.querySelectorAll('button,a,input')[foco]?.focus({ preventScroll: true });
+  else if (telaAnterior) { const h = app.querySelector('h1'); h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true }); }
+  telaAnterior = site.state.tela;
+}
+
+const MODS = [
+{ id: 'seg', n: 1, nome: 'Segurança', frase: 'Hábitos seguros dentro e ao redor da água.', texto: 'Tudo começa com a segurança. A criança aprende a se comportar dentro e ao redor da água, com hábitos que vão além da piscina.', aulas: ['Antes de entrar: as regras da piscina', 'O papel do adulto na água', 'Esperar, pedir e entrar', 'Como sair pela borda'], min: [9, 8, 10, 11] },
+{ id: 'ada', n: 2, nome: 'Adaptação', frase: 'Os primeiros contatos, sem pressa e sem susto.', texto: 'Para a criança que está começando ou tem receio da água. Os primeiros contatos acontecem aos poucos, no tempo dela.', aulas: ['Primeiro contato com a água', 'Molhar o rosto sem susto', 'Soltar bolhas', 'Brincadeiras no colo'], min: [8, 10, 9, 12] },
+{ id: 'aut', n: 3, nome: 'Autonomia', frase: 'Equilíbrio e confiança para se deslocar.', texto: 'A criança aprende a se movimentar na água com mais independência, trabalhando equilíbrio e confiança, sempre com apoio.', aulas: ['Segurar e andar pela borda', 'Equilíbrio com apoio', 'Deslocar com a prancha', 'Pequenos trajetos'], min: [10, 9, 11, 12] },
+{ id: 'sob', n: 4, nome: 'Sobrevivência aquática', frase: 'Flutuação, respiração e retorno à superfície.', texto: 'Habilidades essenciais como flutuação e controle da respiração, adequadas à idade e ao desenvolvimento de cada criança.', aulas: ['O que este curso não substitui', 'Flutuação com apoio', 'Controle da respiração', 'Voltar para a borda'], min: [8, 12, 11, 10] },
+{ id: 'tec', n: 5, nome: 'Técnica', frase: 'Os nados, de forma gradual.', texto: 'Depois da segurança, vem a técnica. Com a base pronta, os nados entram aos poucos, respeitando o tempo de cada criança.', aulas: ['Posição do corpo', 'Pernada', 'Braçada', 'Respiração lateral'], min: [9, 11, 12, 10] },
+{ id: 'div', n: 6, nome: 'Diversão e vínculo', frase: 'Brincadeiras para aprender em família.', texto: 'A criança aprende melhor quando confia e se diverte. Ideias de brincadeiras para fazer juntos na piscina.', aulas: ['Brincar para aprender', 'Quando a criança não quer entrar', 'Jogos em família', 'Celebrar cada conquista'], min: [10, 9, 12, 8] }
+];
+const TOTAL_AULAS = MODS.reduce((t, m) => t + m.aulas.length, 0);
+const PLANOS = [
+{ id: 'anual', nome: 'Assinatura anual', valor: 'R$ 397', por: 'por ano', preco: 'R$ 397/ano', mes: 'sai por R$ 33 por mês', det: 'Recomendado. Sai por R$ 33 por mês.', desc: 'Os 6 cursos, ' + TOTAL_AULAS + ' aulas, por 12 meses.', botao: 'Assinar o plano anual',
+  inclui: ['Os 6 cursos, do Posto 1 ao 6', TOTAL_AULAS + ' aulas de 8 a 12 minutos', '12 meses para repetir no ritmo da criança', '7 dias para pedir reembolso'] },
+{ id: 'mensal', nome: 'Assinatura mensal', valor: 'R$ 49,90', por: 'por mês', preco: 'R$ 49,90/mês', det: 'Os 6 cursos enquanto estiver ativa.', desc: 'Os 6 cursos, ' + TOTAL_AULAS + ' aulas, enquanto a assinatura estiver ativa.', botao: 'Assinar o mensal' },
+{ id: 'modulo', nome: 'Curso avulso', valor: 'R$ 97', por: 'uma vez', preco: 'R$ 97', det: 'Um posto, com acesso para sempre.', desc: 'Um posto à sua escolha, com acesso para sempre.', botao: 'Escolher o curso' }
+];
+const DEPOIMENTOS = [
+{ texto: 'A Luísa chorava só de molhar o rosto. Fizemos o Posto 2 sem pressa, e hoje ela mesma pede para soltar bolhas.', nome: 'Renata', crianca: 'mãe da Luísa, 3 anos', lugar: 'Barueri (SP)' },
+{ texto: 'Temos piscina no condomínio e eu não sabia por onde começar. Começamos pelo Posto 1, e agora o Theo espera na borda até eu entrar.', nome: 'Marcelo', crianca: 'pai do Theo, 4 anos', lugar: 'Santana de Parnaíba (SP)' },
+{ texto: 'As aulas são curtas e cabem no fim da tarde. Assisto antes, depois entro na água com a Cecília e repetimos juntas.', nome: 'Juliana', crianca: 'mãe da Cecília, 1 ano e meio', lugar: 'Campinas (SP)' }
+];
+const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+
+class Component extends DCLogic {
+state = { tela: 'home', mod: 'seg', aula: 0, plano: 'anual', pag: 'pix', todos: false, comprados: {}, feitas: {}, tocando: false, novo: false, erros: {} };
+ir(s) {
+  history.replaceState({ ...history.state, y: window.scrollY }, '');
+  this.setState({ tocando: false, novo: false, erros: {}, ...s });
+  const { tela, mod, aula, plano } = this.state;
+  history.pushState({ tela, mod, aula, plano, y: 0 }, '');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+renderVals() {
+const s = this.state;
+const tem = (id) => s.todos || !!s.comprados[id];
+const livre = (id, i) => tem(id) || (id === 'seg' && i === 0);
+const feitas = (m) => m.aulas.filter((_, i) => s.feitas[m.id + i]).length;
+const proxima = (m) => Math.max(0, m.aulas.findIndex((_, i) => !s.feitas[m.id + i]));
+const soma = (l) => l.reduce((t, x) => t + x, 0);
+const comprar = (id) => this.ir({ tela: 'checkout', mod: id, plano: 'modulo' });
+const assinarAnual = () => this.ir({ tela: 'checkout', plano: 'anual' });
+const verAulaGratis = () => this.ir({ tela: 'aula', mod: 'seg', aula: 0 });
+const at = { ...MODS.find((m) => m.id === s.mod) };
+at.qtd = at.aulas.length; at.total = soma(at.min);
+const modulos = MODS.map((m) => {
+  const t = tem(m.id), n = feitas(m), qtd = m.aulas.length, on = m.id === s.mod;
+  const gratis = !t && m.id === 'seg', gratisFeita = gratis && !!s.feitas.seg0;
+  const vaiGratis = gratis && !gratisFeita;
+  return { ...m, qtd, primeiro: m.n === 1,
+    atualPagina: on ? 'page' : 'false', escolhido: on ? 'true' : 'false',
+    abrir: () => this.ir({ tela: 'curso', mod: m.id }),
+    escolher: () => this.setState({ mod: m.id }),
+    hasteada: t, recolhida: !t, classeAluno: t ? 'meu-aberto' : 'meu-fechado',
+    progresso: t ? n + ' de ' + qtd + ' aulas concluídas' : vaiGratis ? 'Curso fechado, com 1 aula grátis' : gratisFeita ? 'Aula grátis concluída. Libere o curso para seguir.' : 'Curso fechado',
+    segs: m.aulas.map((_, i) => s.feitas[m.id + i] ? 'seg-feito' : livre(m.id, i) ? 'seg-livre' : 'seg-fechado'),
+    botao: t ? (n === 0 ? 'Começar' : n === qtd ? 'Rever' : 'Continuar') : vaiGratis ? 'Assistir aula grátis' : 'Liberar curso',
+    btClasse: t ? 'bt-noite' : vaiGratis ? 'bt-sol' : 'bt-contorno',
+    acao: () => t ? this.ir({ tela: 'aula', mod: m.id, aula: proxima(m) }) : vaiGratis ? verAulaGratis() : comprar(m.id) };
+});
+const sel = (on) => (on ? 'true' : 'false');
+const planoCompra = (p) => () => this.ir({ tela: 'checkout', plano: p.id, ...(p.id === 'modulo' ? { mod: 'seg' } : {}) });
+const pl = PLANOS.find((p) => p.id === s.plano);
+const avulso = s.plano === 'modulo';
+const lib = livre(at.id, s.aula);
+const ultima = s.aula + 1 >= at.qtd;
+const algum = s.todos || Object.keys(s.comprados).length > 0;
+const erros = s.erros || {};
+return {
+ehHome: s.tela === 'home', ehCurso: s.tela === 'curso', ehCheckout: s.tela === 'checkout', ehAluno: s.tela === 'aluno', ehAula: s.tela === 'aula',
+navInicio: s.tela === 'home' ? 'page' : 'false', navCursos: s.tela === 'curso' || s.tela === 'aula' ? 'page' : 'false', navAluno: s.tela === 'aluno' ? 'page' : 'false',
+irHome: () => this.ir({ tela: 'home' }), irCurso: () => this.ir({ tela: 'curso' }), irAluno: () => this.ir({ tela: 'aluno' }),
+irPlanos: () => { const h = document.getElementById('planos-titulo'); h.scrollIntoView({ behavior: semMovimento.matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); },
+aulaGratis: verAulaGratis, assinarAnual, aulaGratisNome: MODS[0].aulas[0],
+modulos, depoimentos: DEPOIMENTOS,
+planoAnual: { ...PLANOS[0], comprar: planoCompra(PLANOS[0]) },
+outrosPlanos: PLANOS.slice(1).map((p) => ({ ...p, comprar: planoCompra(p) })),
+atual: at, atualLiberado: tem(at.id), atualBloqueado: !tem(at.id), atualTemGratis: !tem(at.id) && at.id === 'seg',
+estadoCurso: tem(at.id) ? 'Curso liberado' : at.id === 'seg' ? 'Curso fechado. A aula 1 é grátis.' : 'Curso fechado',
+comprarAtual: () => comprar(at.id), continuarAtual: () => this.ir({ tela: 'aula', aula: proxima(at) }),
+aulas: at.aulas.map((nome, i) => {
+  const feita = !!s.feitas[at.id + i], liv = livre(at.id, i);
+  const tipo = feita ? 'feita' : !liv ? 'fechada' : tem(at.id) ? 'aberta' : 'gratis';
+  return { nome, n: i + 1, dur: at.min[i], tipo, feita, fechada: tipo === 'fechada',
+    atual: s.tela === 'aula' && i === s.aula ? 'true' : 'false',
+    status: { feita: 'Concluída', fechada: 'Fechada', aberta: 'Assistir', gratis: 'Grátis' }[tipo],
+    abrir: () => this.ir({ tela: 'aula', aula: i }) };
+}),
+planosCheckout: PLANOS.map((p) => ({ ...p, atual: sel(p.id === s.plano), escolher: () => this.setState({ plano: p.id }) })),
+ehAvulso: avulso,
+pagamentos: [['pix', 'Pix', 'aprovação na hora'], ['cartao', 'Cartão de crédito', '']].map(([id, nome, det]) => ({ nome, det, atual: sel(id === s.pag), escolher: () => this.setState({ pag: id }) })),
+resumoNome: avulso ? 'Curso avulso: Posto ' + at.n + ', ' + at.nome : pl.nome,
+resumoDesc: avulso ? at.qtd + ' aulas, ' + at.total + ' minutos no total. Acesso para sempre.' : pl.desc,
+resumoPreco: pl.preco, resumoMes: pl.mes || '',
+erroNome: erros.nome || '', erroEmail: erros.email || '', nomeInvalido: sel(!!erros.nome), emailInvalido: sel(!!erros.email),
+erroGeral: erros.nome || erros.email ? 'Falta corrigir os campos marcados em Seus dados.' : '',
+pagar: (e) => {
+  e.preventDefault();
+  const nome = document.getElementById('campo-nome').value.trim();
+  const email = document.getElementById('campo-email').value.trim();
+  const novos = {};
+  if (!nome) novos.nome = 'Falta o nome do responsável. Escreva o nome de quem está comprando.';
+  else if (nome.length < 2) novos.nome = 'Escreva o nome completo do responsável, com pelo menos 2 letras.';
+  if (!email) novos.email = 'Falta o e-mail. Escreva o e-mail em que você quer receber o acesso.';
+  else if (!EMAIL_OK.test(email)) novos.email = 'Esse e-mail está incompleto. Confira o @ e o final, como em nome@gmail.com.';
+  if (novos.nome || novos.email) { this.setState({ erros: novos }); document.querySelector('[aria-invalid="true"]')?.focus(); return; }
+  this.ir({ tela: 'aluno', novo: true, ...(avulso ? { comprados: { ...s.comprados, [at.id]: true } } : { todos: true }) });
+},
+avisoAluno: s.novo ? 'Pagamento simulado. Seu acesso foi liberado.' : algum ? 'Continue de onde parou.' : 'Você ainda não tem cursos. A primeira aula do Posto 1 é grátis: comece por ela.',
+mostrarAssinar: !s.todos,
+aulaNome: at.aulas[s.aula], aulaN: s.aula + 1, aulaDur: at.min[s.aula], aulaLiberada: lib, aulaBloqueada: !lib, quadroClasse: lib ? 'quadro-aberto' : 'quadro-trancado',
+fechadoTexto: at.id === 'seg' && s.feitas.seg0 ? 'Gostou da aula grátis? Libere o Posto 1.' : 'Esta aula é para quem tem o curso.',
+tocar: () => this.setState({ tocando: !s.tocando }), tocarRotulo: s.tocando ? 'Pausar a aula' : 'Assistir a aula',
+tocarIcone: s.tocando ? 'M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z' : 'M7 4.5l13 7.5-13 7.5z', tocarTexto: s.tocando ? 'Reproduzindo (simulação)' : 'Toque para assistir',
+concluir: () => { const f = { ...s.feitas, [at.id + s.aula]: true }; this.ir(ultima ? { feitas: f, tela: 'aluno' } : { feitas: f, aula: s.aula + 1 }); },
+proximaAula: () => this.ir(ultima ? { tela: 'curso' } : { aula: s.aula + 1 }),
+proximaTexto: ultima ? 'Voltar ao curso' : 'Próxima aula'
+};
+}
+}
+
+const site = new Component();
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+desenhar();
+history.replaceState({ tela: 'home', mod: 'seg', aula: 0, plano: 'anual', y: 0 }, '');
+addEventListener('popstate', (e) => {
+  if (!e.state) return;
+  const { y = 0, ...st } = e.state;
+  site.setState({ ...st, tocando: false, novo: false, erros: {} });
+  window.scrollTo({ top: y, behavior: 'instant' });
+});
+// A bandeira do posto sobe uma vez, ao abrir a página.
+setTimeout(() => document.documentElement.classList.remove('abrindo'), 5000);
+</script>
+</body>
+</html>
