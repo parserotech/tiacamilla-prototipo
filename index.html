@@ -88,7 +88,8 @@ p,li,dd,blockquote{text-wrap:pretty}
 .barra-topo-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:16px}
 .aviso-prototipo{color:var(--tinta-2);font-size:13px;line-height:1.3;padding:6px 0}
 .idiomas{display:flex;margin-left:auto}
-.idioma{min-width:48px;min-height:44px;padding:0 6px;background:none;border:0;font-weight:700;font-size:14px;color:var(--noite)}
+.idioma{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:44px;padding:0 8px;background:none;border:0;font-weight:700;font-size:14px;color:var(--noite)}
+.bandeira{width:22px;height:15px;flex:none;border-radius:3px;box-shadow:0 0 0 1px rgb(23 74 115 / .35)}
 .idioma:hover{color:var(--mar)}
 .idioma[aria-pressed="true"]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.45em;text-decoration-color:var(--mar)}
 .topo{background:var(--ceu)}
@@ -415,7 +416,7 @@ legend{padding:0;margin-bottom:12px}
 <div class="conteudo barra-topo-in">
 <p class="aviso-prototipo">{{ t.avisoPrototipo }}</p>
 <div class="idiomas" role="group" aria-label="{{ t.idiomaRotulo }}">
-<sc-for list="{{ idiomas }}" as="l"><button type="button" class="idioma" lang="{{ l.id }}" onClick="{{ l.escolher }}" aria-pressed="{{ l.atual }}" aria-label="{{ l.sigla }}, {{ l.nome }}">{{ l.sigla }}</button></sc-for>
+<sc-for list="{{ idiomas }}" as="l"><button type="button" class="idioma" lang="{{ l.id }}" onClick="{{ l.escolher }}" aria-pressed="{{ l.atual }}" aria-label="{{ l.sigla }}, {{ l.nome }}"><sc-if value="{{ l.ehBR }}"><svg class="bandeira" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"></rect><path d="M15 2.4L27.4 10L15 17.6L2.6 10Z" fill="#ffdf00"></path><circle cx="15" cy="10" r="4.6" fill="#002776"></circle></svg></sc-if><sc-if value="{{ l.ehPT }}"><svg class="bandeira" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#d4212b"></rect><rect width="12" height="20" fill="#046a38"></rect><circle cx="12" cy="10" r="3.8" fill="#ffd400" stroke="#ffffff" stroke-width="0.9"></circle></svg></sc-if><sc-if value="{{ l.ehEN }}"><svg class="bandeira" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#ffffff"></rect><rect y="0.00" width="30" height="1.54" fill="#b22234"></rect><rect y="3.08" width="30" height="1.54" fill="#b22234"></rect><rect y="6.15" width="30" height="1.54" fill="#b22234"></rect><rect y="9.23" width="30" height="1.54" fill="#b22234"></rect><rect y="12.31" width="30" height="1.54" fill="#b22234"></rect><rect y="15.38" width="30" height="1.54" fill="#b22234"></rect><rect y="18.46" width="30" height="1.54" fill="#b22234"></rect><rect width="13" height="10.77" fill="#3c3b6e"></rect><path d="M1.8 2H11.6M3 4.2H11.6M1.8 6.4H11.6M3 8.6H11.6" stroke="#ffffff" stroke-width="1" stroke-dasharray="0.1 2.4" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{ l.ehES }}"><svg class="bandeira" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"></rect><rect y="5" width="30" height="10" fill="#ffc400"></rect></svg></sc-if>{{ l.sigla }}</button></sc-for>
 </div>
 </div>
 </div>
@@ -1308,7 +1309,7 @@ const erros = s.erros || {};
 const pagamento = METODOS[s.lang].includes(s.pag) ? s.pag : METODOS[s.lang][0];
 return {
 t: T,
-idiomas: IDIOMAS.map((l) => ({ ...l, atual: sel(l.id === s.lang), escolher: () => this.trocarIdioma(l.id) })),
+idiomas: IDIOMAS.map((l) => ({ ...l, ehBR: l.id === 'pt-BR', ehPT: l.id === 'pt-PT', ehEN: l.id === 'en', ehES: l.id === 'es', atual: sel(l.id === s.lang), escolher: () => this.trocarIdioma(l.id) })),
 ehHome: s.tela === 'home', ehCurso: s.tela === 'curso', ehCheckout: s.tela === 'checkout', ehAluno: s.tela === 'aluno', ehAula: s.tela === 'aula',
 navInicio: s.tela === 'home' ? 'page' : 'false', navCursos: s.tela === 'curso' || s.tela === 'aula' ? 'page' : 'false', navAluno: s.tela === 'aluno' ? 'page' : 'false',
 irHome: () => this.ir({ tela: 'home' }), irCurso: () => this.ir({ tela: 'curso' }), irAluno: () => this.ir({ tela: 'aluno' }),
