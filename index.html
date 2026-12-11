@@ -84,7 +84,13 @@ p,li,dd,blockquote{text-wrap:pretty}
 .estado-bandeira{width:26px;height:36px;flex:none}
 
 /* topo */
-.aviso-prototipo{background:var(--ceu-2);color:var(--tinta-2);font-size:13px;line-height:1.3;text-align:center;padding:6px 16px}
+.barra-topo{background:var(--ceu-2)}
+.barra-topo-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:16px}
+.aviso-prototipo{color:var(--tinta-2);font-size:13px;line-height:1.3;padding:6px 0}
+.idiomas{display:flex;margin-left:auto}
+.idioma{min-width:48px;min-height:44px;padding:0 6px;background:none;border:0;font-weight:700;font-size:14px;color:var(--noite)}
+.idioma:hover{color:var(--mar)}
+.idioma[aria-pressed="true"]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.45em;text-decoration-color:var(--mar)}
 .topo{background:var(--ceu)}
 .topo-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;min-height:70px;padding-block:8px}
 .marca{display:flex;align-items:flex-end;gap:8px;min-height:44px;padding:0;background:none;border:0;color:var(--noite)}
@@ -291,6 +297,7 @@ p,li,dd,blockquote{text-wrap:pretty}
 .curso-placa-posto{font:800 15px/1 var(--f-titulo);letter-spacing:.24em;text-transform:uppercase;color:#fff}
 .curso-placa-num{font:800 clamp(84px,13vw,168px)/.92 var(--f-numero)}
 .curso-titulo{grid-area:titulo}
+@media (max-width:420px){:lang(es) .curso-titulo .titulo-1{font-size:36px}}
 .estado-curso{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;color:var(--tinta-2)}
 .curso-corpo{grid-area:corpo}
 .curso-texto{font-size:20px;max-width:36em}
@@ -328,6 +335,7 @@ legend{padding:0;margin-bottom:12px}
 .opcao[aria-pressed="true"]{border:3px solid var(--noite);padding:11px 15px;background:#fff3d6}
 .opcao[aria-pressed="true"]::before{background:radial-gradient(circle,var(--noite) 0 5px,#fff 5.5px)}
 .opcao-nome{font-weight:700}
+@media (max-width:420px){:lang(en) .opcao,:lang(en) .opcao[aria-pressed="true"]{padding-inline:10px;column-gap:8px}}
 .opcao-det{grid-column:2;font-size:15px;color:var(--tinta-2)}
 .opcao-preco{grid-column:3;grid-row:1 / span 2;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 .postos-escolha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -403,18 +411,25 @@ legend{padding:0;margin-bottom:12px}
 <body>
 <div id="app"></div>
 <template id="modelo">
-<p class="aviso-prototipo">Protótipo para aprovação. Nenhum pagamento é cobrado.</p>
+<div class="barra-topo">
+<div class="conteudo barra-topo-in">
+<p class="aviso-prototipo">{{ t.avisoPrototipo }}</p>
+<div class="idiomas" role="group" aria-label="{{ t.idiomaRotulo }}">
+<sc-for list="{{ idiomas }}" as="l"><button type="button" class="idioma" lang="{{ l.id }}" onClick="{{ l.escolher }}" aria-pressed="{{ l.atual }}" aria-label="{{ l.sigla }}, {{ l.nome }}">{{ l.sigla }}</button></sc-for>
+</div>
+</div>
+</div>
 
 <header class="topo">
 <div class="conteudo topo-in">
-<button class="marca" onClick="{{ irHome }}" aria-label="Tia Camilla Natação, página inicial" aria-current="{{ navInicio }}">
+<button class="marca" onClick="{{ irHome }}" aria-label="{{ t.marcaRotulo }}" aria-current="{{ navInicio }}">
 <svg viewBox="0 0 22 38" aria-hidden="true"><rect x="1" y="1" width="3.5" height="36" rx="1.75" fill="#174a73"></rect><path d="M4.5 3h16v12h-16z" fill="#7cc5d0"></path><path d="M4.5 3h16L4.5 15z" fill="#174a73"></path><path d="M4.5 3h16v12h-16z" fill="none" stroke="#174a73" stroke-width="1.6" stroke-linejoin="round"></path></svg>
 <span class="marca-texto"><span class="marca-nome">Tia Camilla</span><span class="marca-sub">Natação</span></span>
 </button>
-<nav class="nav" aria-label="Principal">
-<button class="nav-item nav-inicio" onClick="{{ irHome }}" aria-current="{{ navInicio }}">Início</button>
-<button class="nav-item nav-cursos" onClick="{{ irCurso }}" aria-current="{{ navCursos }}">Cursos</button>
-<button class="nav-item nav-aluno" onClick="{{ irAluno }}" aria-current="{{ navAluno }}">Área do aluno</button>
+<nav class="nav" aria-label="{{ t.navRotulo }}">
+<button class="nav-item nav-inicio" onClick="{{ irHome }}" aria-current="{{ navInicio }}">{{ t.inicio }}</button>
+<button class="nav-item nav-cursos" onClick="{{ irCurso }}" aria-current="{{ navCursos }}">{{ t.cursos }}</button>
+<button class="nav-item nav-aluno" onClick="{{ irAluno }}" aria-current="{{ navAluno }}">{{ t.areaAluno }}</button>
 </nav>
 </div>
 </header>
@@ -424,25 +439,25 @@ legend{padding:0;margin-bottom:12px}
 <section class="hero" aria-labelledby="hero-titulo">
 <div class="conteudo hero-in">
 <div class="hero-texto">
-<h1 id="hero-titulo" class="hero-titulo">Seu filho seguro na água, <span class="faixa">com você junto</span></h1>
-<p class="hero-sub">Aulas curtas em vídeo da Camilla Diniz para fazer na piscina com a criança. Primeiro a segurança, depois o nado.</p>
+<h1 id="hero-titulo" class="hero-titulo">{{ t.heroTitulo }} <span class="faixa">{{ t.heroFaixa }}</span></h1>
+<p class="hero-sub">{{ t.heroSub }}</p>
 <div class="hero-acoes">
-<button id="acao-aula-gratis" class="bt bt-sol bt-grande" onClick="{{ aulaGratis }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"></path></svg>Assistir a aula grátis</button>
-<button class="bt-link" onClick="{{ irPlanos }}">Ver planos e preços</button>
+<button id="acao-aula-gratis" class="bt bt-sol bt-grande" onClick="{{ aulaGratis }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"></path></svg>{{ t.assistirGratis }}</button>
+<button class="bt-link" onClick="{{ irPlanos }}">{{ t.verPlanos }}</button>
 </div>
 <ul class="plaquinhas">
-<li class="placa plaquinha"><strong>6 meses a 7 anos</strong><span>a idade das crianças</span></li>
-<li class="placa plaquinha"><strong>8 a 12 minutos</strong><span>cada aula</span></li>
-<li class="placa plaquinha"><strong>Você junto na água</strong><span>e uma piscina rasa, a de casa ou a do condomínio</span></li>
+<li class="placa plaquinha"><strong>{{ t.idadeForte }}</strong><span>{{ t.idadeTexto }}</span></li>
+<li class="placa plaquinha"><strong>{{ t.duracaoForte }}</strong><span>{{ t.duracaoTexto }}</span></li>
+<li class="placa plaquinha"><strong>{{ t.juntoForte }}</strong><span>{{ t.juntoTexto }}</span></li>
 </ul>
 </div>
 <div class="hero-posto">
 <span class="mastro" aria-hidden="true"></span>
 <svg class="bandeira-mastro" viewBox="0 0 120 86" aria-hidden="true"><g class="pano"><path d="M2 6C38 0 74 12 116 4V76C74 84 38 72 2 80Z" fill="#7cc5d0"></path><path d="M2 6C38 0 74 12 116 4L2 80Z" fill="#174a73"></path><path d="M2 6C38 0 74 12 116 4V76C74 84 38 72 2 80Z" fill="none" stroke="#174a73" stroke-width="4" stroke-linejoin="round"></path></g></svg>
 <figure class="placa placa-camilla">
-<p class="placa-camilla-topo"><span>Posto</span><strong>Tia Camilla</strong></p>
-<img src="camilla.webp" alt="Camilla Diniz, a Tia Camilla, sorrindo" width="788" height="985" fetchpriority="high">
-<figcaption class="placa-camilla-pe"><strong>Camilla Diniz</strong>especialista em natação infantil, de olho em cada aula</figcaption>
+<p class="placa-camilla-topo"><span>{{ t.posto }}</span><strong>Tia Camilla</strong></p>
+<img src="camilla.webp" alt="{{ t.fotoAlt }}" width="788" height="985" fetchpriority="high">
+<figcaption class="placa-camilla-pe"><strong>Camilla Diniz</strong>{{ t.camillaPe }}</figcaption>
 </figure>
 </div>
 </div>
@@ -453,8 +468,8 @@ legend{padding:0;margin-bottom:12px}
 <div class="placa placa-regra">
 <svg class="pictograma" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="14" fill="#e6f5f9"></rect><path d="M66 16A44 44 0 0 1 88 66" fill="none" stroke="#1b6b7e" stroke-width="3.5" stroke-dasharray="1 7" stroke-linecap="round"></path><circle cx="40" cy="30" r="10" fill="#174a73"></circle><path d="M40 47v40" stroke="#174a73" stroke-width="17" stroke-linecap="round"></path><path d="M47 56l29 8" stroke="#174a73" stroke-width="7" stroke-linecap="round"></path><circle cx="87" cy="64" r="7.5" fill="#174a73"></circle><path d="M87 74v18" stroke="#174a73" stroke-width="10" stroke-linecap="round"></path><path d="M2 80h116v24a14 14 0 0 1-14 14H16A14 14 0 0 1 2 104z" fill="#1b6b7e"></path><path d="M2 80h116" stroke="#ffffff" stroke-width="3"></path></svg>
 <div>
-<h2 id="regra-titulo" class="regra-titulo">Criança na água, só com um adulto atento e ao alcance do braço.</h2>
-<p>Os vídeos não substituem essa supervisão nem as aulas com professor, e nenhuma criança está livre do risco de afogamento. Por isso o método começa pela segurança e coloca você dentro da água, junto com a criança.</p>
+<h2 id="regra-titulo" class="regra-titulo">{{ t.regraTitulo }}</h2>
+<p>{{ t.regraTexto }}</p>
 </div>
 </div>
 </div>
@@ -462,18 +477,18 @@ legend{padding:0;margin-bottom:12px}
 
 <section class="rota-sec secao escuro" aria-labelledby="rota-titulo">
 <div class="conteudo">
-<h2 id="rota-titulo" class="titulo-2">O método, do Posto 1 ao 6</h2>
-<p class="intro">Segurança antes de técnica. Cada posto é um curso curto, na ordem em que a criança aprende. Toque num posto para ver as aulas.</p>
+<h2 id="rota-titulo" class="titulo-2">{{ t.rotaTitulo }}</h2>
+<p class="intro">{{ t.rotaIntro }}</p>
 <ol class="rota">
 <sc-for list="{{ modulos }}" as="m">
 <li class="rota-item">
 <button class="rota-bt" onClick="{{ m.abrir }}">
 <span class="rota-placa" aria-hidden="true"><span class="rota-num">{{ m.n }}</span></span>
 <span class="rota-texto">
-<strong class="rota-nome"><span class="sr">Posto {{ m.n }}: </span>{{ m.nome }}</strong>
+<strong class="rota-nome"><span class="sr">{{ t.posto }} {{ m.n }}: </span>{{ m.nome }}</strong>
 <span class="rota-frase">{{ m.frase }}</span>
-<sc-if value="{{ m.primeiro }}"><span class="rota-comece">comece por aqui · aula grátis</span></sc-if>
-<span class="rota-ver">Ver as {{ m.qtd }} aulas<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+<sc-if value="{{ m.primeiro }}"><span class="rota-comece">{{ t.comece }}</span></sc-if>
+<span class="rota-ver">{{ m.verAulas }}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
 </span>
 </button>
 </li>
@@ -485,32 +500,32 @@ legend{padding:0;margin-bottom:12px}
 <section class="secao" aria-labelledby="camilla-titulo">
 <div class="conteudo camilla-grid">
 <div>
-<h2 id="camilla-titulo" class="titulo-2">Quem está no posto é a Camilla Diniz</h2>
-<p class="camilla-texto">É ela quem conduz cada aula em vídeo, do mesmo jeito que faz na beira da piscina: você ouve o que fazer e a criança aprende com você ao lado.</p>
-<blockquote class="citacao"><p>Mais do que ensinar a nadar, eu preparo crianças para estarem seguras e confiantes na água.</p><span class="assinatura">Tia Camilla</span></blockquote>
+<h2 id="camilla-titulo" class="titulo-2">{{ t.camillaTitulo }}</h2>
+<p class="camilla-texto">{{ t.camillaTexto }}</p>
+<blockquote class="citacao"><p>{{ t.citacao }}</p><span class="assinatura">Tia Camilla</span></blockquote>
 </div>
 <div>
 <dl class="placa ficha">
-<div><dt>Formação</dt><dd>Educação Física, há mais de 25 anos</dd></div>
-<div><dt>Especialidade</dt><dd>Natação infantil</dd></div>
-<div><dt>Método</dt><dd>Próprio, de sobrevivência aquática</dd></div>
-<div><dt>Família</dt><dd>Mãe de dois</dd></div>
-<div><dt>Presencial</dt><dd>Aulas em Alphaville</dd></div>
+<div><dt>{{ t.formacao }}</dt><dd>{{ t.formacaoValor }}</dd></div>
+<div><dt>{{ t.especialidade }}</dt><dd>{{ t.especialidadeValor }}</dd></div>
+<div><dt>{{ t.metodo }}</dt><dd>{{ t.metodoValor }}</dd></div>
+<div><dt>{{ t.familia }}</dt><dd>{{ t.familiaValor }}</dd></div>
+<div><dt>{{ t.presencial }}</dt><dd>{{ t.presencialValor }}</dd></div>
 </dl>
-<a class="whats" href="https://wa.me/message/HBDZW3WTG7NYO1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.6 19z"></path></svg>Prefere aula presencial em Alphaville? Fale no WhatsApp</a>
+<a class="whats" href="https://wa.me/message/HBDZW3WTG7NYO1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.6 19z"></path></svg>{{ t.whats }}</a>
 </div>
 </div>
 </section>
 
 <section class="depo-sec secao" aria-labelledby="depo-titulo">
 <div class="conteudo">
-<h2 id="depo-titulo" class="titulo-2">O que contam os pais</h2>
+<h2 id="depo-titulo" class="titulo-2">{{ t.depoTitulo }}</h2>
 <ul class="depos">
 <sc-for list="{{ depoimentos }}" as="d">
 <li class="depo">
 <blockquote><p>{{ d.texto }}</p></blockquote>
 <p class="depo-quem"><strong>{{ d.nome }}</strong>, {{ d.crianca }}. {{ d.lugar }}</p>
-<span class="depo-exemplo">depoimento de exemplo</span>
+<span class="depo-exemplo">{{ t.depoExemplo }}</span>
 </li>
 </sc-for>
 </ul>
@@ -519,24 +534,24 @@ legend{padding:0;margin-bottom:12px}
 
 <section id="planos" class="planos-sec secao escuro" aria-labelledby="planos-titulo">
 <div class="conteudo">
-<h2 id="planos-titulo" class="titulo-2" tabindex="-1">Escolha como acessar</h2>
-<p class="intro">Comece pela aula grátis. Se fizer sentido para vocês, escolha um plano. Todos os cursos estão nas assinaturas.</p>
+<h2 id="planos-titulo" class="titulo-2" tabindex="-1">{{ t.planosTitulo }}</h2>
+<p class="intro">{{ t.planosIntro }}</p>
 <div class="planos-grid">
 <div class="gratis">
 <div class="quadro" onClick="{{ aulaGratis }}" aria-hidden="true">
 <svg class="quadro-cena" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><rect width="800" height="450" fill="#cde9ef"></rect><circle cx="130" cy="100" r="44" fill="#fbd47a"></circle><rect y="246" width="800" height="120" fill="#1b6b7e"></rect><rect y="246" width="800" height="8" fill="#7cc5d0"></rect><rect y="362" width="800" height="88" fill="#f7dca2"></rect><path d="M602 366L622 204M698 366L678 204M612 290H688" stroke="#174a73" stroke-width="10" stroke-linecap="round"></path><rect x="584" y="152" width="132" height="58" rx="6" fill="#ffffff" stroke="#174a73" stroke-width="8"></rect><path d="M572 156L650 118L728 156Z" fill="#174a73"></path><path d="M650 120V44" stroke="#174a73" stroke-width="6"></path><path d="M653 46H716V88H653Z" fill="#f5b32e"></path><path d="M653 46H716L653 88Z" fill="#1b6b7e"></path></svg>
-<span class="quadro-tag">Posto 1 · Aula 1</span>
+<span class="quadro-tag">{{ t.tagGratis }}</span>
 <span class="quadro-play"><svg viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"></path></svg></span>
 <span class="quadro-dur">9 min</span>
 </div>
-<h3 class="titulo-3">Aula grátis</h3>
-<p>Posto 1, aula 1: {{ aulaGratisNome }}. São 9 minutos, sem pagar nada.</p>
-<button class="bt bt-sol" onClick="{{ aulaGratis }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"></path></svg>Assistir a aula grátis</button>
+<h3 class="titulo-3">{{ t.aulaGratis }}</h3>
+<p>{{ aulaGratisTexto }}</p>
+<button class="bt bt-sol" onClick="{{ aulaGratis }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"></path></svg>{{ t.assistirGratis }}</button>
 </div>
 
 <div class="placa plano-anual">
 <h3 class="plano-nome">{{ planoAnual.nome }}</h3>
-<p class="recomendado"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M5 3h19v13H5z" fill="#7cc5d0"></path><path d="M5 3h19L5 16z" fill="#174a73"></path><path d="M5 3h19v13H5z" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg>Recomendado</p>
+<p class="recomendado"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M5 3h19v13H5z" fill="#7cc5d0"></path><path d="M5 3h19L5 16z" fill="#174a73"></path><path d="M5 3h19v13H5z" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg>{{ t.recomendado }}</p>
 <p class="preco"><span class="preco-valor">{{ planoAnual.valor }}</span><span class="preco-por">{{ planoAnual.por }}</span></p>
 <p class="preco-mes">{{ planoAnual.mes }}</p>
 <ul class="inclui">
@@ -556,7 +571,7 @@ legend{padding:0;margin-bottom:12px}
 <button class="bt bt-contorno-claro" onClick="{{ p.comprar }}">{{ p.botao }}</button>
 </div>
 </sc-for>
-<p class="reembolso"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"></path></svg>Em qualquer plano, você tem 7 dias para pedir reembolso.</p>
+<p class="reembolso"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"></path></svg>{{ t.reembolso }}</p>
 </div>
 </div>
 </div>
@@ -566,18 +581,18 @@ legend{padding:0;margin-bottom:12px}
 <sc-if value="{{ ehCurso }}">
 <section class="tela">
 <div class="conteudo">
-<nav class="rota-mini" aria-label="Postos do método">
+<nav class="rota-mini" aria-label="{{ t.rotaMiniRotulo }}">
 <ol>
 <sc-for list="{{ modulos }}" as="m">
-<li><button class="rota-mini-bt" onClick="{{ m.abrir }}" aria-current="{{ m.atualPagina }}"><span class="rota-mini-num" aria-hidden="true">{{ m.n }}</span><span class="rota-mini-nome"><span class="sr">Posto {{ m.n }}: </span>{{ m.nome }}</span></button></li>
+<li><button class="rota-mini-bt" onClick="{{ m.abrir }}" aria-current="{{ m.atualPagina }}"><span class="rota-mini-num" aria-hidden="true">{{ m.n }}</span><span class="rota-mini-nome"><span class="sr">{{ t.posto }} {{ m.n }}: </span>{{ m.nome }}</span></button></li>
 </sc-for>
 </ol>
 </nav>
 <div class="curso-grid">
 <div class="curso-cabeca">
-<div class="curso-placa" aria-hidden="true"><span class="curso-placa-posto">Posto</span><span class="curso-placa-num">{{ atual.n }}</span></div>
+<div class="curso-placa" aria-hidden="true"><span class="curso-placa-posto">{{ t.posto }}</span><span class="curso-placa-num">{{ atual.n }}</span></div>
 <div class="curso-titulo">
-<h1 class="titulo-1"><span class="sr">Posto {{ atual.n }}: </span>{{ atual.nome }}</h1>
+<h1 class="titulo-1"><span class="sr">{{ t.posto }} {{ atual.n }}: </span>{{ atual.nome }}</h1>
 <p class="estado-curso">
 <sc-if value="{{ atualLiberado }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M5 3h19v13H5z" fill="#7cc5d0"></path><path d="M5 3h19L5 16z" fill="#174a73"></path><path d="M5 3h19v13H5z" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
 <sc-if value="{{ atualBloqueado }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8Z" fill="#174a73"></path><path d="M4.5 9.6L15.1 7.8L14.1 11L4.5 13.6ZM4.5 17.6L12.6 15.6L11.6 18.8L4.5 21.2ZM4.5 24.4L10.4 22.6L9.8 24.8L4.5 26.6Z" fill="#7cc5d0"></path><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
@@ -585,20 +600,20 @@ legend{padding:0;margin-bottom:12px}
 </div>
 <div class="curso-corpo">
 <p class="curso-texto">{{ atual.texto }}</p>
-<p class="curso-dados">{{ atual.qtd }} aulas, {{ atual.total }} minutos no total.</p>
+<p class="curso-dados">{{ cursoDados }}</p>
 <div class="acoes-bts">
-<sc-if value="{{ atualLiberado }}"><button class="bt bt-noite" onClick="{{ continuarAtual }}">Continuar assistindo</button></sc-if>
-<sc-if value="{{ atualTemGratis }}"><button class="bt bt-sol" onClick="{{ aulaGratis }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"></path></svg>Assistir a aula grátis</button></sc-if>
-<sc-if value="{{ atualBloqueado }}"><button class="bt bt-vermelho" onClick="{{ comprarAtual }}">Comprar por R$ 97</button></sc-if>
+<sc-if value="{{ atualLiberado }}"><button class="bt bt-noite" onClick="{{ continuarAtual }}">{{ t.continuarAssistindo }}</button></sc-if>
+<sc-if value="{{ atualTemGratis }}"><button class="bt bt-sol" onClick="{{ aulaGratis }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"></path></svg>{{ t.assistirGratis }}</button></sc-if>
+<sc-if value="{{ atualBloqueado }}"><button class="bt bt-vermelho" onClick="{{ comprarAtual }}">{{ t.comprarCurso }}</button></sc-if>
 </div>
-<sc-if value="{{ atualBloqueado }}"><p class="acoes-link"><button class="bt-link" onClick="{{ assinarAnual }}">ou assine e leve os 6 postos</button></p></sc-if>
+<sc-if value="{{ atualBloqueado }}"><p class="acoes-link"><button class="bt-link" onClick="{{ assinarAnual }}">{{ t.ouAssine }}</button></p></sc-if>
 </div>
 </div>
 <div>
-<h2 class="titulo-3">Aulas deste curso</h2>
+<h2 class="titulo-3">{{ t.aulasCurso }}</h2>
 <ol class="aulas">
 <sc-for list="{{ aulas }}" as="a">
-<li><button class="aula-bt" onClick="{{ a.abrir }}" aria-current="{{ a.atual }}"><span class="aula-n" aria-hidden="true">{{ a.n }}</span><span class="aula-nome"><span class="sr">Aula {{ a.n }}: </span>{{ a.nome }}<span class="aula-dur">{{ a.dur }} min</span></span><span class="aula-status st-{{ a.tipo }}"><sc-if value="{{ a.fechada }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg></sc-if><sc-if value="{{ a.feita }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>{{ a.status }}</span></button></li>
+<li><button class="aula-bt" onClick="{{ a.abrir }}" aria-current="{{ a.atual }}"><span class="aula-n" aria-hidden="true">{{ a.n }}</span><span class="aula-nome"><span class="sr">{{ t.aula }} {{ a.n }}: </span>{{ a.nome }}<span class="aula-dur">{{ a.dur }} min</span></span><span class="aula-status st-{{ a.tipo }}"><sc-if value="{{ a.fechada }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg></sc-if><sc-if value="{{ a.feita }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>{{ a.status }}</span></button></li>
 </sc-for>
 </ol>
 </div>
@@ -610,25 +625,25 @@ legend{padding:0;margin-bottom:12px}
 <sc-if value="{{ ehCheckout }}">
 <section class="tela">
 <div class="conteudo">
-<h1 class="titulo-1">Finalizar compra</h1>
+<h1 class="titulo-1">{{ t.finalizar }}</h1>
 <form class="checkout-grid" onSubmit="{{ pagar }}" novalidate>
 <aside class="placa resumo" aria-labelledby="resumo-titulo">
-<h2 id="resumo-titulo" class="titulo-3">Resumo</h2>
+<h2 id="resumo-titulo" class="titulo-3">{{ t.resumo }}</h2>
 <p class="resumo-nome">{{ resumoNome }}</p>
 <p class="resumo-desc">{{ resumoDesc }}</p>
 <p class="resumo-preco">{{ resumoPreco }}</p>
 <sc-if value="{{ resumoMes }}"><p class="resumo-mes">{{ resumoMes }}</p></sc-if>
-<p class="resumo-reembolso">7 dias para pedir reembolso, sem precisar explicar o motivo.</p>
+<p class="resumo-reembolso">{{ t.reembolsoResumo }}</p>
 <div class="pagar-desk">
 <p class="erro erro-geral" role="alert">{{ erroGeral }}</p>
-<button type="submit" class="bt bt-vermelho bt-grande">Simular pagamento</button>
-<p class="miudo">No site real, o acesso é liberado assim que o pagamento for confirmado.</p>
+<button type="submit" class="bt bt-vermelho bt-grande">{{ t.simular }}</button>
+<p class="miudo">{{ t.miudo }}</p>
 </div>
 </aside>
 
 <div class="checkout-form">
 <fieldset>
-<legend class="titulo-3">Plano</legend>
+<legend class="titulo-3">{{ t.plano }}</legend>
 <div class="opcoes">
 <sc-for list="{{ planosCheckout }}" as="p">
 <button type="button" class="opcao" onClick="{{ p.escolher }}" aria-pressed="{{ p.atual }}"><span class="opcao-nome">{{ p.nome }}</span><span class="opcao-det">{{ p.det }}</span><span class="opcao-preco">{{ p.preco }}</span></button>
@@ -638,31 +653,31 @@ legend{padding:0;margin-bottom:12px}
 
 <sc-if value="{{ ehAvulso }}">
 <fieldset>
-<legend class="titulo-3">Qual curso?</legend>
+<legend class="titulo-3">{{ t.qualCurso }}</legend>
 <div class="postos-escolha">
 <sc-for list="{{ modulos }}" as="m">
-<button type="button" class="opcao-posto" onClick="{{ m.escolher }}" aria-pressed="{{ m.escolhido }}"><span class="opcao-posto-num" aria-hidden="true">{{ m.n }}</span><span><span class="sr">Posto {{ m.n }}: </span>{{ m.nome }}</span></button>
+<button type="button" class="opcao-posto" onClick="{{ m.escolher }}" aria-pressed="{{ m.escolhido }}"><span class="opcao-posto-num" aria-hidden="true">{{ m.n }}</span><span><span class="sr">{{ t.posto }} {{ m.n }}: </span>{{ m.nome }}</span></button>
 </sc-for>
 </div>
 </fieldset>
 </sc-if>
 
 <fieldset>
-<legend class="titulo-3">Seus dados</legend>
+<legend class="titulo-3">{{ t.seusDados }}</legend>
 <div class="campo">
-<label for="campo-nome">Nome do responsável</label>
+<label for="campo-nome">{{ t.nomeResp }}</label>
 <input id="campo-nome" name="nome" type="text" autocomplete="name" required aria-invalid="{{ nomeInvalido }}" aria-describedby="erro-nome">
 <p id="erro-nome" class="erro">{{ erroNome }}</p>
 </div>
 <div class="campo">
-<label for="campo-email">E-mail para receber o acesso</label>
+<label for="campo-email">{{ t.emailAcesso }}</label>
 <input id="campo-email" name="email" type="email" inputmode="email" autocomplete="email" required spellcheck="false" aria-invalid="{{ emailInvalido }}" aria-describedby="erro-email">
 <p id="erro-email" class="erro">{{ erroEmail }}</p>
 </div>
 </fieldset>
 
 <fieldset>
-<legend class="titulo-3">Pagamento</legend>
+<legend class="titulo-3">{{ t.pagamento }}</legend>
 <div class="pagamentos">
 <sc-for list="{{ pagamentos }}" as="g">
 <button type="button" class="opcao" onClick="{{ g.escolher }}" aria-pressed="{{ g.atual }}"><span class="opcao-nome">{{ g.nome }}</span><span class="opcao-det">{{ g.det }}</span></button>
@@ -674,7 +689,7 @@ legend{padding:0;margin-bottom:12px}
 <div class="pagar-movel">
 <p class="erro" role="alert">{{ erroGeral }}</p>
 <div><span class="pagar-movel-preco">{{ resumoPreco }}</span><span class="pagar-movel-nome">{{ resumoNome }}</span></div>
-<button type="submit" class="bt bt-vermelho">Simular pagamento</button>
+<button type="submit" class="bt bt-vermelho">{{ t.simular }}</button>
 </div>
 </form>
 </div>
@@ -684,7 +699,7 @@ legend{padding:0;margin-bottom:12px}
 <sc-if value="{{ ehAluno }}">
 <section class="tela">
 <div class="conteudo">
-<h1 class="titulo-1">Meus cursos</h1>
+<h1 class="titulo-1">{{ t.meusCursos }}</h1>
 <p class="aviso-aluno" role="status">{{ avisoAluno }}</p>
 <ol class="meus">
 <sc-for list="{{ modulos }}" as="m">
@@ -693,7 +708,7 @@ legend{padding:0;margin-bottom:12px}
 <sc-if value="{{ m.hasteada }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M5 3h19v13H5z" fill="#7cc5d0"></path><path d="M5 3h19L5 16z" fill="#174a73"></path><path d="M5 3h19v13H5z" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
 <sc-if value="{{ m.recolhida }}"><svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#174a73"></rect><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8Z" fill="#174a73"></path><path d="M4.5 9.6L15.1 7.8L14.1 11L4.5 13.6ZM4.5 17.6L12.6 15.6L11.6 18.8L4.5 21.2ZM4.5 24.4L10.4 22.6L9.8 24.8L4.5 26.6Z" fill="#7cc5d0"></path><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8" fill="none" stroke="#174a73" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
 <div class="meu-info">
-<h2 class="meu-nome"><span class="sr">Posto {{ m.n }}: </span>{{ m.nome }}</h2>
+<h2 class="meu-nome"><span class="sr">{{ t.posto }} {{ m.n }}: </span>{{ m.nome }}</h2>
 <p class="meu-estado">{{ m.progresso }}</p>
 <ol class="segmentos" aria-hidden="true"><sc-for list="{{ m.segs }}" as="g"><li class="{{ g }}"></li></sc-for></ol>
 </div>
@@ -701,7 +716,7 @@ legend{padding:0;margin-bottom:12px}
 </li>
 </sc-for>
 </ol>
-<sc-if value="{{ mostrarAssinar }}"><p class="aluno-assinar">Quer abrir todos os postos de uma vez? <button class="bt-link" onClick="{{ assinarAnual }}">Ver a assinatura anual</button></p></sc-if>
+<sc-if value="{{ mostrarAssinar }}"><p class="aluno-assinar">{{ t.querTodos }} <button class="bt-link" onClick="{{ assinarAnual }}">{{ t.verAnual }}</button></p></sc-if>
 </div>
 </section>
 </sc-if>
@@ -711,10 +726,10 @@ legend{padding:0;margin-bottom:12px}
 <div class="conteudo aula-grid">
 <div>
 <h1 class="titulo-aula">{{ aulaNome }}</h1>
-<p class="aula-meta">Posto {{ atual.n }}, {{ atual.nome }}. Aula {{ aulaN }} de {{ atual.qtd }}, {{ aulaDur }} min.</p>
+<p class="aula-meta">{{ aulaMeta }}</p>
 <div class="quadro {{ quadroClasse }}">
 <svg class="quadro-cena" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="450" fill="#cde9ef"></rect><circle cx="130" cy="100" r="44" fill="#fbd47a"></circle><rect y="246" width="800" height="120" fill="#1b6b7e"></rect><rect y="246" width="800" height="8" fill="#7cc5d0"></rect><rect y="362" width="800" height="88" fill="#f7dca2"></rect><path d="M602 366L622 204M698 366L678 204M612 290H688" stroke="#174a73" stroke-width="10" stroke-linecap="round"></path><rect x="584" y="152" width="132" height="58" rx="6" fill="#ffffff" stroke="#174a73" stroke-width="8"></rect><path d="M572 156L650 118L728 156Z" fill="#174a73"></path><path d="M650 120V44" stroke="#174a73" stroke-width="6"></path><path d="M653 46H716V88H653Z" fill="#f5b32e"></path><path d="M653 46H716L653 88Z" fill="#1b6b7e"></path></svg>
-<span class="quadro-tag" aria-hidden="true">Posto {{ atual.n }} · Aula {{ aulaN }}</span>
+<span class="quadro-tag" aria-hidden="true">{{ aulaTag }}</span>
 <sc-if value="{{ aulaLiberada }}">
 <button class="quadro-play" onClick="{{ tocar }}" aria-label="{{ tocarRotulo }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ tocarIcone }}" fill="currentColor"></path></svg></button>
 <span class="quadro-estado" aria-live="polite">{{ tocarTexto }}</span>
@@ -724,22 +739,22 @@ legend{padding:0;margin-bottom:12px}
 <div class="quadro-fechado">
 <svg class="estado-bandeira" viewBox="0 0 26 36" aria-hidden="true"><rect x="2" y="1" width="3" height="34" rx="1.5" fill="#ffffff"></rect><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8Z" fill="#7cc5d0"></path><path d="M4.5 9.6L15.1 7.8L14.1 11L4.5 13.6ZM4.5 17.6L12.6 15.6L11.6 18.8L4.5 21.2ZM4.5 24.4L10.4 22.6L9.8 24.8L4.5 26.6Z" fill="#f5b32e"></path><path d="M4.5 3.5L15 5.2Q16.6 5.8 16 7.4L9.6 27.6Q8.8 29.6 7 28.4L4.5 26.8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"></path></svg>
 <p>{{ fechadoTexto }}</p>
-<button class="bt bt-vermelho" onClick="{{ comprarAtual }}">Liberar por R$ 97</button>
+<button class="bt bt-vermelho" onClick="{{ comprarAtual }}">{{ t.liberarPor }}</button>
 </div>
 </sc-if>
 </div>
 <div class="aula-acoes">
-<sc-if value="{{ aulaLiberada }}"><button class="bt bt-noite" onClick="{{ concluir }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Concluir aula</button></sc-if>
+<sc-if value="{{ aulaLiberada }}"><button class="bt bt-noite" onClick="{{ concluir }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>{{ t.concluirAula }}</button></sc-if>
 <button class="bt bt-contorno" onClick="{{ proximaAula }}">{{ proximaTexto }}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-<sc-if value="{{ aulaBloqueada }}"><button class="bt-link" onClick="{{ assinarAnual }}">ou assine e leve os 6 postos</button></sc-if>
+<sc-if value="{{ aulaBloqueada }}"><button class="bt-link" onClick="{{ assinarAnual }}">{{ t.ouAssine }}</button></sc-if>
 </div>
-<p class="placa aula-lembrete"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="40" cy="30" r="10" fill="#174a73"></circle><path d="M40 47v40" stroke="#174a73" stroke-width="17" stroke-linecap="round"></path><path d="M47 56l29 8" stroke="#174a73" stroke-width="7" stroke-linecap="round"></path><circle cx="87" cy="64" r="7.5" fill="#174a73"></circle><path d="M87 74v18" stroke="#174a73" stroke-width="10" stroke-linecap="round"></path><path d="M4 80h112v28a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z" fill="#1b6b7e"></path></svg>Durante a prática, fique na água e ao alcance do braço da criança o tempo todo.</p>
+<p class="placa aula-lembrete"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="40" cy="30" r="10" fill="#174a73"></circle><path d="M40 47v40" stroke="#174a73" stroke-width="17" stroke-linecap="round"></path><path d="M47 56l29 8" stroke="#174a73" stroke-width="7" stroke-linecap="round"></path><circle cx="87" cy="64" r="7.5" fill="#174a73"></circle><path d="M87 74v18" stroke="#174a73" stroke-width="10" stroke-linecap="round"></path><path d="M4 80h112v28a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z" fill="#1b6b7e"></path></svg>{{ t.lembrete }}</p>
 </div>
 <div>
-<h2 class="titulo-3">Aulas do Posto {{ atual.n }}</h2>
+<h2 class="titulo-3">{{ aulasDoPosto }}</h2>
 <ol class="aulas">
 <sc-for list="{{ aulas }}" as="a">
-<li><button class="aula-bt" onClick="{{ a.abrir }}" aria-current="{{ a.atual }}"><span class="aula-n" aria-hidden="true">{{ a.n }}</span><span class="aula-nome"><span class="sr">Aula {{ a.n }}: </span>{{ a.nome }}<span class="aula-dur">{{ a.dur }} min</span></span><span class="aula-status st-{{ a.tipo }}"><sc-if value="{{ a.fechada }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg></sc-if><sc-if value="{{ a.feita }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>{{ a.status }}</span></button></li>
+<li><button class="aula-bt" onClick="{{ a.abrir }}" aria-current="{{ a.atual }}"><span class="aula-n" aria-hidden="true">{{ a.n }}</span><span class="aula-nome"><span class="sr">{{ t.aula }} {{ a.n }}: </span>{{ a.nome }}<span class="aula-dur">{{ a.dur }} min</span></span><span class="aula-status st-{{ a.tipo }}"><sc-if value="{{ a.fechada }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg></sc-if><sc-if value="{{ a.feita }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>{{ a.status }}</span></button></li>
 </sc-for>
 </ol>
 </div>
@@ -751,7 +766,7 @@ legend{padding:0;margin-bottom:12px}
 <footer class="rodape escuro">
 <div class="conteudo rodape-in">
 <p class="marca-nome">Tia Camilla</p>
-<p class="rodape-links"><a href="https://www.instagram.com/tiacamillanatacao">@tiacamillanatacao</a><a href="https://wa.me/message/HBDZW3WTG7NYO1">Aula presencial pelo WhatsApp</a></p>
+<p class="rodape-links"><a href="https://www.instagram.com/tiacamillanatacao">@tiacamillanatacao</a><a href="https://wa.me/message/HBDZW3WTG7NYO1">{{ t.rodapeWhats }}</a></p>
 </div>
 </footer>
 </template>
@@ -789,33 +804,455 @@ function desenhar() {
   if (mesma && foco >= 0) app.querySelectorAll('button,a,input')[foco]?.focus({ preventScroll: true });
   else if (telaAnterior) { const h = app.querySelector('h1'); h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true }); }
   telaAnterior = site.state.tela;
+  const t = TEXTOS[site.state.lang];
+  document.documentElement.lang = site.state.lang;
+  document.title = t.titulo;
+  document.querySelector('meta[name="description"]').content = t.descricao;
 }
 
+// Dados iguais em todos os idiomas. Os textos ficam em TEXTOS.
 const MODS = [
-{ id: 'seg', n: 1, nome: 'Segurança', frase: 'Hábitos seguros dentro e ao redor da água.', texto: 'Tudo começa com a segurança. A criança aprende a se comportar dentro e ao redor da água, com hábitos que vão além da piscina.', aulas: ['Antes de entrar: as regras da piscina', 'O papel do adulto na água', 'Esperar, pedir e entrar', 'Como sair pela borda'], min: [9, 8, 10, 11] },
-{ id: 'ada', n: 2, nome: 'Adaptação', frase: 'Os primeiros contatos, sem pressa e sem susto.', texto: 'Para a criança que está começando ou tem receio da água. Os primeiros contatos acontecem aos poucos, no tempo dela.', aulas: ['Primeiro contato com a água', 'Molhar o rosto sem susto', 'Soltar bolhas', 'Brincadeiras no colo'], min: [8, 10, 9, 12] },
-{ id: 'aut', n: 3, nome: 'Autonomia', frase: 'Equilíbrio e confiança para se deslocar.', texto: 'A criança aprende a se movimentar na água com mais independência, trabalhando equilíbrio e confiança, sempre com apoio.', aulas: ['Segurar e andar pela borda', 'Equilíbrio com apoio', 'Deslocar com a prancha', 'Pequenos trajetos'], min: [10, 9, 11, 12] },
-{ id: 'sob', n: 4, nome: 'Sobrevivência aquática', frase: 'Flutuação, respiração e retorno à superfície.', texto: 'Habilidades essenciais como flutuação e controle da respiração, adequadas à idade e ao desenvolvimento de cada criança.', aulas: ['O que este curso não substitui', 'Flutuação com apoio', 'Controle da respiração', 'Voltar para a borda'], min: [8, 12, 11, 10] },
-{ id: 'tec', n: 5, nome: 'Técnica', frase: 'Os nados, de forma gradual.', texto: 'Depois da segurança, vem a técnica. Com a base pronta, os nados entram aos poucos, respeitando o tempo de cada criança.', aulas: ['Posição do corpo', 'Pernada', 'Braçada', 'Respiração lateral'], min: [9, 11, 12, 10] },
-{ id: 'div', n: 6, nome: 'Diversão e vínculo', frase: 'Brincadeiras para aprender em família.', texto: 'A criança aprende melhor quando confia e se diverte. Ideias de brincadeiras para fazer juntos na piscina.', aulas: ['Brincar para aprender', 'Quando a criança não quer entrar', 'Jogos em família', 'Celebrar cada conquista'], min: [10, 9, 12, 8] }
+{ id: 'seg', n: 1, min: [9, 8, 10, 11] },
+{ id: 'ada', n: 2, min: [8, 10, 9, 12] },
+{ id: 'aut', n: 3, min: [10, 9, 11, 12] },
+{ id: 'sob', n: 4, min: [8, 12, 11, 10] },
+{ id: 'tec', n: 5, min: [9, 11, 12, 10] },
+{ id: 'div', n: 6, min: [10, 9, 12, 8] }
 ];
-const TOTAL_AULAS = MODS.reduce((t, m) => t + m.aulas.length, 0);
-const PLANOS = [
-{ id: 'anual', nome: 'Assinatura anual', valor: 'R$ 397', por: 'por ano', preco: 'R$ 397/ano', mes: 'sai por R$ 33 por mês', det: 'Recomendado. Sai por R$ 33 por mês.', desc: 'Os 6 cursos, ' + TOTAL_AULAS + ' aulas, por 12 meses.', botao: 'Assinar o plano anual',
-  inclui: ['Os 6 cursos, do Posto 1 ao 6', TOTAL_AULAS + ' aulas de 8 a 12 minutos', '12 meses para repetir no ritmo da criança', '7 dias para pedir reembolso'] },
-{ id: 'mensal', nome: 'Assinatura mensal', valor: 'R$ 49,90', por: 'por mês', preco: 'R$ 49,90/mês', det: 'Os 6 cursos enquanto estiver ativa.', desc: 'Os 6 cursos, ' + TOTAL_AULAS + ' aulas, enquanto a assinatura estiver ativa.', botao: 'Assinar o mensal' },
-{ id: 'modulo', nome: 'Curso avulso', valor: 'R$ 97', por: 'uma vez', preco: 'R$ 97', det: 'Um posto, com acesso para sempre.', desc: 'Um posto à sua escolha, com acesso para sempre.', botao: 'Escolher o curso' }
+const TOTAL_AULAS = MODS.reduce((t, m) => t + m.min.length, 0);
+const PLANOS = ['anual', 'mensal', 'modulo'];
+// Formas de pagar por idioma. O Pix só existe no Brasil.
+const METODOS = { 'pt-BR': ['pix', 'cartao'], 'pt-PT': ['cartao'], en: ['cartao'], es: ['cartao'] };
+const IDIOMAS = [
+{ id: 'pt-BR', sigla: 'PT-BR', nome: 'Português (Brasil)' },
+{ id: 'pt-PT', sigla: 'PT-PT', nome: 'Português (Portugal)' },
+{ id: 'en', sigla: 'EN', nome: 'English' },
+{ id: 'es', sigla: 'ES', nome: 'Español' }
 ];
-const DEPOIMENTOS = [
-{ texto: 'A Luísa chorava só de molhar o rosto. Fizemos o Posto 2 sem pressa, e hoje ela mesma pede para soltar bolhas.', nome: 'Renata', crianca: 'mãe da Luísa, 3 anos', lugar: 'Barueri (SP)' },
-{ texto: 'Temos piscina no condomínio e eu não sabia por onde começar. Começamos pelo Posto 1, e agora o Theo espera na borda até eu entrar.', nome: 'Marcelo', crianca: 'pai do Theo, 4 anos', lugar: 'Santana de Parnaíba (SP)' },
-{ texto: 'As aulas são curtas e cabem no fim da tarde. Assisto antes, depois entro na água com a Cecília e repetimos juntas.', nome: 'Juliana', crianca: 'mãe da Cecília, 1 ano e meio', lugar: 'Campinas (SP)' }
-];
+
+const TEXTOS = {
+'pt-BR': {
+titulo: 'Tia Camilla Natação (protótipo)',
+descricao: 'Protótipo do site de cursos em vídeo da Tia Camilla Natação.',
+avisoPrototipo: 'Protótipo para aprovação. Nenhum pagamento é cobrado.',
+idiomaRotulo: 'Idioma',
+marcaRotulo: 'Tia Camilla Natação, página inicial',
+navRotulo: 'Principal', inicio: 'Início', cursos: 'Cursos', areaAluno: 'Área do aluno',
+heroTitulo: 'Seu filho seguro na água,', heroFaixa: 'com você junto',
+heroSub: 'Aulas curtas em vídeo da Camilla Diniz para fazer na piscina com a criança. Primeiro a segurança, depois o nado.',
+assistirGratis: 'Assistir a aula grátis', verPlanos: 'Ver planos e preços',
+idadeForte: '6 meses a 7 anos', idadeTexto: 'a idade das crianças',
+duracaoForte: '8 a 12 minutos', duracaoTexto: 'cada aula',
+juntoForte: 'Você junto na água', juntoTexto: 'e uma piscina rasa, a de casa ou a do condomínio',
+posto: 'Posto', aula: 'Aula',
+fotoAlt: 'Camilla Diniz, a Tia Camilla, sorrindo',
+camillaPe: 'especialista em natação infantil, de olho em cada aula',
+regraTitulo: 'Criança na água, só com um adulto atento e ao alcance do braço.',
+regraTexto: 'Os vídeos não substituem essa supervisão nem as aulas com professor, e nenhuma criança está livre do risco de afogamento. Por isso o método começa pela segurança e coloca você dentro da água, junto com a criança.',
+rotaTitulo: 'O método, do Posto 1 ao 6',
+rotaIntro: 'Segurança antes de técnica. Cada posto é um curso curto, na ordem em que a criança aprende. Toque num posto para ver as aulas.',
+comece: 'comece por aqui · aula grátis',
+verAulas: (n) => `Ver as ${n} aulas`,
+camillaTitulo: 'Quem está no posto é a Camilla Diniz',
+camillaTexto: 'É ela quem conduz cada aula em vídeo, do mesmo jeito que faz na beira da piscina: você ouve o que fazer e a criança aprende com você ao lado.',
+citacao: 'Mais do que ensinar a nadar, eu preparo crianças para estarem seguras e confiantes na água.',
+formacao: 'Formação', formacaoValor: 'Educação Física, há mais de 25 anos',
+especialidade: 'Especialidade', especialidadeValor: 'Natação infantil',
+metodo: 'Método', metodoValor: 'Próprio, de sobrevivência aquática',
+familia: 'Família', familiaValor: 'Mãe de dois',
+presencial: 'Presencial', presencialValor: 'Aulas em Alphaville',
+whats: 'Prefere aula presencial em Alphaville? Fale no WhatsApp',
+depoTitulo: 'O que contam os pais', depoExemplo: 'depoimento de exemplo',
+planosTitulo: 'Escolha como acessar',
+planosIntro: 'Comece pela aula grátis. Se fizer sentido para vocês, escolha um plano. Todos os cursos estão nas assinaturas.',
+tagGratis: 'Posto 1 · Aula 1', aulaGratis: 'Aula grátis',
+gratisTexto: (nome) => `Posto 1, aula 1: ${nome}. São 9 minutos, sem pagar nada.`,
+recomendado: 'Recomendado',
+reembolso: 'Em qualquer plano, você tem 7 dias para pedir reembolso.',
+rotaMiniRotulo: 'Postos do método',
+cursoLiberado: 'Curso liberado', fechadoAula1: 'Curso fechado. A aula 1 é grátis.', fechado: 'Curso fechado',
+cursoDados: (qtd, total) => `${qtd} aulas, ${total} minutos no total.`,
+continuarAssistindo: 'Continuar assistindo', comprarCurso: 'Comprar por R$ 97',
+ouAssine: 'ou assine e leve os 6 postos', aulasCurso: 'Aulas deste curso',
+status: { feita: 'Concluída', fechada: 'Fechada', aberta: 'Assistir', gratis: 'Grátis' },
+finalizar: 'Finalizar compra', resumo: 'Resumo',
+reembolsoResumo: '7 dias para pedir reembolso, sem precisar explicar o motivo.',
+simular: 'Simular pagamento',
+miudo: 'No site real, o acesso é liberado assim que o pagamento for confirmado.',
+plano: 'Plano', qualCurso: 'Qual curso?', seusDados: 'Seus dados',
+nomeResp: 'Nome do responsável', emailAcesso: 'E-mail para receber o acesso',
+pagamento: 'Pagamento', pix: 'Pix', pixDet: 'aprovação na hora', cartao: 'Cartão de crédito',
+resumoAvulso: (n, nome) => `Curso avulso: Posto ${n}, ${nome}`,
+resumoAvulsoDesc: (qtd, total) => `${qtd} aulas, ${total} minutos no total. Acesso para sempre.`,
+erroGeral: 'Falta corrigir os campos marcados em Seus dados.',
+erros: {
+  semNome: 'Falta o nome do responsável. Escreva o nome de quem está comprando.',
+  nomeCurto: 'Escreva o nome completo do responsável, com pelo menos 2 letras.',
+  semEmail: 'Falta o e-mail. Escreva o e-mail em que você quer receber o acesso.',
+  emailRuim: 'Esse e-mail está incompleto. Confira o @ e o final, como em nome@gmail.com.'
+},
+meusCursos: 'Meus cursos',
+avisoNovo: 'Pagamento simulado. Seu acesso foi liberado.',
+avisoContinue: 'Continue de onde parou.',
+avisoVazio: 'Você ainda não tem cursos. A primeira aula do Posto 1 é grátis: comece por ela.',
+concluidas: (n, qtd) => `${n} de ${qtd} aulas concluídas`,
+fechadoComGratis: 'Curso fechado, com 1 aula grátis',
+gratisFeita: 'Aula grátis concluída. Libere o curso para seguir.',
+comecar: 'Começar', rever: 'Rever', continuar: 'Continuar',
+assistirGratisCurto: 'Assistir aula grátis', liberarCurso: 'Liberar curso',
+querTodos: 'Quer abrir todos os postos de uma vez?', verAnual: 'Ver a assinatura anual',
+aulaMeta: (n, nome, a, qtd, dur) => `Posto ${n}, ${nome}. Aula ${a} de ${qtd}, ${dur} min.`,
+aulaTag: (n, a) => `Posto ${n} · Aula ${a}`,
+gostou: 'Gostou da aula grátis? Libere o Posto 1.', soComCurso: 'Esta aula é para quem tem o curso.',
+liberarPor: 'Liberar por R$ 97', concluirAula: 'Concluir aula',
+pausar: 'Pausar a aula', assistirAula: 'Assistir a aula',
+reproduzindo: 'Reproduzindo (simulação)', toque: 'Toque para assistir',
+voltarCurso: 'Voltar ao curso', proximaAula: 'Próxima aula',
+lembrete: 'Durante a prática, fique na água e ao alcance do braço da criança o tempo todo.',
+aulasDoPosto: (n) => `Aulas do Posto ${n}`,
+rodapeWhats: 'Aula presencial pelo WhatsApp',
+mods: {
+  seg: { nome: 'Segurança', frase: 'Hábitos seguros dentro e ao redor da água.', texto: 'Tudo começa com a segurança. A criança aprende a se comportar dentro e ao redor da água, com hábitos que vão além da piscina.', aulas: ['Antes de entrar: as regras da piscina', 'O papel do adulto na água', 'Esperar, pedir e entrar', 'Como sair pela borda'] },
+  ada: { nome: 'Adaptação', frase: 'Os primeiros contatos, sem pressa e sem susto.', texto: 'Para a criança que está começando ou tem receio da água. Os primeiros contatos acontecem aos poucos, no tempo dela.', aulas: ['Primeiro contato com a água', 'Molhar o rosto sem susto', 'Soltar bolhas', 'Brincadeiras no colo'] },
+  aut: { nome: 'Autonomia', frase: 'Equilíbrio e confiança para se deslocar.', texto: 'A criança aprende a se movimentar na água com mais independência, trabalhando equilíbrio e confiança, sempre com apoio.', aulas: ['Segurar e andar pela borda', 'Equilíbrio com apoio', 'Deslocar com a prancha', 'Pequenos trajetos'] },
+  sob: { nome: 'Sobrevivência aquática', frase: 'Flutuação, respiração e retorno à superfície.', texto: 'Habilidades essenciais como flutuação e controle da respiração, adequadas à idade e ao desenvolvimento de cada criança.', aulas: ['O que este curso não substitui', 'Flutuação com apoio', 'Controle da respiração', 'Voltar para a borda'] },
+  tec: { nome: 'Técnica', frase: 'Os nados, de forma gradual.', texto: 'Depois da segurança, vem a técnica. Com a base pronta, os nados entram aos poucos, respeitando o tempo de cada criança.', aulas: ['Posição do corpo', 'Pernada', 'Braçada', 'Respiração lateral'] },
+  div: { nome: 'Diversão e vínculo', frase: 'Brincadeiras para aprender em família.', texto: 'A criança aprende melhor quando confia e se diverte. Ideias de brincadeiras para fazer juntos na piscina.', aulas: ['Brincar para aprender', 'Quando a criança não quer entrar', 'Jogos em família', 'Celebrar cada conquista'] }
+},
+planos: {
+  anual: { nome: 'Assinatura anual', valor: 'R$ 397', por: 'por ano', preco: 'R$ 397/ano', mes: 'sai por R$ 33 por mês', det: 'Recomendado. Sai por R$ 33 por mês.', desc: `Os 6 cursos, ${TOTAL_AULAS} aulas, por 12 meses.`, botao: 'Assinar o plano anual',
+    inclui: ['Os 6 cursos, do Posto 1 ao 6', `${TOTAL_AULAS} aulas de 8 a 12 minutos`, '12 meses para repetir no ritmo da criança', '7 dias para pedir reembolso'] },
+  mensal: { nome: 'Assinatura mensal', valor: 'R$ 49,90', por: 'por mês', preco: 'R$ 49,90/mês', det: 'Os 6 cursos enquanto estiver ativa.', desc: `Os 6 cursos, ${TOTAL_AULAS} aulas, enquanto a assinatura estiver ativa.`, botao: 'Assinar o mensal' },
+  modulo: { nome: 'Curso avulso', valor: 'R$ 97', por: 'uma vez', preco: 'R$ 97', det: 'Um posto, com acesso para sempre.', desc: 'Um posto à sua escolha, com acesso para sempre.', botao: 'Escolher o curso' }
+},
+depoimentos: [
+  { texto: 'A Luísa chorava só de molhar o rosto. Fizemos o Posto 2 sem pressa, e hoje ela mesma pede para soltar bolhas.', nome: 'Renata', crianca: 'mãe da Luísa, 3 anos', lugar: 'Barueri (SP)' },
+  { texto: 'Temos piscina no condomínio e eu não sabia por onde começar. Começamos pelo Posto 1, e agora o Theo espera na borda até eu entrar.', nome: 'Marcelo', crianca: 'pai do Theo, 4 anos', lugar: 'Santana de Parnaíba (SP)' },
+  { texto: 'As aulas são curtas e cabem no fim da tarde. Assisto antes, depois entro na água com a Cecília e repetimos juntas.', nome: 'Juliana', crianca: 'mãe da Cecília, 1 ano e meio', lugar: 'Campinas (SP)' }
+]
+},
+
+'pt-PT': {
+titulo: 'Tia Camilla Natação (protótipo)',
+descricao: 'Protótipo do site de cursos em vídeo da Tia Camilla Natação.',
+avisoPrototipo: 'Protótipo para aprovação. Nenhum pagamento é cobrado.',
+idiomaRotulo: 'Idioma',
+marcaRotulo: 'Tia Camilla Natação, página inicial',
+navRotulo: 'Principal', inicio: 'Início', cursos: 'Cursos', areaAluno: 'Área do aluno',
+heroTitulo: 'O seu filho seguro na água,', heroFaixa: 'consigo ao lado',
+heroSub: 'Aulas curtas em vídeo da Camilla Diniz para fazer na piscina com a criança. Primeiro a segurança, depois o nado.',
+assistirGratis: 'Ver a aula grátis', verPlanos: 'Ver planos e preços',
+idadeForte: '6 meses a 7 anos', idadeTexto: 'a idade das crianças',
+duracaoForte: '8 a 12 minutos', duracaoTexto: 'cada aula',
+juntoForte: 'Consigo na água', juntoTexto: 'e uma piscina pouco funda, a de casa ou a do condomínio',
+posto: 'Posto', aula: 'Aula',
+fotoAlt: 'Camilla Diniz, a Tia Camilla, a sorrir',
+camillaPe: 'especialista em natação infantil, atenta a cada aula',
+regraTitulo: 'Criança na água, só com um adulto atento e à distância de um braço.',
+regraTexto: 'Os vídeos não substituem essa vigilância nem as aulas com um professor, e nenhuma criança está livre do risco de afogamento. Por isso o método começa pela segurança e põe o adulto dentro de água, junto da criança.',
+rotaTitulo: 'O método, do Posto 1 ao 6',
+rotaIntro: 'Segurança antes da técnica. Cada posto é um curso curto, na ordem em que a criança aprende. Toque num posto para ver as aulas.',
+comece: 'comece por aqui · aula grátis',
+verAulas: (n) => `Ver as ${n} aulas`,
+camillaTitulo: 'Quem está no posto é a Camilla Diniz',
+camillaTexto: 'É ela quem orienta cada aula em vídeo, tal como faz à beira da piscina: ouve o que deve fazer e a criança aprende consigo ao lado.',
+citacao: 'Mais do que ensinar a nadar, eu preparo crianças para estarem seguras e confiantes na água.',
+formacao: 'Formação', formacaoValor: 'Educação Física, há mais de 25 anos',
+especialidade: 'Especialidade', especialidadeValor: 'Natação infantil',
+metodo: 'Método', metodoValor: 'Próprio, de sobrevivência aquática',
+familia: 'Família', familiaValor: 'Mãe de duas crianças',
+presencial: 'Presencial', presencialValor: 'Aulas em Alphaville',
+whats: 'Prefere uma aula presencial em Alphaville? Fale connosco no WhatsApp',
+depoTitulo: 'O que contam os pais', depoExemplo: 'testemunho de exemplo',
+planosTitulo: 'Escolha como aceder',
+planosIntro: 'Comece pela aula grátis. Se fizer sentido para a sua família, escolha um plano. As subscrições incluem todos os cursos.',
+tagGratis: 'Posto 1 · Aula 1', aulaGratis: 'Aula grátis',
+gratisTexto: (nome) => `Posto 1, aula 1: ${nome}. São 9 minutos, sem pagar nada.`,
+recomendado: 'Recomendado',
+reembolso: 'Em qualquer plano, tem 7 dias para pedir o reembolso.',
+rotaMiniRotulo: 'Postos do método',
+cursoLiberado: 'Curso desbloqueado', fechadoAula1: 'Curso bloqueado. A aula 1 é grátis.', fechado: 'Curso bloqueado',
+cursoDados: (qtd, total) => `${qtd} aulas, ${total} minutos no total.`,
+continuarAssistindo: 'Continuar a ver', comprarCurso: 'Comprar por 19 €',
+ouAssine: 'ou subscreva e fique com os 6 postos', aulasCurso: 'Aulas deste curso',
+status: { feita: 'Concluída', fechada: 'Bloqueada', aberta: 'Ver', gratis: 'Grátis' },
+finalizar: 'Finalizar compra', resumo: 'Resumo',
+reembolsoResumo: '7 dias para pedir o reembolso, sem ter de explicar o motivo.',
+simular: 'Simular pagamento',
+miudo: 'No site real, o acesso é ativado assim que o pagamento for confirmado.',
+plano: 'Plano', qualCurso: 'Que curso?', seusDados: 'Os seus dados',
+nomeResp: 'Nome do encarregado de educação', emailAcesso: 'E-mail para receber o acesso',
+pagamento: 'Pagamento', pix: 'Pix', pixDet: 'aprovação imediata', cartao: 'Cartão de crédito',
+resumoAvulso: (n, nome) => `Curso individual: Posto ${n}, ${nome}`,
+resumoAvulsoDesc: (qtd, total) => `${qtd} aulas, ${total} minutos no total. Acesso para sempre.`,
+erroGeral: 'Falta corrigir os campos assinalados em Os seus dados.',
+erros: {
+  semNome: 'Falta o nome do encarregado de educação. Escreva o nome de quem está a comprar.',
+  nomeCurto: 'Escreva o nome completo, com pelo menos 2 letras.',
+  semEmail: 'Falta o e-mail. Escreva o e-mail onde quer receber o acesso.',
+  emailRuim: 'Esse e-mail está incompleto. Confirme o @ e a parte final, como em nome@gmail.com.'
+},
+meusCursos: 'Os meus cursos',
+avisoNovo: 'Pagamento simulado. O seu acesso foi ativado.',
+avisoContinue: 'Continue onde ficou.',
+avisoVazio: 'Ainda não tem cursos. A primeira aula do Posto 1 é grátis: comece por ela.',
+concluidas: (n, qtd) => `${n} de ${qtd} aulas concluídas`,
+fechadoComGratis: 'Curso bloqueado, com 1 aula grátis',
+gratisFeita: 'Aula grátis concluída. Desbloqueie o curso para continuar.',
+comecar: 'Começar', rever: 'Rever', continuar: 'Continuar',
+assistirGratisCurto: 'Ver aula grátis', liberarCurso: 'Desbloquear curso',
+querTodos: 'Quer abrir todos os postos de uma só vez?', verAnual: 'Ver a subscrição anual',
+aulaMeta: (n, nome, a, qtd, dur) => `Posto ${n}, ${nome}. Aula ${a} de ${qtd}, ${dur} min.`,
+aulaTag: (n, a) => `Posto ${n} · Aula ${a}`,
+gostou: 'Gostou da aula grátis? Desbloqueie o Posto 1.', soComCurso: 'Esta aula é para quem tem o curso.',
+liberarPor: 'Desbloquear por 19 €', concluirAula: 'Concluir aula',
+pausar: 'Pausar a aula', assistirAula: 'Ver a aula',
+reproduzindo: 'A reproduzir (simulação)', toque: 'Toque para ver',
+voltarCurso: 'Voltar ao curso', proximaAula: 'Aula seguinte',
+lembrete: 'Durante a prática, fique sempre dentro de água e à distância de um braço da criança.',
+aulasDoPosto: (n) => `Aulas do Posto ${n}`,
+rodapeWhats: 'Aula presencial pelo WhatsApp',
+mods: {
+  seg: { nome: 'Segurança', frase: 'Hábitos seguros dentro e à volta da água.', texto: 'Tudo começa pela segurança. A criança aprende a comportar-se dentro e à volta da água, com hábitos que vão além da piscina.', aulas: ['Antes de entrar: as regras da piscina', 'O papel do adulto na água', 'Esperar, pedir e entrar', 'Como sair pela borda'] },
+  ada: { nome: 'Adaptação', frase: 'Os primeiros contactos, sem pressa e sem sustos.', texto: 'Para a criança que está a começar ou tem receio da água. Os primeiros contactos acontecem aos poucos, ao ritmo dela.', aulas: ['Primeiro contacto com a água', 'Molhar a cara sem sustos', 'Fazer bolhinhas', 'Brincadeiras ao colo'] },
+  aut: { nome: 'Autonomia', frase: 'Equilíbrio e confiança para se deslocar.', texto: 'A criança aprende a movimentar-se na água com mais independência, trabalhando o equilíbrio e a confiança, sempre com apoio.', aulas: ['Agarrar e andar pela borda', 'Equilíbrio com apoio', 'Deslocar-se com a prancha', 'Pequenos percursos'] },
+  sob: { nome: 'Sobrevivência aquática', frase: 'Flutuação, respiração e regresso à superfície.', texto: 'Competências essenciais como a flutuação e o controlo da respiração, adequadas à idade e ao desenvolvimento de cada criança.', aulas: ['O que este curso não substitui', 'Flutuação com apoio', 'Controlo da respiração', 'Regressar à borda'] },
+  tec: { nome: 'Técnica', frase: 'Os estilos de nado, de forma gradual.', texto: 'Depois da segurança, vem a técnica. Com a base consolidada, os estilos entram aos poucos, respeitando o ritmo de cada criança.', aulas: ['Posição do corpo', 'Batimento de pernas', 'Braçada', 'Respiração lateral'] },
+  div: { nome: 'Diversão e vínculo', frase: 'Brincadeiras para aprender em família.', texto: 'A criança aprende melhor quando confia e se diverte. Ideias de brincadeiras para fazerem juntos na piscina.', aulas: ['Brincar para aprender', 'Quando a criança não quer entrar', 'Jogos em família', 'Festejar cada conquista'] }
+},
+planos: {
+  anual: { nome: 'Subscrição anual', valor: '79 €', por: 'por ano', preco: '79 €/ano', mes: 'fica a 6,60 € por mês', det: 'Recomendado. Fica a 6,60 € por mês.', desc: `Os 6 cursos, ${TOTAL_AULAS} aulas, durante 12 meses.`, botao: 'Subscrever o plano anual',
+    inclui: ['Os 6 cursos, do Posto 1 ao 6', `${TOTAL_AULAS} aulas de 8 a 12 minutos`, '12 meses para repetir ao ritmo da criança', '7 dias para pedir o reembolso'] },
+  mensal: { nome: 'Subscrição mensal', valor: '9,90 €', por: 'por mês', preco: '9,90 €/mês', det: 'Os 6 cursos enquanto estiver ativa.', desc: `Os 6 cursos, ${TOTAL_AULAS} aulas, enquanto a subscrição estiver ativa.`, botao: 'Subscrever o mensal' },
+  modulo: { nome: 'Curso individual', valor: '19 €', por: 'pagamento único', preco: '19 €', det: 'Um posto, com acesso para sempre.', desc: 'Um posto à sua escolha, com acesso para sempre.', botao: 'Escolher o curso' }
+},
+depoimentos: [
+  { texto: 'A Luísa chorava só de molhar o rosto. Fizemos o Posto 2 sem pressa, e hoje ela mesma pede para soltar bolhas.', nome: 'Renata', crianca: 'mãe da Luísa, 3 anos', lugar: 'Barueri (SP)' },
+  { texto: 'Temos piscina no condomínio e eu não sabia por onde começar. Começamos pelo Posto 1, e agora o Theo espera na borda até eu entrar.', nome: 'Marcelo', crianca: 'pai do Theo, 4 anos', lugar: 'Santana de Parnaíba (SP)' },
+  { texto: 'As aulas são curtas e cabem no fim da tarde. Assisto antes, depois entro na água com a Cecília e repetimos juntas.', nome: 'Juliana', crianca: 'mãe da Cecília, 1 ano e meio', lugar: 'Campinas (SP)' }
+]
+},
+
+en: {
+titulo: 'Tia Camilla Natação (prototype)',
+descricao: 'Prototype of the Tia Camilla Natação video swimming course website.',
+avisoPrototipo: 'Prototype for approval. No payment is charged.',
+idiomaRotulo: 'Language',
+marcaRotulo: 'Tia Camilla Natação, home page',
+navRotulo: 'Main', inicio: 'Home', cursos: 'Courses', areaAluno: 'My account',
+heroTitulo: 'Your child safe in the water,', heroFaixa: 'with you there',
+heroSub: 'Short video lessons by Camilla Diniz to do in the pool with your child. Safety first, then swimming.',
+assistirGratis: 'Watch the free lesson', verPlanos: 'See plans and prices',
+idadeForte: '6 months to 7 years', idadeTexto: 'children’s age',
+duracaoForte: '8 to 12 minutes', duracaoTexto: 'per lesson',
+juntoForte: 'You in the water', juntoTexto: 'and a shallow pool, at home or in your building',
+posto: 'Station', aula: 'Lesson',
+fotoAlt: 'Camilla Diniz, known as Tia Camilla, smiling',
+camillaPe: 'children’s swimming specialist, keeping an eye on every lesson',
+regraTitulo: 'A child in the water needs an attentive adult within arm’s reach.',
+regraTexto: 'The videos do not replace that supervision or lessons with an instructor, and no child is ever free from the risk of drowning. That is why the method starts with safety and puts you in the water, right beside your child.',
+rotaTitulo: 'The method, Stations 1 to 6',
+rotaIntro: 'Safety before technique. Each station is a short course, in the order children learn. Tap a station to see its lessons.',
+comece: 'start here · free lesson',
+verAulas: (n) => `See all ${n} lessons`,
+camillaTitulo: 'Camilla Diniz is on watch',
+camillaTexto: 'She leads every video lesson the same way she does at the poolside: you hear what to do, and your child learns with you by their side.',
+citacao: 'More than teaching children to swim, I prepare them to be safe and confident in the water.',
+formacao: 'Education', formacaoValor: 'Physical Education, for over 25 years',
+especialidade: 'Specialty', especialidadeValor: 'Children’s swimming',
+metodo: 'Method', metodoValor: 'Her own water survival method',
+familia: 'Family', familiaValor: 'Mother of two',
+presencial: 'In person', presencialValor: 'Lessons in Alphaville, Brazil',
+whats: 'Prefer in-person lessons in Alphaville? Message us on WhatsApp',
+depoTitulo: 'What parents say', depoExemplo: 'sample testimonial',
+planosTitulo: 'Choose your access',
+planosIntro: 'Start with the free lesson. If it works for your family, pick a plan. Subscriptions include every course.',
+tagGratis: 'Station 1 · Lesson 1', aulaGratis: 'Free lesson',
+gratisTexto: (nome) => `Station 1, lesson 1: ${nome}. It takes 9 minutes and costs nothing.`,
+recomendado: 'Recommended',
+reembolso: 'On any plan, you have 7 days to ask for a refund.',
+rotaMiniRotulo: 'Method stations',
+cursoLiberado: 'Course unlocked', fechadoAula1: 'Course locked. Lesson 1 is free.', fechado: 'Course locked',
+cursoDados: (qtd, total) => `${qtd} lessons, ${total} minutes in total.`,
+continuarAssistindo: 'Continue watching', comprarCurso: 'Buy for $19',
+ouAssine: 'or subscribe and get all 6 stations', aulasCurso: 'Lessons in this course',
+status: { feita: 'Completed', fechada: 'Locked', aberta: 'Watch', gratis: 'Free' },
+finalizar: 'Checkout', resumo: 'Summary',
+reembolsoResumo: '7 days to ask for a refund, no explanation needed.',
+simular: 'Simulate payment',
+miudo: 'On the live site, access is unlocked as soon as payment is confirmed.',
+plano: 'Plan', qualCurso: 'Which course?', seusDados: 'Your details',
+nomeResp: 'Parent or guardian name', emailAcesso: 'Email to receive your access',
+pagamento: 'Payment', pix: 'Pix', pixDet: 'instant approval', cartao: 'Credit card',
+resumoAvulso: (n, nome) => `Single course: Station ${n}, ${nome}`,
+resumoAvulsoDesc: (qtd, total) => `${qtd} lessons, ${total} minutes in total. Lifetime access.`,
+erroGeral: 'Please fix the highlighted fields under Your details.',
+erros: {
+  semNome: 'The name is missing. Enter the name of the person buying.',
+  nomeCurto: 'Enter the full name, with at least 2 letters.',
+  semEmail: 'The email is missing. Enter the email where you want to receive your access.',
+  emailRuim: 'That email is incomplete. Check the @ and the ending, as in name@gmail.com.'
+},
+meusCursos: 'My courses',
+avisoNovo: 'Payment simulated. Your access is unlocked.',
+avisoContinue: 'Pick up where you left off.',
+avisoVazio: 'You don’t have any courses yet. The first lesson of Station 1 is free: start there.',
+concluidas: (n, qtd) => `${n} of ${qtd} lessons completed`,
+fechadoComGratis: 'Course locked, with 1 free lesson',
+gratisFeita: 'Free lesson completed. Unlock the course to continue.',
+comecar: 'Start', rever: 'Watch again', continuar: 'Continue',
+assistirGratisCurto: 'Watch free lesson', liberarCurso: 'Unlock course',
+querTodos: 'Want to open every station at once?', verAnual: 'See the yearly subscription',
+aulaMeta: (n, nome, a, qtd, dur) => `Station ${n}, ${nome}. Lesson ${a} of ${qtd}, ${dur} min.`,
+aulaTag: (n, a) => `Station ${n} · Lesson ${a}`,
+gostou: 'Enjoyed the free lesson? Unlock Station 1.', soComCurso: 'This lesson is for course members.',
+liberarPor: 'Unlock for $19', concluirAula: 'Complete lesson',
+pausar: 'Pause lesson', assistirAula: 'Watch lesson',
+reproduzindo: 'Playing (simulation)', toque: 'Tap to watch',
+voltarCurso: 'Back to course', proximaAula: 'Next lesson',
+lembrete: 'While practicing, stay in the water and within arm’s reach of your child at all times.',
+aulasDoPosto: (n) => `Station ${n} lessons`,
+rodapeWhats: 'In-person lessons via WhatsApp',
+mods: {
+  seg: { nome: 'Safety', frase: 'Safe habits in and around water.', texto: 'It all starts with safety. Children learn how to behave in and around water, with habits that go beyond the pool.', aulas: ['Before getting in: pool rules', 'The adult’s role in the water', 'Wait, ask, then get in', 'Getting out at the edge'] },
+  ada: { nome: 'Water comfort', frase: 'First contact, with no rush and no scares.', texto: 'For children who are just starting or feel nervous around water. They get used to it little by little, at their own pace.', aulas: ['First contact with water', 'Wetting the face without fear', 'Blowing bubbles', 'Games in your arms'] },
+  aut: { nome: 'Independence', frase: 'Balance and confidence to move around.', texto: 'Children learn to move in the water more independently, building balance and confidence, always with support.', aulas: ['Holding on and moving along the edge', 'Balance with support', 'Moving with a kickboard', 'Short distances'] },
+  sob: { nome: 'Water survival', frase: 'Floating, breathing and getting back to the surface.', texto: 'Essential skills such as floating and breath control, suited to each child’s age and development.', aulas: ['What this course does not replace', 'Floating with support', 'Breath control', 'Getting back to the edge'] },
+  tec: { nome: 'Technique', frase: 'Swimming strokes, step by step.', texto: 'After safety comes technique. With the basics in place, strokes are introduced gradually, at each child’s pace.', aulas: ['Body position', 'Kicking', 'Arm stroke', 'Side breathing'] },
+  div: { nome: 'Fun and bonding', frase: 'Games to learn together as a family.', texto: 'Children learn best when they feel safe and have fun. Game ideas to play together in the pool.', aulas: ['Learning through play', 'When your child won’t get in', 'Family games', 'Celebrating every win'] }
+},
+planos: {
+  anual: { nome: 'Yearly subscription', valor: '$79', por: 'per year', preco: '$79/year', mes: 'works out to $6.60 a month', det: 'Recommended. Works out to $6.60 a month.', desc: `All 6 courses, ${TOTAL_AULAS} lessons, for 12 months.`, botao: 'Subscribe yearly',
+    inclui: ['All 6 courses, Stations 1 to 6', `${TOTAL_AULAS} lessons of 8 to 12 minutes`, '12 months to repeat at your child’s pace', '7 days to ask for a refund'] },
+  mensal: { nome: 'Monthly subscription', valor: '$9.90', por: 'per month', preco: '$9.90/month', det: 'All 6 courses while active.', desc: `All 6 courses, ${TOTAL_AULAS} lessons, while your subscription is active.`, botao: 'Subscribe monthly' },
+  modulo: { nome: 'Single course', valor: '$19', por: 'one-time', preco: '$19', det: 'One station, with lifetime access.', desc: 'One station of your choice, with lifetime access.', botao: 'Choose a course' }
+},
+depoimentos: [
+  { texto: 'Luísa used to cry just from getting her face wet. We took Station 2 slowly, and now she’s the one asking to blow bubbles.', nome: 'Renata', crianca: 'mother of Luísa, age 3', lugar: 'Barueri, Brazil' },
+  { texto: 'We have a pool in our building and I didn’t know where to start. We began with Station 1, and now Theo waits at the edge until I get in.', nome: 'Marcelo', crianca: 'father of Theo, age 4', lugar: 'Santana de Parnaíba, Brazil' },
+  { texto: 'The lessons are short and fit into the late afternoon. I watch first, then get in the water with Cecília and we practice together.', nome: 'Juliana', crianca: 'mother of Cecília, age 1½', lugar: 'Campinas, Brazil' }
+]
+},
+
+es: {
+titulo: 'Tia Camilla Natação (prototipo)',
+descricao: 'Prototipo del sitio de cursos de natación en video de Tia Camilla Natação.',
+avisoPrototipo: 'Prototipo para aprobación. No se cobra ningún pago.',
+idiomaRotulo: 'Idioma',
+marcaRotulo: 'Tia Camilla Natação, página de inicio',
+navRotulo: 'Principal', inicio: 'Inicio', cursos: 'Cursos', areaAluno: 'Mi cuenta',
+heroTitulo: 'Tu hijo seguro en el agua,', heroFaixa: 'contigo a su lado',
+heroSub: 'Clases cortas en video de Camilla Diniz para hacer en la piscina con tu hijo. Primero la seguridad, después el nado.',
+assistirGratis: 'Ver la clase gratis', verPlanos: 'Ver planes y precios',
+idadeForte: '6 meses a 7 años', idadeTexto: 'la edad de los niños',
+duracaoForte: '8 a 12 minutos', duracaoTexto: 'cada clase',
+juntoForte: 'Tú en el agua', juntoTexto: 'y una piscina poco profunda, la de casa o la de tu edificio',
+posto: 'Puesto', aula: 'Clase',
+fotoAlt: 'Camilla Diniz, la Tia Camilla, sonriendo',
+camillaPe: 'especialista en natación infantil, atenta a cada clase',
+regraTitulo: 'Un niño en el agua, solo con un adulto atento y al alcance del brazo.',
+regraTexto: 'Los videos no sustituyen esa supervisión ni las clases con un profesor, y ningún niño está libre del riesgo de ahogamiento. Por eso el método empieza por la seguridad y te pone dentro del agua, junto a tu hijo.',
+rotaTitulo: 'El método, del Puesto 1 al 6',
+rotaIntro: 'La seguridad antes que la técnica. Cada puesto es un curso corto, en el orden en que aprenden los niños. Toca un puesto para ver las clases.',
+comece: 'empieza aquí · clase gratis',
+verAulas: (n) => `Ver las ${n} clases`,
+camillaTitulo: 'En el puesto está Camilla Diniz',
+camillaTexto: 'Ella dirige cada clase en video, igual que lo hace al borde de la piscina: tú escuchas qué hacer y tu hijo aprende contigo a su lado.',
+citacao: 'Más que enseñar a nadar, preparo a los niños para que estén seguros y confiados en el agua.',
+formacao: 'Formación', formacaoValor: 'Educación Física, desde hace más de 25 años',
+especialidade: 'Especialidad', especialidadeValor: 'Natación infantil',
+metodo: 'Método', metodoValor: 'Propio, de supervivencia acuática',
+familia: 'Familia', familiaValor: 'Madre de dos',
+presencial: 'Presencial', presencialValor: 'Clases en Alphaville, Brasil',
+whats: '¿Prefieres clases presenciales en Alphaville? Escríbenos por WhatsApp',
+depoTitulo: 'Lo que cuentan los padres', depoExemplo: 'testimonio de ejemplo',
+planosTitulo: 'Elige cómo acceder',
+planosIntro: 'Empieza con la clase gratis. Si les convence, elige un plan. Las suscripciones incluyen todos los cursos.',
+tagGratis: 'Puesto 1 · Clase 1', aulaGratis: 'Clase gratis',
+gratisTexto: (nome) => `Puesto 1, clase 1: ${nome}. Son 9 minutos, sin pagar nada.`,
+recomendado: 'Recomendado',
+reembolso: 'Con cualquier plan, tienes 7 días para pedir un reembolso.',
+rotaMiniRotulo: 'Puestos del método',
+cursoLiberado: 'Curso desbloqueado', fechadoAula1: 'Curso bloqueado. La clase 1 es gratis.', fechado: 'Curso bloqueado',
+cursoDados: (qtd, total) => `${qtd} clases, ${total} minutos en total.`,
+continuarAssistindo: 'Seguir viendo', comprarCurso: 'Comprar por US$ 19',
+ouAssine: 'o suscríbete y llévate los 6 puestos', aulasCurso: 'Clases de este curso',
+status: { feita: 'Completada', fechada: 'Bloqueada', aberta: 'Ver', gratis: 'Gratis' },
+finalizar: 'Finalizar compra', resumo: 'Resumen',
+reembolsoResumo: '7 días para pedir un reembolso, sin dar explicaciones.',
+simular: 'Simular pago',
+miudo: 'En el sitio real, el acceso se activa en cuanto se confirma el pago.',
+plano: 'Plan', qualCurso: '¿Qué curso?', seusDados: 'Tus datos',
+nomeResp: 'Nombre del padre, madre o tutor', emailAcesso: 'Correo para recibir el acceso',
+pagamento: 'Pago', pix: 'Pix', pixDet: 'aprobación al instante', cartao: 'Tarjeta de crédito',
+resumoAvulso: (n, nome) => `Curso individual: Puesto ${n}, ${nome}`,
+resumoAvulsoDesc: (qtd, total) => `${qtd} clases, ${total} minutos en total. Acceso para siempre.`,
+erroGeral: 'Corrige los campos marcados en Tus datos.',
+erros: {
+  semNome: 'Falta el nombre. Escribe el nombre de quien está comprando.',
+  nomeCurto: 'Escribe el nombre completo, con al menos 2 letras.',
+  semEmail: 'Falta el correo. Escribe el correo donde quieres recibir el acceso.',
+  emailRuim: 'Ese correo está incompleto. Revisa la @ y el final, como en nombre@gmail.com.'
+},
+meusCursos: 'Mis cursos',
+avisoNovo: 'Pago simulado. Tu acceso está activado.',
+avisoContinue: 'Sigue donde lo dejaste.',
+avisoVazio: 'Todavía no tienes cursos. La primera clase del Puesto 1 es gratis: empieza por ella.',
+concluidas: (n, qtd) => `${n} de ${qtd} clases completadas`,
+fechadoComGratis: 'Curso bloqueado, con 1 clase gratis',
+gratisFeita: 'Clase gratis completada. Desbloquea el curso para seguir.',
+comecar: 'Empezar', rever: 'Volver a ver', continuar: 'Continuar',
+assistirGratisCurto: 'Ver clase gratis', liberarCurso: 'Desbloquear curso',
+querTodos: '¿Quieres abrir todos los puestos de una vez?', verAnual: 'Ver la suscripción anual',
+aulaMeta: (n, nome, a, qtd, dur) => `Puesto ${n}, ${nome}. Clase ${a} de ${qtd}, ${dur} min.`,
+aulaTag: (n, a) => `Puesto ${n} · Clase ${a}`,
+gostou: '¿Te gustó la clase gratis? Desbloquea el Puesto 1.', soComCurso: 'Esta clase es para quienes tienen el curso.',
+liberarPor: 'Desbloquear por US$ 19', concluirAula: 'Completar clase',
+pausar: 'Pausar la clase', assistirAula: 'Ver la clase',
+reproduzindo: 'Reproduciendo (simulación)', toque: 'Toca para ver',
+voltarCurso: 'Volver al curso', proximaAula: 'Siguiente clase',
+lembrete: 'Durante la práctica, quédate en el agua y al alcance del brazo del niño en todo momento.',
+aulasDoPosto: (n) => `Clases del Puesto ${n}`,
+rodapeWhats: 'Clases presenciales por WhatsApp',
+mods: {
+  seg: { nome: 'Seguridad', frase: 'Hábitos seguros dentro y cerca del agua.', texto: 'Todo empieza por la seguridad. El niño aprende a comportarse dentro y cerca del agua, con hábitos que van más allá de la piscina.', aulas: ['Antes de entrar: las reglas de la piscina', 'El papel del adulto en el agua', 'Esperar, pedir y entrar', 'Cómo salir por el borde'] },
+  ada: { nome: 'Adaptación', frase: 'Los primeros contactos, sin prisa y sin sustos.', texto: 'Para el niño que está empezando o le tiene recelo al agua. Los primeros contactos ocurren poco a poco, a su ritmo.', aulas: ['Primer contacto con el agua', 'Mojarse la cara sin sustos', 'Hacer burbujas', 'Juegos en brazos'] },
+  aut: { nome: 'Autonomía', frase: 'Equilibrio y confianza para desplazarse.', texto: 'El niño aprende a moverse en el agua con más independencia, trabajando el equilibrio y la confianza, siempre con apoyo.', aulas: ['Agarrarse y avanzar por el borde', 'Equilibrio con apoyo', 'Desplazarse con la tabla', 'Pequeños recorridos'] },
+  sob: { nome: 'Supervivencia acuática', frase: 'Flotación, respiración y regreso a la superficie.', texto: 'Habilidades esenciales como la flotación y el control de la respiración, adecuadas a la edad y al desarrollo de cada niño.', aulas: ['Lo que este curso no sustituye', 'Flotación con apoyo', 'Control de la respiración', 'Volver al borde'] },
+  tec: { nome: 'Técnica', frase: 'Los estilos de nado, de forma gradual.', texto: 'Después de la seguridad viene la técnica. Con la base lista, los estilos llegan poco a poco, respetando el ritmo de cada niño.', aulas: ['Posición del cuerpo', 'Patada', 'Brazada', 'Respiración lateral'] },
+  div: { nome: 'Diversión y vínculo', frase: 'Juegos para aprender en familia.', texto: 'El niño aprende mejor cuando confía y se divierte. Ideas de juegos para hacer juntos en la piscina.', aulas: ['Jugar para aprender', 'Cuando el niño no quiere entrar', 'Juegos en familia', 'Celebrar cada logro'] }
+},
+planos: {
+  anual: { nome: 'Suscripción anual', valor: 'US$ 79', por: 'al año', preco: 'US$ 79/año', mes: 'sale a US$ 6,60 al mes', det: 'Recomendado. Sale a US$ 6,60 al mes.', desc: `Los 6 cursos, ${TOTAL_AULAS} clases, durante 12 meses.`, botao: 'Suscribirme al plan anual',
+    inclui: ['Los 6 cursos, del Puesto 1 al 6', `${TOTAL_AULAS} clases de 8 a 12 minutos`, '12 meses para repetir al ritmo del niño', '7 días para pedir un reembolso'] },
+  mensal: { nome: 'Suscripción mensual', valor: 'US$ 9,90', por: 'al mes', preco: 'US$ 9,90/mes', det: 'Los 6 cursos mientras esté activa.', desc: `Los 6 cursos, ${TOTAL_AULAS} clases, mientras la suscripción esté activa.`, botao: 'Suscribirme al mensual' },
+  modulo: { nome: 'Curso individual', valor: 'US$ 19', por: 'pago único', preco: 'US$ 19', det: 'Un puesto, con acceso para siempre.', desc: 'Un puesto a tu elección, con acceso para siempre.', botao: 'Elegir el curso' }
+},
+depoimentos: [
+  { texto: 'Luísa lloraba solo con mojarse la cara. Hicimos el Puesto 2 sin prisa, y hoy es ella quien pide hacer burbujas.', nome: 'Renata', crianca: 'madre de Luísa, 3 años', lugar: 'Barueri, Brasil' },
+  { texto: 'Tenemos piscina en el edificio y yo no sabía por dónde empezar. Empezamos por el Puesto 1, y ahora Theo espera en el borde hasta que yo entro.', nome: 'Marcelo', crianca: 'padre de Theo, 4 años', lugar: 'Santana de Parnaíba, Brasil' },
+  { texto: 'Las clases son cortas y caben al final de la tarde. Primero las veo, después entro al agua con Cecília y repetimos juntas.', nome: 'Juliana', crianca: 'madre de Cecília, 1 año y medio', lugar: 'Campinas, Brasil' }
+]
+}
+};
+
+// Idioma: o do endereço (?lang=en), o último escolhido ou o do navegador.
+function acharIdioma(codigo) {
+  const c = String(codigo || '').toLowerCase();
+  const exato = IDIOMAS.find((l) => l.id.toLowerCase() === c);
+  if (exato) return exato.id;
+  return { pt: 'pt-BR', en: 'en', es: 'es' }[c.split('-')[0]];
+}
+function idiomaInicial() {
+  let salvo;
+  try { salvo = localStorage.getItem('idioma'); } catch {}
+  return [new URLSearchParams(location.search).get('lang'), salvo, ...navigator.languages].map(acharIdioma).find(Boolean) || 'pt-BR';
+}
 const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
 
 class Component extends DCLogic {
-state = { tela: 'home', mod: 'seg', aula: 0, plano: 'anual', pag: 'pix', todos: false, comprados: {}, feitas: {}, tocando: false, novo: false, erros: {} };
+state = { lang: idiomaInicial(), tela: 'home', mod: 'seg', aula: 0, plano: 'anual', pag: 'pix', todos: false, comprados: {}, feitas: {}, tocando: false, novo: false, erros: {} };
 ir(s) {
   history.replaceState({ ...history.state, y: window.scrollY }, '');
   this.setState({ tocando: false, novo: false, erros: {}, ...s });
@@ -823,8 +1260,18 @@ ir(s) {
   history.pushState({ tela, mod, aula, plano, y: 0 }, '');
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
+trocarIdioma(lang) {
+  try { localStorage.setItem('idioma', lang); } catch {}
+  const url = new URL(location.href);
+  url.searchParams.set('lang', lang);
+  history.replaceState(history.state, '', url);
+  this.setState({ lang });
+}
 renderVals() {
 const s = this.state;
+const T = TEXTOS[s.lang];
+const mods = MODS.map((m) => ({ ...m, ...T.mods[m.id] }));
+const planos = PLANOS.map((id) => ({ id, ...T.planos[id] }));
 const tem = (id) => s.todos || !!s.comprados[id];
 const livre = (id, i) => tem(id) || (id === 'seg' && i === 0);
 const feitas = (m) => m.aulas.filter((_, i) => s.feitas[m.id + i]).length;
@@ -833,80 +1280,85 @@ const soma = (l) => l.reduce((t, x) => t + x, 0);
 const comprar = (id) => this.ir({ tela: 'checkout', mod: id, plano: 'modulo' });
 const assinarAnual = () => this.ir({ tela: 'checkout', plano: 'anual' });
 const verAulaGratis = () => this.ir({ tela: 'aula', mod: 'seg', aula: 0 });
-const at = { ...MODS.find((m) => m.id === s.mod) };
+const at = { ...mods.find((m) => m.id === s.mod) };
 at.qtd = at.aulas.length; at.total = soma(at.min);
-const modulos = MODS.map((m) => {
+const modulos = mods.map((m) => {
   const t = tem(m.id), n = feitas(m), qtd = m.aulas.length, on = m.id === s.mod;
   const gratis = !t && m.id === 'seg', gratisFeita = gratis && !!s.feitas.seg0;
   const vaiGratis = gratis && !gratisFeita;
-  return { ...m, qtd, primeiro: m.n === 1,
+  return { ...m, qtd, primeiro: m.n === 1, verAulas: T.verAulas(qtd),
     atualPagina: on ? 'page' : 'false', escolhido: on ? 'true' : 'false',
     abrir: () => this.ir({ tela: 'curso', mod: m.id }),
     escolher: () => this.setState({ mod: m.id }),
     hasteada: t, recolhida: !t, classeAluno: t ? 'meu-aberto' : 'meu-fechado',
-    progresso: t ? n + ' de ' + qtd + ' aulas concluídas' : vaiGratis ? 'Curso fechado, com 1 aula grátis' : gratisFeita ? 'Aula grátis concluída. Libere o curso para seguir.' : 'Curso fechado',
+    progresso: t ? T.concluidas(n, qtd) : vaiGratis ? T.fechadoComGratis : gratisFeita ? T.gratisFeita : T.fechado,
     segs: m.aulas.map((_, i) => s.feitas[m.id + i] ? 'seg-feito' : livre(m.id, i) ? 'seg-livre' : 'seg-fechado'),
-    botao: t ? (n === 0 ? 'Começar' : n === qtd ? 'Rever' : 'Continuar') : vaiGratis ? 'Assistir aula grátis' : 'Liberar curso',
+    botao: t ? (n === 0 ? T.comecar : n === qtd ? T.rever : T.continuar) : vaiGratis ? T.assistirGratisCurto : T.liberarCurso,
     btClasse: t ? 'bt-noite' : vaiGratis ? 'bt-sol' : 'bt-contorno',
     acao: () => t ? this.ir({ tela: 'aula', mod: m.id, aula: proxima(m) }) : vaiGratis ? verAulaGratis() : comprar(m.id) };
 });
 const sel = (on) => (on ? 'true' : 'false');
 const planoCompra = (p) => () => this.ir({ tela: 'checkout', plano: p.id, ...(p.id === 'modulo' ? { mod: 'seg' } : {}) });
-const pl = PLANOS.find((p) => p.id === s.plano);
+const pl = planos.find((p) => p.id === s.plano);
 const avulso = s.plano === 'modulo';
 const lib = livre(at.id, s.aula);
 const ultima = s.aula + 1 >= at.qtd;
 const algum = s.todos || Object.keys(s.comprados).length > 0;
 const erros = s.erros || {};
+const pagamento = METODOS[s.lang].includes(s.pag) ? s.pag : METODOS[s.lang][0];
 return {
+t: T,
+idiomas: IDIOMAS.map((l) => ({ ...l, atual: sel(l.id === s.lang), escolher: () => this.trocarIdioma(l.id) })),
 ehHome: s.tela === 'home', ehCurso: s.tela === 'curso', ehCheckout: s.tela === 'checkout', ehAluno: s.tela === 'aluno', ehAula: s.tela === 'aula',
 navInicio: s.tela === 'home' ? 'page' : 'false', navCursos: s.tela === 'curso' || s.tela === 'aula' ? 'page' : 'false', navAluno: s.tela === 'aluno' ? 'page' : 'false',
 irHome: () => this.ir({ tela: 'home' }), irCurso: () => this.ir({ tela: 'curso' }), irAluno: () => this.ir({ tela: 'aluno' }),
 irPlanos: () => { const h = document.getElementById('planos-titulo'); h.scrollIntoView({ behavior: semMovimento.matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); },
-aulaGratis: verAulaGratis, assinarAnual, aulaGratisNome: MODS[0].aulas[0],
-modulos, depoimentos: DEPOIMENTOS,
-planoAnual: { ...PLANOS[0], comprar: planoCompra(PLANOS[0]) },
-outrosPlanos: PLANOS.slice(1).map((p) => ({ ...p, comprar: planoCompra(p) })),
+aulaGratis: verAulaGratis, assinarAnual, aulaGratisTexto: T.gratisTexto(mods[0].aulas[0]),
+modulos, depoimentos: T.depoimentos,
+planoAnual: { ...planos[0], comprar: planoCompra(planos[0]) },
+outrosPlanos: planos.slice(1).map((p) => ({ ...p, comprar: planoCompra(p) })),
 atual: at, atualLiberado: tem(at.id), atualBloqueado: !tem(at.id), atualTemGratis: !tem(at.id) && at.id === 'seg',
-estadoCurso: tem(at.id) ? 'Curso liberado' : at.id === 'seg' ? 'Curso fechado. A aula 1 é grátis.' : 'Curso fechado',
+estadoCurso: tem(at.id) ? T.cursoLiberado : at.id === 'seg' ? T.fechadoAula1 : T.fechado,
+cursoDados: T.cursoDados(at.qtd, at.total),
 comprarAtual: () => comprar(at.id), continuarAtual: () => this.ir({ tela: 'aula', aula: proxima(at) }),
 aulas: at.aulas.map((nome, i) => {
   const feita = !!s.feitas[at.id + i], liv = livre(at.id, i);
   const tipo = feita ? 'feita' : !liv ? 'fechada' : tem(at.id) ? 'aberta' : 'gratis';
   return { nome, n: i + 1, dur: at.min[i], tipo, feita, fechada: tipo === 'fechada',
     atual: s.tela === 'aula' && i === s.aula ? 'true' : 'false',
-    status: { feita: 'Concluída', fechada: 'Fechada', aberta: 'Assistir', gratis: 'Grátis' }[tipo],
+    status: T.status[tipo],
     abrir: () => this.ir({ tela: 'aula', aula: i }) };
 }),
-planosCheckout: PLANOS.map((p) => ({ ...p, atual: sel(p.id === s.plano), escolher: () => this.setState({ plano: p.id }) })),
+planosCheckout: planos.map((p) => ({ ...p, atual: sel(p.id === s.plano), escolher: () => this.setState({ plano: p.id }) })),
 ehAvulso: avulso,
-pagamentos: [['pix', 'Pix', 'aprovação na hora'], ['cartao', 'Cartão de crédito', '']].map(([id, nome, det]) => ({ nome, det, atual: sel(id === s.pag), escolher: () => this.setState({ pag: id }) })),
-resumoNome: avulso ? 'Curso avulso: Posto ' + at.n + ', ' + at.nome : pl.nome,
-resumoDesc: avulso ? at.qtd + ' aulas, ' + at.total + ' minutos no total. Acesso para sempre.' : pl.desc,
+pagamentos: METODOS[s.lang].map((id) => ({ nome: id === 'pix' ? T.pix : T.cartao, det: id === 'pix' ? T.pixDet : '', atual: sel(id === pagamento), escolher: () => this.setState({ pag: id }) })),
+resumoNome: avulso ? T.resumoAvulso(at.n, at.nome) : pl.nome,
+resumoDesc: avulso ? T.resumoAvulsoDesc(at.qtd, at.total) : pl.desc,
 resumoPreco: pl.preco, resumoMes: pl.mes || '',
-erroNome: erros.nome || '', erroEmail: erros.email || '', nomeInvalido: sel(!!erros.nome), emailInvalido: sel(!!erros.email),
-erroGeral: erros.nome || erros.email ? 'Falta corrigir os campos marcados em Seus dados.' : '',
+erroNome: T.erros[erros.nome] || '', erroEmail: T.erros[erros.email] || '', nomeInvalido: sel(!!erros.nome), emailInvalido: sel(!!erros.email),
+erroGeral: erros.nome || erros.email ? T.erroGeral : '',
 pagar: (e) => {
   e.preventDefault();
   const nome = document.getElementById('campo-nome').value.trim();
   const email = document.getElementById('campo-email').value.trim();
   const novos = {};
-  if (!nome) novos.nome = 'Falta o nome do responsável. Escreva o nome de quem está comprando.';
-  else if (nome.length < 2) novos.nome = 'Escreva o nome completo do responsável, com pelo menos 2 letras.';
-  if (!email) novos.email = 'Falta o e-mail. Escreva o e-mail em que você quer receber o acesso.';
-  else if (!EMAIL_OK.test(email)) novos.email = 'Esse e-mail está incompleto. Confira o @ e o final, como em nome@gmail.com.';
+  if (!nome) novos.nome = 'semNome';
+  else if (nome.length < 2) novos.nome = 'nomeCurto';
+  if (!email) novos.email = 'semEmail';
+  else if (!EMAIL_OK.test(email)) novos.email = 'emailRuim';
   if (novos.nome || novos.email) { this.setState({ erros: novos }); document.querySelector('[aria-invalid="true"]')?.focus(); return; }
   this.ir({ tela: 'aluno', novo: true, ...(avulso ? { comprados: { ...s.comprados, [at.id]: true } } : { todos: true }) });
 },
-avisoAluno: s.novo ? 'Pagamento simulado. Seu acesso foi liberado.' : algum ? 'Continue de onde parou.' : 'Você ainda não tem cursos. A primeira aula do Posto 1 é grátis: comece por ela.',
+avisoAluno: s.novo ? T.avisoNovo : algum ? T.avisoContinue : T.avisoVazio,
 mostrarAssinar: !s.todos,
 aulaNome: at.aulas[s.aula], aulaN: s.aula + 1, aulaDur: at.min[s.aula], aulaLiberada: lib, aulaBloqueada: !lib, quadroClasse: lib ? 'quadro-aberto' : 'quadro-trancado',
-fechadoTexto: at.id === 'seg' && s.feitas.seg0 ? 'Gostou da aula grátis? Libere o Posto 1.' : 'Esta aula é para quem tem o curso.',
-tocar: () => this.setState({ tocando: !s.tocando }), tocarRotulo: s.tocando ? 'Pausar a aula' : 'Assistir a aula',
-tocarIcone: s.tocando ? 'M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z' : 'M7 4.5l13 7.5-13 7.5z', tocarTexto: s.tocando ? 'Reproduzindo (simulação)' : 'Toque para assistir',
+aulaMeta: T.aulaMeta(at.n, at.nome, s.aula + 1, at.qtd, at.min[s.aula]), aulaTag: T.aulaTag(at.n, s.aula + 1), aulasDoPosto: T.aulasDoPosto(at.n),
+fechadoTexto: at.id === 'seg' && s.feitas.seg0 ? T.gostou : T.soComCurso,
+tocar: () => this.setState({ tocando: !s.tocando }), tocarRotulo: s.tocando ? T.pausar : T.assistirAula,
+tocarIcone: s.tocando ? 'M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z' : 'M7 4.5l13 7.5-13 7.5z', tocarTexto: s.tocando ? T.reproduzindo : T.toque,
 concluir: () => { const f = { ...s.feitas, [at.id + s.aula]: true }; this.ir(ultima ? { feitas: f, tela: 'aluno' } : { feitas: f, aula: s.aula + 1 }); },
 proximaAula: () => this.ir(ultima ? { tela: 'curso' } : { aula: s.aula + 1 }),
-proximaTexto: ultima ? 'Voltar ao curso' : 'Próxima aula'
+proximaTexto: ultima ? T.voltarCurso : T.proximaAula
 };
 }
 }
@@ -919,6 +1371,9 @@ addEventListener('popstate', (e) => {
   if (!e.state) return;
   const { y = 0, ...st } = e.state;
   site.setState({ ...st, tocando: false, novo: false, erros: {} });
+  const url = new URL(location.href);
+  url.searchParams.set('lang', site.state.lang);
+  history.replaceState(e.state, '', url);
   window.scrollTo({ top: y, behavior: 'instant' });
 });
 // A bandeira do posto sobe uma vez, ao abrir a página.

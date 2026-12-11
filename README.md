@@ -1,21 +1,24 @@
 # Tia Camilla Natação: protótipo
 
-Site de cursos de natação em vídeo, com compra e área do aluno simuladas. Nada é cobrado nem salvo: ao recarregar a página, tudo volta ao início.
+Site de cursos de natação em vídeo, com compra e área do aluno simuladas. Nada é cobrado nem salvo: ao recarregar a página, tudo volta ao início, menos o idioma escolhido.
 
 Um único `index.html`, sem build. Abra no navegador ou publique na Vercel como site estático.
 
-- Textos e telas: dentro de `<template id="modelo">`.
-- Cursos, aulas e planos: `MODS` e `planos`, em `renderVals()`.
+- Telas: dentro de `<template id="modelo">`.
+- Textos: em `TEXTOS`, um bloco por idioma (`pt-BR`, `pt-PT`, `en`, `es`). Todo texto novo entra nos quatro.
+- Cursos e duração das aulas: `MODS`. Nomes, descrições, planos e preços ficam em `TEXTOS`; cada idioma tem a sua moeda, então um preço novo precisa mudar nos quatro blocos.
+- Formas de pagar: `METODOS`. O Pix só aparece em português do Brasil; nos outros idiomas só há cartão.
+- Idioma: escolhido no topo da página ou pelo endereço (`?lang=en`, `?lang=es`, `?lang=pt-PT`). Sem escolha, segue o idioma do navegador.
 - Fontes: em `assets/fonts/`, servidas pelo próprio site.
 - A página pede para não aparecer no Google (`noindex`). Remover no site final.
 
 ## Duas versões de cor
 
-`index.html` é o site publicado, com as cores da marca: azul-marinho, petróleo, azul-água e âmbar. `bandeira-guarda-vidas.html` é o mesmo site com a bandeira vermelha e amarela de guarda-vidas, guardado como alternativa; ele usa o `favicon-bandeira.svg`.
+`index.html` é o site publicado, com as cores da marca: azul-marinho, petróleo, azul-água e âmbar. `bandeira-guarda-vidas.html` é a alternativa com a bandeira vermelha e amarela de guarda-vidas; ele usa o `favicon-bandeira.svg` e está só em português do Brasil.
 
 ## Conteúdo a confirmar com o cliente
 
-Preços (R$ 97, R$ 49,90/mês e R$ 397/ano), faixa de idade (6 meses a 7 anos), duração das aulas (8 a 12 minutos) e os três depoimentos foram inventados para o protótipo. Os depoimentos levam a etiqueta "depoimento de exemplo" e precisam virar depoimentos reais, com autorização das famílias, antes de o site ir ao ar.
+Preços (no Brasil, R$ 97, R$ 49,90/mês e R$ 397/ano; em Portugal, 19 €, 9,90 €/mês e 79 €/ano; em inglês e espanhol, US$ 19, US$ 9,90/mês e US$ 79/ano), faixa de idade (6 meses a 7 anos), duração das aulas (8 a 12 minutos) e os três depoimentos foram inventados para o protótipo. Os depoimentos levam a etiqueta "depoimento de exemplo" e precisam virar depoimentos reais, com autorização das famílias, antes de o site ir ao ar.
 
 ## Documentos de design
 
