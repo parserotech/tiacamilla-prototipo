@@ -6,21 +6,23 @@ Um único `index.html`, sem build. Abra no navegador ou publique na Vercel como 
 
 - Telas: dentro de `<template id="modelo">`.
 - Textos: em `TEXTOS`, um bloco por idioma (`pt-BR`, `pt-PT`, `en`, `es`). Todo texto novo entra nos quatro.
-- Cursos e duração das aulas: `MODS`. Nomes, descrições, planos e preços ficam em `TEXTOS`; cada idioma tem a sua moeda, então um preço novo precisa mudar nos quatro blocos.
+- Cores e ícones dos cursos: `MODS`. Nomes, descrições, planos e preços ficam em `TEXTOS`; cada idioma tem a sua moeda, então um preço novo precisa mudar nos quatro blocos.
 - Formas de pagar: `METODOS`. O Pix só aparece em português do Brasil; nos outros idiomas só há cartão.
 - Idioma: escolhido no topo da página ou pelo endereço (`?lang=en`, `?lang=es`, `?lang=pt-PT`). Sem escolha, segue o idioma do navegador.
-- Fontes: em `assets/fonts/`, servidas pelo próprio site.
+- Fontes: Figtree e Caveat, carregadas do Google Fonts.
 - A página pede para não aparecer no Google (`noindex`). Remover no site final.
 
-## Duas versões de cor
+## Visual
 
-`index.html` é o site publicado, com as cores da marca: azul-marinho, petróleo, azul-água e âmbar. `bandeira-guarda-vidas.html` é a alternativa com a bandeira vermelha e amarela de guarda-vidas; ele usa o `favicon-bandeira.svg` e está só em português do Brasil.
+O `index.html` usa o layout do protótipo original (commit `df5a876`), que a Camilla preferiu ao redesenho "Área vigiada". O redesenho continua no histórico e em `bandeira-guarda-vidas.html` (só em português do Brasil).
 
 ## Conteúdo a confirmar com o cliente
 
-Preços (no Brasil, R$ 97, R$ 49,90/mês e R$ 397/ano; em Portugal, 19 €, 9,90 €/mês e 79 €/ano; em inglês e espanhol, US$ 19, US$ 9,90/mês e US$ 79/ano), faixa de idade (6 meses a 7 anos), duração das aulas (8 a 12 minutos) e os três depoimentos foram inventados para o protótipo. Os depoimentos levam a etiqueta "depoimento de exemplo" e precisam virar depoimentos reais, com autorização das famílias, antes de o site ir ao ar.
+Os preços foram inventados para o protótipo: no Brasil, R$ 97, R$ 49,90/mês e R$ 397/ano; em Portugal, 19 €, 9,90 €/mês e 79 €/ano; em inglês e espanhol, US$ 19, US$ 9,90/mês e US$ 79/ano. Os nomes das aulas também são exemplos.
 
 ## Documentos de design
+
+Descrevem o redesenho "Área vigiada" (assim como `assets/fonts/`), e não o layout publicado hoje.
 
 - `PRODUCT.md`: para quem é o site, o que ele vende e o que não se pode inventar.
 - `DESIGN.md` e `.impeccable/design.json`: cores, fontes, componentes e regras do visual "Área vigiada".
@@ -29,6 +31,8 @@ Preços (no Brasil, R$ 97, R$ 49,90/mês e R$ 397/ano; em Portugal, 19 €, 9,90
 O `.vercelignore` tira esses arquivos do deploy.
 
 ## Skills de UX e UI
+
+Antes de usar estas skills, atualize o `DESIGN.md` para o layout atual: hoje ele descreve o "Área vigiada", e uma crítica ou polimento puxaria o site de volta para aquele visual.
 
 O visual foi feito com duas skills do Claude Code. Instale as duas antes de mexer no design, porque a crítica, a auditoria e o polimento leem o `PRODUCT.md` e o `DESIGN.md` deste repositório.
 
